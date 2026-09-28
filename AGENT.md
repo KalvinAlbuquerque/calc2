@@ -1,0 +1,297 @@
+# AGENT.md — Cálculo 2: Plataforma de Resolução de Problemas
+
+## Visão Geral
+Plataforma web didática para resolução passo a passo de problemas de Cálculo 2 (integrais e derivadas), com interface visual e explicações pedagógicas.
+
+---
+
+## Stack
+
+| Camada       | Tecnologia                          |
+|--------------|-------------------------------------|
+| Frontend     | React + TypeScript (Vite)           |
+| Estilo       | Tailwind CSS + shadcn/ui            |
+| Animações    | Framer Motion                       |
+| Math Render  | KaTeX                               |
+| Backend      | FastAPI (Python 3.11+)              |
+| CAS Engine   | SymPy                               |
+| Testes Back  | Pytest                              |
+| Testes Front | Vitest + React Testing Library      |
+| Deploy       | Frontend → Vercel · Backend → Railway |
+
+---
+
+## Regras de Desenvolvimento
+
+### Entregas Incrementais (Vertical Slice)
+- Cada entrega implementa uma técnica completa: backend + frontend juntos
+- Nenhum módulo backend é entregue sem sua contraparte visual no frontend
+- Cada entrega deve ser demonstrável e funcional ao professor
+
+### Código Performático
+- Backend: endpoints assíncronos com `async/await`; respostas tipadas com Pydantic
+- Frontend: componentes memoizados onde necessário; KaTeX no lugar de MathJax; lazy loading de rotas
+- Sem dependências desnecessárias; justificar cada pacote adicionado
+
+### Documentação Obrigatória
+- Toda alteração → atualizar este `AGENT.md` na seção Changelog
+- Toda nova feature → spec criada ou atualizada em `specs/`
+- Toda decisão arquitetural → registrada em `docs/decisoes.md`
+
+### Testes e PoW (Proof of Work)
+- Toda entrega inclui testes unitários cobrindo os casos da técnica implementada
+- PoW = output real de teste passando, registrado no Changelog abaixo
+- Backend: `pytest` com casos conhecidos (ex: ∫x² dx = x³/3 + C)
+- Frontend: teste de renderização do componente de passos
+
+---
+
+## Estrutura do Projeto
+
+```
+calculo2/
+├── AGENT.md                  ← este arquivo
+├── specs/                    ← especificações por módulo
+│   ├── integral-indefinida.md
+│   ├── ui-components.md
+│   └── api-contract.md
+├── docs/                     ← documentação pedagógica e técnica
+│   ├── decisoes.md
+│   ├── tabela-derivadas.md
+│   └── tabela-integrais.md
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── routers/
+│   │   │   └── integral.py
+│   │   ├── services/
+│   │   │   └── integral_solver.py
+│   │   └── models/
+│   │       └── schemas.py
+│   ├── tests/
+│   │   └── test_integral.py
+│   └── requirements.txt
+└── frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── pages/
+    │   ├── services/       ← chamadas à API
+    │   └── types/
+    ├── package.json
+    └── vite.config.ts
+```
+
+---
+
+## Entregas
+
+### Entrega 1 — Integral Indefinida (em andamento)
+**Escopo:**
+- [x] Scaffold backend + frontend alinhados
+- [ ] Integrais Imediatas (UI conectada)
+- [ ] Integrais Quasi-imediatas (UI conectada)
+- [ ] Substituição de Variável (UI conectada)
+- [ ] Integração por Partes (UI conectada)
+- [ ] Substituição Trigonométrica (UI conectada)
+
+**Status:** Fase 0 concluída — solver base funcionando, UI scaffolded
+
+---
+
+## Changelog
+
+### [0.1.0] — 2026-09-27
+**O que foi feito:**
+- Estrutura completa do projeto criada
+- `AGENT.md`, specs (`integral-indefinida.md`, `api-contract.md`, `ui-components.md`) e docs (`tabela-derivadas.md`, `tabela-integrais.md`, `decisoes.md`) criados
+- Backend: FastAPI + SymPy + Pydantic — solver funcional com detecção de técnica e geração de passos
+- Frontend: Vite + React + TypeScript + Tailwind CSS + KaTeX + Framer Motion scaffolded
+- Componentes criados: `KatexRenderer`, `TechniqueBadge`, `StepCard`, `SolutionDisplay`, `ExpressionInput`
+- Proxy Vite → FastAPI configurado (`/api` → `localhost:8000`)
+- TypeScript: 0 erros de compilação
+
+**PoW — Testes Backend (12/12 passando):**
+```
+tests/test_integral.py::test_integral_power          PASSED
+tests/test_integral.py::test_integral_constant       PASSED
+tests/test_integral.py::test_integral_exp            PASSED
+tests/test_integral.py::test_integral_sin            PASSED
+tests/test_integral.py::test_integral_cos            PASSED
+tests/test_integral.py::test_integral_one_over_x     PASSED
+tests/test_integral.py::test_integral_x_exp          PASSED
+tests/test_integral.py::test_integral_x_sin          PASSED
+tests/test_integral.py::test_steps_have_descriptions PASSED
+tests/test_integral.py::test_steps_numbered_sequentially PASSED
+tests/test_integral.py::test_invalid_expression_raises PASSED
+tests/test_integral.py::test_result_contains_C       PASSED
+======================== 12 passed in 1.14s ========================
+```
+
+### [0.2.0] — 2026-09-27
+**O que foi feito:** Aplicação completa do PANDORA Design System v1.2 no frontend
+
+**Mudanças:**
+- `index.css`: todos os tokens PANDORA como variáveis CSS (`--bg-base`, `--brand-blue`, `--text-primary`, etc.) — nenhum hex hardcoded em `.tsx`
+- `index.html`: fontes Inter + JetBrains Mono via Google Fonts; título e lang corrigidos
+- `App.tsx`: dark mode como default (`var(--bg-base)`); azul neon substituiu violet; cards com `bg-surface` + `border-subtle` + zero sombra; rounded-lg (8px industrial); hover universal azul neon
+- `TechniqueBadge.tsx`: cores semânticas PANDORA por técnica (verde=imediata, azul=substituição, amarelo=IBP, vermelho=trig)
+- `StepCard.tsx`: número do passo com token azul neon; trilha vertical com `var(--border)`; expressão em `bg-elevated`
+- `ExpressionInput.tsx`: input com `font-mono-data` (JetBrains Mono); hover universal azul neon nos botões de símbolo
+- `SolutionDisplay.tsx`: resultado final com border azul neon sem sombra; spinner com token
+
+**Regras PANDORA cumpridas:**
+- Zero hex hardcoded em `.tsx` ✓
+- Dark mode como default ✓
+- Hover universal azul neon ✓
+- Zero sombra, zero gradiente ✓
+- Inter + JetBrains Mono ✓
+- rounded-lg 8px (industrial, não arredondado) ✓
+- 4 cores semânticas nos badges ✓
+
+**PoW:** `npx tsc --noEmit` — 0 erros de compilação
+
+### [0.3.0] — 2026-09-27
+**O que foi feito:** Layout full-width + escala tipográfica aumentada
+
+**Mudanças:**
+- `App.tsx`: removido `max-w-3xl` → layout full-width com `px-10`; header mais alto (`h-16`); título da página `3.2rem`; padding de cards aumentado para `p-8`
+- `index.css`: `font-size` base aumentado de 16px → 18px; KaTeX base `1.4em`; classes `.katex-step` (`1.7em`) e `.katex-result` (`2.2em`) para escalonamento por contexto
+- `ExpressionInput.tsx`: input com `font-size: 1.4rem` e `padding: 1rem`; botões de símbolo `px-4 py-2 text-base`; preview `text-2xl`
+- `StepCard.tsx`: número do passo `w-10 h-10`; descrição `text-xl`; expressão com classe `.katex-step`
+- `SolutionDisplay.tsx`: título "Solução" em `1.6rem`; resultado final com classe `.katex-result` e `py-10`
+
+**PoW:** `npx tsc --noEmit` — 0 erros de compilação
+
+### [0.4.0] — 2026-09-27
+**O que foi feito:** Entrega vertical — Derivadas + Tabelas (backend + frontend juntos)
+
+**Backend:**
+- `derivative_solver.py`: solver passo a passo com 8 regras — constante, variável, soma, constante×função, quociente, produto, potência, funções elementares (sin/cos/tan/cot/sec/csc/exp/log/arcsin/arccos/arctan) com regra da cadeia automática
+- `routers/derivative.py`: `POST /api/v1/derivative/solve`
+- `tests/test_derivative.py`: 19 novos testes
+
+**Frontend:**
+- `pages/IntegraisPage.tsx`, `DerivadasPage.tsx`, `TabelasPage.tsx`: 3 páginas independentes
+- `data/tables.ts`: 18 derivadas + 21 integrais + 5 regras (dados estáticos com KaTeX)
+- `App.tsx`: navegação por estado entre 3 páginas
+- `ExpressionInput.tsx`: prop `submitLabel` para override do botão
+
+**PoW:**
+```
+31 passed in 0.83s  (19 derivadas + 12 integrais)
+npx tsc --noEmit — 0 erros
+```
+
+### [0.5.0] — 2026-09-27
+**O que foi feito:** Migração dark mode → light mode (PANDORA Light)
+
+**Mudanças:**
+- `index.css`: tokens completos do PANDORA light mode (`--bg-base: #F8FAFC`, `--text-primary: #09090B`, `--brand-blue: #0077CC`, etc.); `color-scheme: light`; novos tokens `--blue-tint`, `--blue-bg`, `--blue-border`, `--blue-border-active`, `--red-tint`, `--red-border` para eliminar rgba hardcoded nos componentes
+- Todos os 8 arquivos com rgba hardcoded atualizados para usar `var()`: `App.tsx`, `StepCard.tsx`, `SolutionDisplay.tsx`, `ExpressionInput.tsx`, `TechniqueBadge.tsx`, `IntegraisPage.tsx`, `DerivadasPage.tsx`, `TabelasPage.tsx`
+- `TabelasPage.tsx`: hover de linha usa `var(--bg-elevated)` em vez de `rgba` escuro
+
+**PoW:** `npx tsc --noEmit` — 0 erros de compilação
+
+### [1.0.0] — 2026-09-27
+**O que foi feito:** Suite de validação matemática + correção dos bugs encontrados por ela
+
+**Problema:** Os testes anteriores usavam string matching frágil (`"cos(x)" in result`) e cobriam poucos casos. Bugs passavam sem ser detectados.
+
+**Novo arquivo:** `tests/test_correctness.py`
+- 17 integrais imediatas + 9 quasi-imediatas — todas verificadas matematicamente
+- 22 derivadas cobrindo todas as regras da tabela
+- Validação via SymPy: `simplify(parsed_result - integrate(expr, x)) == 0`
+- Verificação: técnica correta, passos não são fallback, LaTeX usa `\ln`, constante K presente
+
+**Bugs encontrados e corrigidos pelos testes:**
+
+| Caso | Bug | Fix |
+|---|---|---|
+| `sqrt(x)` | Classificado como `trigonometric_substitution` | Bloco `Pow` movido antes do bloco sqrt |
+| `1/sqrt(1-x²)` | Idem + `ArcsinRule` sem handler | Handler adicionado + fix de classificação |
+| `1/(1+x²)` | `ArctanRule` sem handler → fallback genérico | Handler adicionado |
+| `1/cos(x)²`, `1/sin(x)²` | `DontKnowRule` → fallback genérico | Handler com descrição específica |
+| LaTeX arctan | `\operatorname{atan}` em vez de `\arctan` | `latex_utils.py`: replace adicionado |
+
+**PoW — 80 passed in 1.92s** (31 legacy + 49 novos)
+
+### [0.9.0] — 2026-09-27
+**O que foi feito:** Integral de tan(x) corrigida + `\ln` global + valor absoluto em log de trig
+
+**Problemas:**
+1. `∫tan(x) dx` exibia `-log(cos(x))` — faltava módulo e usava `log` em vez de `ln`
+2. `RewriteRule` (gerado pelo SymPy para tan) não tinha handler → caía no fallback genérico
+3. SymPy usa `\log` no LaTeX mas o padrão brasileiro é `\ln`
+
+**Correções:**
+- `latex_utils.py`: adicionado `ln_notation=True` na chamada de `_sympy_latex` — agora **todos** os resultados usam `\ln` em vez de `\log`
+- `integral_solver.py`:
+  - `_add_abs_to_log_trig()`: pós-processa o resultado substituindo `log(f_trig)` por `log(Abs(f_trig))` para qualquer trig (sin, cos, tan, cot, sec, csc)
+  - `RewriteRule` adicionado em `_extract_rule_steps`: mostra "Reescrevemos usando identidade: tan(x) = sin(x)/cos(x)" e delega os sub-passos
+  - Imports: adicionados `cot`, `sec`, `csc`, `Abs`
+
+**Resultado para tan(x):** `- \ln{\left(\left|{\cos{\left(x \right)}}\right| \right)} + K` ✓
+
+**PoW — 31 passed in 0.83s**
+
+### [0.8.0] — 2026-09-27
+**O que foi feito:** Correção da API do `integral_steps` (SymPy 1.13+) + caso especial n = -1 na regra da potência
+
+**Problema 1:** `_extract_rule_steps` usava API antiga do SymPy (`rule.context`, `rule.n`, `rule.components`, `rule.other`) que não existe mais em SymPy 1.13+. A função falhava silenciosamente e todo integral caia no fallback genérico de 2 passos.
+
+**Problema 2:** A regra da potência não mostrava a condição `n ≠ -1` nem o caso especial `1/x → ln|x|`.
+
+**Correção — `integral_solver.py`:**
+- `_extract_rule_steps` reescrito com API atual: `rule.integrand`, `rule.variable`, `rule.eval()`, `rule.substep`, `rule.substeps`
+- `PowerRule` (n concreto): "Regra da potência (vale para n ≠ -1): ... Aqui n = {n}"
+- `PowerRule` (n simbólico): menciona explicitamente o caso especial n = -1 com ln|x|
+- `ReciprocalRule` (1/x): passo dedicado explicando que é o caso n = -1 e por que xⁿ⁺¹/(n+1) não se aplica
+- `AlternativeRule` adicionado (SymPy 1.13 retorna este tipo para quasi-imediatas)
+- `SinRule`, `CosRule`, `ExpRule` com descrições específicas
+
+**PoW — 31 passed in 0.80s**
+
+### [0.7.0] — 2026-09-27
+**O que foi feito:** Correção da detecção de técnica (imediata vs quasi-imediata) + texto do aviso de fora de escopo
+
+**Problema:** `sin(x)`, `cos(x)`, `exp(x)` eram classificados como `quasi_immediate` porque a detecção usava `expr.has(sin)` sem verificar se o argumento era exatamente `x`.
+
+**Correção — `integral_solver.py`:**
+- `_detect_technique` reescrito com lógica precisa:
+  - Imediata: função elementar com argumento `x` direto (sin(x), cos(x), exp(x), log(x), xⁿ, etc.)
+  - Quasi-imediata: função elementar com argumento linear `ax+b` (sin(2x), exp(3x+1), (2x+1)³, etc.)
+  - Para `Add`: delega a cada termo e retorna a técnica mais complexa
+- Mapa `_TECHNIQUE_NAMES` e `_TECHNIQUE_ORDER` extraídos como constantes
+
+**Correção — `NotInScope.tsx`:**
+- Título alterado de "Ainda não estudado" → "Função não implementada ainda"
+
+**PoW — 31 passed in 0.84s:**
+```
+Classificações verificadas:
+sin(x)       -> immediate      ✓
+cos(x)       -> immediate      ✓
+exp(x)       -> immediate      ✓
+log(x)       -> immediate      ✓
+x**3         -> immediate      ✓
+sin(2*x)     -> quasi_immediate ✓
+cos(3*x+1)   -> quasi_immediate ✓
+exp(2*x)     -> quasi_immediate ✓
+(2*x+1)**3   -> quasi_immediate ✓
+x*sin(x)     -> integration_by_parts ✓
+```
+
+### [0.6.0] — 2026-09-27
+**O que foi feito:** Gate de aprendizado — frontend restrito a imediatas (backend intacto)
+
+**Decisão:** Backend mantém suporte completo a todas as técnicas. O frontend filtra com base no estágio atual. Para avançar o escopo, editar `utils/learningGate.ts`.
+
+**Arquivos novos:**
+- `utils/learningGate.ts`: `ALLOWED_INTEGRAL_TECHNIQUES`, `isIntegralInScope()`, `isDerivativeInScope()`, `blockedTechniqueName()`
+- `components/NotInScope.tsx`: aviso visual quando técnica está fora do escopo
+
+**Arquivos alterados:**
+- `IntegraisPage.tsx`: gate de integrais + badge "Conteúdo atual"
+- `DerivadasPage.tsx`: gate de derivadas + cards reduzidos a Potência/Constante/Soma/Exp-Log/Trig
+
+**PoW:** `npx tsc --noEmit` — 0 erros

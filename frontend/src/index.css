@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* ─── PANDORA Design System — Light Mode ─────────────────────────────────── */
+
+:root {
+  /* Cores semânticas — light mode */
+  --brand-blue:        #0077CC;
+  --brand-blue-light:  #99D6FF;
+  --brand-blue-dark:   #005599;
+  --brand-green:       #00C853;
+  --brand-green-light: #69F0AE;
+  --brand-green-dark:  #00E676;
+  --brand-yellow:      #D97706;
+  --brand-yellow-light:#FDE68A;
+  --brand-yellow-dark: #92400E;
+  --brand-red:         #D50000;
+  --brand-red-light:   #FF8A80;
+  --brand-red-dark:    #B71C1C;
+
+  /* Neutros — light mode */
+  --bg-base:        #F8FAFC;
+  --bg-surface:     #FFFFFF;
+  --bg-elevated:    #F1F5F9;
+  --bg-hover:       #E2E8F0;
+  --border:         #E4E4E7;
+  --border-subtle:  #F4F4F5;
+  --text-primary:   #09090B;
+  --text-secondary: #52525B;
+  --text-muted:     #71717A;
+
+  /* Hover universal — azul neon light */
+  --hover-bg:       rgba(0, 119, 204, 0.08);
+  --hover-border:   rgba(0, 119, 204, 0.35);
+
+  /* Tokens para transparentes — evita rgba hardcoded nos componentes */
+  --blue-tint:          rgba(0, 119, 204, 0.06);
+  --blue-bg:            rgba(0, 119, 204, 0.10);
+  --blue-border:        rgba(0, 119, 204, 0.22);
+  --blue-border-active: rgba(0, 119, 204, 0.45);
+  --red-tint:           rgba(213, 0, 0, 0.07);
+  --red-border:         rgba(213, 0, 0, 0.22);
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 18px;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100svh; }
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ─── KaTeX ───────────────────────────────────────────────────────────────── */
+
+.katex {
+  font-size: 1.4em;
+  color: var(--text-primary);
+}
+
+.katex-display { margin: 0; }
+
+.katex-step .katex  { font-size: 1.7em; }
+.katex-result .katex { font-size: 2.2em; }
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
