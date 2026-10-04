@@ -21,7 +21,8 @@ export function IntegraisPage() {
     setBlockedTechnique(null)
 
     try {
-      const result = await apiService.solveIntegral({ expression })
+      const expr = expression.replace(/\^/g, '**').replace(/\bln\(/g, 'log(')
+      const result = await apiService.solveIntegral({ expression: expr })
 
       if (!isIntegralInScope(result)) {
         // Técnica fora do escopo atual — backend resolveu, mas não exibimos
@@ -43,7 +44,7 @@ export function IntegraisPage() {
           Integral Indefinida
         </h1>
         <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-          Integrais imediatas e quasi-imediatas com resolução passo a passo.
+          Integrais imediatas e semi-imediatas com resolução passo a passo.
         </p>
       </div>
 
@@ -53,7 +54,7 @@ export function IntegraisPage() {
         style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border)' }}
       >
         <span style={{ color: 'var(--text-muted)' }}>Conteúdo atual:</span>
-        {['Integrais Imediatas', 'Quasi-imediatas'].map(t => (
+        {['Integrais Imediatas', 'Semi-imediatas'].map(t => (
           <span
             key={t}
             className="px-2.5 py-0.5 rounded font-mono-data text-sm"

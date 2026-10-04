@@ -1,16 +1,6 @@
+import { useRef } from 'react'
 import { KatexRenderer } from './KatexRenderer'
-
-const QUICK_SYMBOLS = [
-  { label: 'x²',    insert: 'x**2' },
-  { label: 'xⁿ',    insert: 'x**n' },
-  { label: '√x',    insert: 'sqrt(x)' },
-  { label: 'eˣ',    insert: 'exp(x)' },
-  { label: 'ln(x)', insert: 'log(x)' },
-  { label: 'sin(x)',insert: 'sin(x)' },
-  { label: 'cos(x)',insert: 'cos(x)' },
-  { label: 'tan(x)',insert: 'tan(x)' },
-  { label: '1/x',   insert: '1/x' },
-]
+import { CalcKeyboard } from './CalcKeyboard'
 
 interface Props {
   value: string
@@ -21,66 +11,66 @@ interface Props {
 }
 
 export function ExpressionInput({ value, onChange, onSubmit, isLoading, submitLabel = 'Integrar' }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
   function handleKey(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter' && !isLoading) onSubmit()
   }
 
-  function insertSymbol(sym: string) {
-    onChange(value ? `${value} * ${sym}` : sym)
+  function insertAtCursor(text: string) {
+    const input = inputRef.current
+    if (!input) { onChange(value + text); return }
+    const start = input.selectionStart ?? value.length
+    const end = input.selectionEnd ?? value.length
+    onChange(value.slice(0, start) + text + value.slice(end))
+    requestAnimationFrame(() => {
+      input.setSelectionRange(start + text.length, start + text.length)
+    })
+  }
+
+  function backspaceAtCursor() {
+    const input = inputRef.current
+    if (!input) { onChange(value.slice(0, -1)); return }
+    const start = input.selectionStart ?? value.length
+    const end = input.selectionEnd ?? value.length
+    if (start !== end) {
+      onChange(value.slice(0, start) + value.slice(end))
+      requestAnimationFrame(() => input.setSelectionRange(start, start))
+    } else if (start > 0) {
+      onChange(value.slice(0, start - 1) + value.slice(start))
+      requestAnimationFrame(() => input.setSelectionRange(start - 1, start - 1))
+    }
   }
 
   function toPreviewLatex(expr: string): string {
     return expr
-      .replace(/\*\*/g, '^')
       .replace(/\*/g, ' \\cdot ')
       .replace(/sqrt\(([^)]+)\)/g, '\\sqrt{$1}')
       .replace(/exp\(([^)]+)\)/g, 'e^{$1}')
+      .replace(/ln\(([^)]+)\)/g, '\\ln($1)')
       .replace(/log\(([^)]+)\)/g, '\\ln($1)')
       .replace(/sin\(([^)]+)\)/g, '\\sin($1)')
       .replace(/cos\(([^)]+)\)/g, '\\cos($1)')
       .replace(/tan\(([^)]+)\)/g, '\\tan($1)')
+      .replace(/\bpi\b/g, '\\pi')
   }
 
   const preview = value ? toPreviewLatex(value) : ''
 
   return (
-    <div className="space-y-5">
-      {/* Símbolos rápidos */}
-      <div className="flex flex-wrap gap-2">
-        {QUICK_SYMBOLS.map((s) => (
-          <button
-            key={s.label}
-            onClick={() => insertSymbol(s.insert)}
-            className="px-4 py-2 text-base rounded font-mono-data transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              color: 'var(--text-secondary)',
-              border: '1px solid var(--border)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.backgroundColor = 'var(--hover-bg)'
-              e.currentTarget.style.color = 'var(--brand-blue)'
-              e.currentTarget.style.borderColor = 'var(--blue-border-active, var(--hover-border))'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.backgroundColor = 'var(--bg-elevated)'
-              e.currentTarget.style.color = 'var(--text-secondary)'
-              e.currentTarget.style.borderColor = 'var(--border)'
-            }}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
+    <div className="space-y-4">
       {/* Input principal */}
       <div className="relative">
         <input
+          ref={inputRef}
           type="text"
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+              const v = e.target.value
+              if (/^[0-9a-zA-Z+\-*/^(). ]*$/.test(v)) onChange(v)
+            }}
           onKeyDown={handleKey}
-          placeholder="Ex: x**2 * sin(x)"
+          placeholder="Ex: x^2 + sin(x)"
           disabled={isLoading}
           className="w-full rounded-lg font-mono-data focus:outline-none transition-colors"
           style={{
@@ -124,15 +114,8 @@ export function ExpressionInput({ value, onChange, onSubmit, isLoading, submitLa
         </div>
       )}
 
-      <p className="text-base" style={{ color: 'var(--text-muted)' }}>
-        Sintaxe Python/SymPy:{' '}
-        {['x**2', 'exp(x)', 'sin(x)'].map(s => (
-          <code key={s} className="mx-1 px-2 py-0.5 rounded font-mono-data text-sm"
-            style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-secondary)', border: '1px solid var(--border)' }}>
-            {s}
-          </code>
-        ))}
-      </p>
+      {/* Teclado calculadora */}
+      <CalcKeyboard onInsert={insertAtCursor} onBackspace={backspaceAtCursor} />
     </div>
   )
 }

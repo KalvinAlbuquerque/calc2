@@ -1,17 +1,19 @@
 import { useState } from 'react'
+import { HomePage } from './pages/HomePage'
 import { IntegraisPage } from './pages/IntegraisPage'
 import { DerivadasPage } from './pages/DerivadasPage'
 import { TabelasPage } from './pages/TabelasPage'
 import type { PageId } from './types/solution'
 
 const NAV: { id: PageId; label: string }[] = [
+  { id: 'home',      label: 'Início' },
   { id: 'integrais', label: 'Integrais' },
   { id: 'derivadas', label: 'Derivadas' },
   { id: 'tabelas',   label: 'Tabelas' },
 ]
 
 export default function App() {
-  const [page, setPage] = useState<PageId>('integrais')
+  const [page, setPage] = useState<PageId>('home')
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-base)' }}>
@@ -72,6 +74,7 @@ export default function App() {
       </header>
 
       <main className="w-full px-10 py-12">
+        {page === 'home'      && <HomePage onNavigate={setPage} />}
         {page === 'integrais' && <IntegraisPage />}
         {page === 'derivadas' && <DerivadasPage />}
         {page === 'tabelas'   && <TabelasPage />}

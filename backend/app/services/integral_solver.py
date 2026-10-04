@@ -23,7 +23,7 @@ def _add_abs_to_log_trig(expr):
 
 _TECHNIQUE_NAMES = {
     "immediate": "Integral Imediata",
-    "quasi_immediate": "Integral Quasi-imediata",
+    "quasi_immediate": "Integral Semi-imediata",
     "substitution": "Substituição de Variável",
     "integration_by_parts": "Integração por Partes",
     "trigonometric_substitution": "Substituição Trigonométrica",
@@ -324,16 +324,36 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
     return steps
 
 
+def _parse_safe(expression: str, variable: str = "x"):
+    """Parseia expressão com mensagens de erro amigáveis."""
+    expr = expression.strip()
+    if not expr:
+        raise ValueError("Digite uma expressão matemática.")
+    if expr.count('(') != expr.count(')'):
+        diff = expr.count('(') - expr.count(')')
+        if diff > 0:
+            raise ValueError(f"Parêntese(s) não fechado(s): falta{'m' if diff > 1 else ''} {diff} ')' na expressão.")
+        else:
+            raise ValueError("Parêntese(s) extra(s): há ')' sem '(' correspondente.")
+    if expr[-1] in ('+', '-', '*', '/', '^', '('):
+        raise ValueError("Expressão incompleta: termina no meio de uma operação.")
+    try:
+        x = symbols(variable)
+        parsed = sympify(expr)
+        return x, parsed
+    except (SympifyError, Exception):
+        raise ValueError(
+            "Não foi possível interpretar a expressão. "
+            "Use a sintaxe da calculadora: sin(x), cos(x), x^2, ln(x), sqrt(x), exp(x)."
+        )
+
+
 def solve_integral(expression: str, variable: str = "x") -> SolutionResponse:
     """
     Ponto de entrada principal do solver de integrais.
     Parseia a expressão, detecta técnica, gera passos e retorna SolutionResponse.
     """
-    try:
-        x = symbols(variable)
-        expr = sympify(expression)
-    except (SympifyError, Exception) as e:
-        raise ValueError(f"Expressão inválida: {expression}. Detalhe: {e}")
+    x, expr = _parse_safe(expression, variable)
 
     technique_id, technique_name = _detect_technique(expr, x)
 

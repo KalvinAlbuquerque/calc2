@@ -27,4 +27,4 @@ export type TechniqueId =
   | 'trigonometric_substitution'
   | 'derivative'
 
-export type PageId = 'integrais' | 'derivadas' | 'tabelas'
+export type PageId = 'home' | 'integrais' | 'derivadas' | 'tabelas'

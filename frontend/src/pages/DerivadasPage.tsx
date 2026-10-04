@@ -30,7 +30,8 @@ export function DerivadasPage() {
     setBlockedTechnique(null)
 
     try {
-      const result = await apiService.solveDerivative({ expression })
+      const expr = expression.replace(/\^/g, '**').replace(/\bln\(/g, 'log(')
+      const result = await apiService.solveDerivative({ expression: expr })
 
       if (!isDerivativeInScope(result)) {
         // Regra avançada detectada — backend resolveu, mas não exibimos

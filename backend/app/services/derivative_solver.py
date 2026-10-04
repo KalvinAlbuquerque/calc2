@@ -280,12 +280,32 @@ def _generate_steps(expr, x) -> list[Step]:
 
 # ── Ponto de entrada ─────────────────────────────────────────────────────────
 
-def solve_derivative(expression: str, variable: str = "x") -> SolutionResponse:
+def _parse_safe(expression: str, variable: str = "x"):
+    """Parseia expressão com mensagens de erro amigáveis."""
+    expr = expression.strip()
+    if not expr:
+        raise ValueError("Digite uma expressão matemática.")
+    if expr.count('(') != expr.count(')'):
+        d = expr.count('(') - expr.count(')')
+        if d > 0:
+            raise ValueError(f"Parêntese(s) não fechado(s): falta{'m' if d > 1 else ''} {d} ')' na expressão.")
+        else:
+            raise ValueError("Parêntese(s) extra(s): há ')' sem '(' correspondente.")
+    if expr[-1] in ('+', '-', '*', '/', '^', '('):
+        raise ValueError("Expressão incompleta: termina no meio de uma operação.")
     try:
         x = symbols(variable)
-        expr = sympify(expression)
-    except (SympifyError, Exception) as e:
-        raise ValueError(f"Expressão inválida: {expression}. Detalhe: {e}")
+        parsed = sympify(expr)
+        return x, parsed
+    except (SympifyError, Exception):
+        raise ValueError(
+            "Não foi possível interpretar a expressão. "
+            "Use a sintaxe da calculadora: sin(x), cos(x), x^2, ln(x), sqrt(x), exp(x)."
+        )
+
+
+def solve_derivative(expression: str, variable: str = "x") -> SolutionResponse:
+    x, expr = _parse_safe(expression, variable)
 
     steps = _generate_steps(expr, x)
     result = diff(expr, x)
