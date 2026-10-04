@@ -382,7 +382,7 @@ export function HomePage({ onNavigate }: Props) {
           {[
             { expr: '\\int e^{2x}\\, dx',   result: '\\tfrac{1}{2}\\,e^{2x} + C',          tag: 'a = 2' },
             { expr: '\\int \\cos(5x)\\, dx', result: '\\tfrac{1}{5}\\sin(5x) + C',          tag: 'a = 5' },
-            { expr: '\\int (2x+1)^3\\, dx',  result: '\\tfrac{(2x+1)^4}{8} + C',            tag: 'a = 2,\\; n = 3' },
+            { expr: '\\int (2x+1)^3\\, dx',  result: '\\tfrac{(2x+1)^4}{8} + C',            tag: 'a = 2' },
           ].map(item => (
             <div
               key={item.expr}
