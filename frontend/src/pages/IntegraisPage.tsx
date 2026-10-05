@@ -21,7 +21,10 @@ export function IntegraisPage() {
     setBlockedTechnique(null)
 
     try {
-      const expr = expression.replace(/\^/g, '**').replace(/\bln\(/g, 'log(')
+      const expr = expression
+        .replace(/(\d)([a-zA-Z])/g, '$1*$2')
+        .replace(/\^/g, '**')
+        .replace(/\bln\(/g, 'log(')
       const result = await apiService.solveIntegral({ expression: expr })
 
       if (!isIntegralInScope(result)) {
