@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { HomePage } from './pages/HomePage'
 import { IntegraisPage } from './pages/IntegraisPage'
 import { DerivadasPage } from './pages/DerivadasPage'
-import { TabelasPage } from './pages/TabelasPage'
+import { ExplicacoesPage } from './pages/ExplicacoesPage'
 import type { PageId } from './types/solution'
 
 const NAV: { id: PageId; label: string }[] = [
   { id: 'home',      label: 'Início' },
   { id: 'integrais', label: 'Integrais' },
   { id: 'derivadas', label: 'Derivadas' },
-  { id: 'tabelas',   label: 'Tabelas' },
+  { id: 'explicacoes', label: 'Explicações' },
 ]
 
 export default function App() {
@@ -77,7 +77,7 @@ export default function App() {
         {page === 'home'      && <HomePage onNavigate={setPage} />}
         {page === 'integrais' && <IntegraisPage />}
         {page === 'derivadas' && <DerivadasPage />}
-        {page === 'tabelas'   && <TabelasPage />}
+        {page === 'explicacoes' && <ExplicacoesPage />}
       </main>
 
     </div>

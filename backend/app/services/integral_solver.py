@@ -324,6 +324,71 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
     return steps
 
 
+def _build_quasi_immediate_steps(expr, x) -> list[Step]:
+    """Passos didáticos para ∫f(ax+b)dx = (1/a)·F(ax+b) + C — sem mencionar substituição."""
+    from sympy import Pow, integrate
+
+    # Identify the linear inner argument (ax+b)
+    if isinstance(expr, Pow):
+        base, exp_val = expr.args
+        inner = base if base.has(x) else (exp_val if exp_val.has(x) else None)
+    elif expr.args:
+        inner = expr.args[0]
+    else:
+        inner = None
+
+    if inner is None:
+        return []
+
+    # Extract a (coefficient of x in ax+b)
+    a = 1
+    try:
+        poly = inner.as_poly(x)
+        if poly and poly.degree() == 1:
+            a = poly.nth(1)
+    except Exception:
+        pass
+
+    base_func = expr.subs(inner, x)
+    base_integral = integrate(base_func, x)
+
+    return [
+        Step(
+            step_number=1,
+            description=(
+                f"O argumento da função não é apenas x — é '{inner}'. "
+                f"Isso é uma expressão linear ax+b com a = {a}. "
+                f"Usamos a regra semi-imediata."
+            ),
+            expression=str(expr),
+            expression_latex=f"\\int {_to_latex(expr)} \\, dx"
+        ),
+        Step(
+            step_number=2,
+            description=(
+                f"Da tabela de integrais (com argumento direto x): "
+                f"∫{str(base_func)} dx = {str(base_integral)} + C."
+            ),
+            expression=f"∫ {str(base_func)} dx = {str(base_integral)} + C",
+            expression_latex=(
+                f"\\int {_to_latex(base_func)} \\, dx = {_to_latex(base_integral)} + C"
+            )
+        ),
+        Step(
+            step_number=3,
+            description=(
+                f"Regra semi-imediata: trocamos x pelo argumento '{inner}' "
+                f"no resultado da tabela e dividimos por a = {a}."
+            ),
+            expression=f"(1/{a}) · ({str(base_integral.subs(x, inner))})",
+            expression_latex=(
+                f"\\frac{{1}}{{{_to_latex(a)}}} \\cdot "
+                f"\\left( {_to_latex(base_integral.subs(x, inner))} \\right)"
+            )
+        ),
+    ]
+
+
 def _parse_safe(expression: str, variable: str = "x"):
     """Parseia expressão com mensagens de erro amigáveis."""
     expr = expression.strip()
@@ -357,7 +422,10 @@ def solve_integral(expression: str, variable: str = "x") -> SolutionResponse:
 
     technique_id, technique_name = _detect_technique(expr, x)
 
-    steps = _build_steps_from_sympy(expr, x)
+    if technique_id == "quasi_immediate":
+        steps = _build_quasi_immediate_steps(expr, x)
+    else:
+        steps = _build_steps_from_sympy(expr, x)
 
     # Sempre calcula o resultado final com SymPy como ground truth
     result = integrate(expr, x)

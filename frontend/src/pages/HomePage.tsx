@@ -226,7 +226,7 @@ export function HomePage({ onNavigate }: Props) {
         </p>
 
         <button
-          onClick={() => onNavigate('tabelas')}
+          onClick={() => onNavigate('explicacoes')}
           className="flex items-center gap-3 w-full rounded-lg px-5 py-4 text-left transition-colors"
           style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--blue-border)' }}
           onMouseEnter={e => { e.currentTarget.style.backgroundColor = 'var(--blue-bg)' }}

@@ -201,9 +201,9 @@ function DataTable({ rows, searchTerm, col1, col2 }: DataTableProps) {
   )
 }
 
-// ── página ────────────────────────────────────────────────────────────────────
+// ── conteúdo (reutilizável como sub-aba) ──────────────────────────────────────
 
-export function TabelasPage() {
+export function TabelasContent() {
   const [activeTab, setActiveTab] = useState<Tab>('integrais')
   const [search, setSearch] = useState('')
 
@@ -216,17 +216,7 @@ export function TabelasPage() {
   const active = tabs.find(t => t.id === activeTab)!
 
   return (
-    <div className="space-y-8">
-
-      {/* Título */}
-      <div>
-        <h1 className="font-bold mb-3 leading-tight" style={{ color: 'var(--text-primary)', fontSize: '3.2rem' }}>
-          Tabelas de Referência
-        </h1>
-        <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-          Consulta rápida de integrais, derivadas e regras de derivação.
-        </p>
-      </div>
+    <div className="space-y-6">
 
       {/* Controles */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -300,6 +290,24 @@ export function TabelasPage() {
         <DataTable rows={DERIVATIVE_RULES}  searchTerm={search} col1={active.col1} col2={active.col2} />
       )}
 
+    </div>
+  )
+}
+
+// ── página standalone ─────────────────────────────────────────────────────────
+
+export function TabelasPage() {
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-bold mb-3 leading-tight" style={{ color: 'var(--text-primary)', fontSize: '3.2rem' }}>
+          Tabelas de Referência
+        </h1>
+        <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
+          Consulta rápida de integrais, derivadas e regras de derivação.
+        </p>
+      </div>
+      <TabelasContent />
     </div>
   )
 }
