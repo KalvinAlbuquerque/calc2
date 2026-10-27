@@ -59,12 +59,22 @@ INTEGRAL_CASES = [
     ("exp(x)",             "immediate",       "eˣ"),
     ("sin(x)",             "immediate",       "sin(x)"),
     ("cos(x)",             "immediate",       "cos(x)"),
-    ("tan(x)",             "substitution",    "tan(x) → requer substituição u=cos(x)"),
-    ("cot(x)",             "substitution",    "cot(x) → requer substituição u=sin(x)"),
     ("1/cos(x)**2",        "immediate",       "sec²(x) → tan x"),
     ("1/sin(x)**2",        "immediate",       "csc²(x) → -cot x"),
     ("1/(1+x**2)",         "immediate",       "1/(1+x²) → arctan x"),
     ("1/sqrt(1-x**2)",     "immediate",       "1/√(1-x²) → arcsin x"),
+    # ── Substituição de variável ─────────────────────────────────────────────
+    ("tan(x)",             "substitution",    "tan(x)"),
+    ("cot(x)",             "substitution",    "cot(x)"),
+    ("x/(x**2+1)",         "substitution",    "sub x/(x²+1)"),
+    ("sin(x)*cos(x)",      "substitution",    "sub sin(x)cos(x)"),
+    # ── Integração por partes ────────────────────────────────────────────────
+    ("x*exp(x)",           "integration_by_parts", "IBP x·eˣ"),
+    ("x*sin(x)",           "integration_by_parts", "IBP x·sin(x)"),
+    ("x*cos(x)",           "integration_by_parts", "IBP x·cos(x)"),
+    # ── Substituição trigonométrica ──────────────────────────────────────────
+    ("sqrt(1-x**2)",       "trigonometric_substitution", "trig sub √(1-x²)"),
+    ("sqrt(4-x**2)",       "trigonometric_substitution", "trig sub √(4-x²)"),
     # ── Quasi-imediatas ──────────────────────────────────────────────────────
     ("sin(2*x)",           "quasi_immediate", "sin(2x)"),
     ("cos(3*x)",           "quasi_immediate", "cos(3x)"),

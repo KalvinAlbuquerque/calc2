@@ -8,6 +8,9 @@ import type { SolutionResponse } from '../types/solution'
 export const ALLOWED_INTEGRAL_TECHNIQUES = new Set([
   'immediate',
   'quasi_immediate',
+  'substitution',
+  'integration_by_parts',
+  'trigonometric_substitution',
 ])
 
 /**

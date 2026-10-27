@@ -85,20 +85,39 @@ calculo2/
 
 ## Entregas
 
-### Entrega 1 — Integral Indefinida (em andamento)
+### Entrega 1 — Integral Indefinida (concluída)
 **Escopo:**
 - [x] Scaffold backend + frontend alinhados
-- [ ] Integrais Imediatas (UI conectada)
-- [ ] Integrais Quasi-imediatas (UI conectada)
-- [ ] Substituição de Variável (UI conectada)
-- [ ] Integração por Partes (UI conectada)
-- [ ] Substituição Trigonométrica (UI conectada)
+- [x] Integrais Imediatas (UI conectada)
+- [x] Integrais Quasi-imediatas (UI conectada)
+- [x] Substituição de Variável (UI conectada)
+- [x] Integração por Partes (UI conectada)
+- [x] Substituição Trigonométrica (UI conectada)
 
-**Status:** Fase 0 concluída — solver base funcionando, UI scaffolded
+**Status:** Entrega 1 completa — todas as técnicas funcionando no backend e desbloqueadas no frontend
 
 ---
 
 ## Changelog
+
+### [1.1.0] — 2026-10-26
+**O que foi feito:** Desbloqueio de todas as técnicas de integração + handler SqrtQuadraticRule
+
+**Backend:**
+- `integral_solver.py`: adicionado handler `SqrtQuadraticRule` (SymPy 1.13 usa este tipo para `sqrt(a − cx²)` e `sqrt(a + cx²)` em vez de `TrigSubstitutionRule`) — mostra a substituição trigonométrica adequada (sin ou tan conforme o sinal de `c`)
+- `integral_solver.py`: adicionado handler `TrigSubstitutionRule` (presente em versões mais antigas do SymPy, mantido por compatibilidade)
+
+**Frontend:**
+- `learningGate.ts`: desbloqueadas técnicas `substitution`, `integration_by_parts`, `trigonometric_substitution`
+- `IntegraisPage.tsx`: badges atualizados com todas as 5 técnicas; descrição atualizada
+
+**Testes:**
+- `test_correctness.py`: +10 casos (substituição: tan, cot, x/(x²+1), sin·cos; IBP: x·eˣ, x·sin, x·cos; trig sub: √(1−x²), √(4−x²))
+- Duplicatas tan/cot removidas (estavam em duas seções)
+
+**PoW — 87 passed in 1.84s** (56 correctness + 31 legacy)
+
+---
 
 ### [0.1.0] — 2026-09-27
 **O que foi feito:**

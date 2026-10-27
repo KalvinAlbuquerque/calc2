@@ -47,7 +47,7 @@ export function IntegraisPage() {
           Integral Indefinida
         </h1>
         <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-          Integrais imediatas e semi-imediatas com resolução passo a passo.
+          Resolução passo a passo de integrais indefinidas.
         </p>
       </div>
 
@@ -56,8 +56,8 @@ export function IntegraisPage() {
         className="flex flex-wrap gap-2 items-center px-5 py-3 rounded-lg text-base"
         style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border)' }}
       >
-        <span style={{ color: 'var(--text-muted)' }}>Conteúdo atual:</span>
-        {['Integrais Imediatas', 'Semi-imediatas'].map(t => (
+        <span style={{ color: 'var(--text-muted)' }}>Técnicas disponíveis:</span>
+        {['Imediatas', 'Semi-imediatas', 'Substituição', 'Int. por Partes', 'Sub. Trigonométrica'].map(t => (
           <span
             key={t}
             className="px-2.5 py-0.5 rounded font-mono-data text-sm"

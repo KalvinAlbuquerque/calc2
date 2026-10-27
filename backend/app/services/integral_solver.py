@@ -312,6 +312,55 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         steps.extend(_extract_rule_steps(rule.substep, x))
         steps.append(("Resultado.", result))
 
+    elif rule_type == "TrigSubstitutionRule":
+        theta = rule.theta
+        func_call = rule.func(theta)
+        try:
+            dx_expr = func_call.diff(theta)
+        except Exception:
+            dx_expr = "..."
+        steps.append((
+            f"Substituição trigonométrica: seja x = {func_call}. "
+            f"Então dx = {dx_expr} dθ.",
+            rule.integrand
+        ))
+        steps.append((
+            "Reescrevemos a integral em termos de θ usando identidades trigonométricas.",
+            rule.rewritten
+        ))
+        steps.extend(_extract_rule_steps(rule.substep, theta))
+        steps.append((
+            "Retornamos para a variável original x via triângulo retângulo.",
+            result
+        ))
+
+    elif rule_type == "SqrtQuadraticRule":
+        from sympy import sqrt as _sqrt, Rational as _Rat, UnevaluatedExpr
+        a, b, c = rule.a, rule.b, rule.c
+        if c < 0 and b == 0:
+            r_val = _sqrt(_Rat(a, abs(c)))
+            steps.append((
+                f"Radicando quadrático: √({a} − {abs(c)}x²). "
+                f"Substituição: x = {r_val}·sin(θ), dx = {r_val}·cos(θ) dθ. "
+                f"Identidade: 1 − sin²θ = cos²θ.",
+                rule.integrand
+            ))
+        elif c > 0 and b == 0:
+            r_val = _sqrt(_Rat(a, c))
+            steps.append((
+                f"Radicando quadrático: √({a} + {c}x²). "
+                f"Substituição: x = {r_val}·tan(θ), dx = {r_val}·sec²(θ) dθ. "
+                f"Identidade: 1 + tan²θ = sec²θ.",
+                rule.integrand
+            ))
+        else:
+            steps.append((
+                f"Radicando quadrático √({c}x² + {b}x + {a}). "
+                "Completamos o quadrado e aplicamos substituição trigonométrica.",
+                rule.integrand
+            ))
+        steps.append(("Resultado após substituição e retorno à variável x.", result))
+
     elif rule_type == "AlternativeRule":
         if rule.alternatives:
             steps.extend(_extract_rule_steps(rule.alternatives[0], x))
