@@ -100,6 +100,36 @@ calculo2/
 
 ## Changelog
 
+### [1.5.0 — Laboratório geral] — 2026-11-08
+**O que foi feito:** Entrada livre de f(x), limites e g(x); preparação validada pelo backend com árvore matemática interpretada localmente. Gráfico com sinais negativos e limites invertidos/iguais, acumulação da função aplicada, propriedades numéricas e gráficos para funções informadas. Exemplos fixos viraram atalhos/explicações guiadas. Sem valor exato fictício: referência vinculada à versão e obtida pelo TFC. Edição separada de aplicação, cancelamento e preservação do último gráfico válido. Contrato da API, README, spec e DAR-010 atualizados.
+
+**PoW real:** Backend `pytest -q`: **151 passed in 8.88s**. Frontend `npm test`: **49 passed, 0 failed**. Casos reais exportados de Python e interpretados em TypeScript validam 12 funções/intervalos; cobertura adicional para domínio, signos, limites, extremos de amostragem e rotas ASGI. `npm run build`: aprovado; `npm run lint`: sem erros e somente aviso preexistente em `NotInScope.tsx`. Não foi feita revisão visual ou interação real em navegador; essa pendência continua explícita.
+
+### [Planejamento — laboratório geral] — 2026-11-08
+**O que foi feito:** Entrada livre de função e limites adicionada explicitamente ao plano de `specs/plataforma-unificada.md`, incluindo gráfico com sinal, somas, TFC, aplicação às propriedades e validação de domínio. Separadas as pendências de implementação, QA em navegador e futuras integrações. Alteração somente documental, sem novos testes executados.
+
+### [1.4.0 — Conteúdo didático] — 2026-11-08
+**O que foi feito:** TFC partes I e II com gráfico de acumulação e leitura de taxa instantânea; quatro propriedades com gráficos e controles (orientação, divisão, coeficientes e comparação); questão de Riemann com radios nativos, conferência explícita, dicas específicas e nova tentativa. Atividade no módulo e em `/#/pratica`, com componente compartilhado. Hipóteses matemáticas e limites da atividade explícitos. Sem dependências ou alterações de backend.
+
+**PoW real:** `npm test`: **27 passed, 0 failed**. Novos testes verificam identidades por quadratura, derivada por diferenças finitas, sintaxe KaTeX, renderização e transições do estado da questão. `npm run build`: TypeScript + Vite aprovado, 447 módulos. `npm run lint`: 0 erros, aviso preexistente em `NotInScope.tsx`. Backend não reexecutado nesta etapa; último resultado: 121 testes passando na entrega 1.3.0. Revisão visual e interações reais no navegador permanecem pendentes.
+
+### [1.3.0] — 2026-11-08
+**O que foi feito:** Entrega vertical da ponte entre Riemann e TFC. Novo endpoint `/api/v1/integral/definite/solve`, schemas e serviço com parser restrito, continuidade no intervalo e avaliação simbólica dos limites. Frontend com botão de resolução, passos, tratamento de erros/cancelamento e comparação atualizada localmente. Expressões do catálogo mapeadas para SymPy e limite `pi` preservado. Contrato, spec e DAR-008 atualizados.
+
+**PoW real:** Backend `pytest -q`: **121 passed in 4.47s** (34 novos casos, incluindo os seis exemplos, domínio, limites invertidos/iguais, erro 501 e aplicação ASGI). Frontend `npm test`: **18 passed, 0 failed**. `npm run build`: aprovado, 442 módulos. `npm run lint`: 0 erros, aviso preexistente em `NotInScope.tsx`. Revisão visual e interação em navegador permanecem pendentes; testes de UI são de renderização estática e cliente HTTP simulado.
+
+### [1.2.0 — Frontend] — 2026-11-08
+**O que foi feito:** Primeiro marco da plataforma unificada: home com gráfico, navegação por URL hash e histórico, páginas com lazy loading, referências acessíveis separadamente e módulo de integral definida com seis funções, três somas de Riemann, 2–1.000 retângulos e lupa acessível por controles. Catálogo, funções numéricas e gráfico foram separados. Introdução anterior às primitivas preservada em Explicações. Backend e solvers não alterados.
+
+**Docs:** Acompanhamento em `specs/plataforma-unificada.md`; decisões em DAR-007. A ponte com o backend, TFC completo, propriedades e prática permanecem para próximas entregas.
+
+**PoW real:** `npm test`: 14 passed, 0 failed (cálculos e renderização estática, incluindo o componente de passos existente). `npm run build`: TypeScript + Vite aprovado, 441 módulos transformados. `npm run lint`: 0 erros; aviso preexistente de parâmetro não usado em `NotInScope.tsx`. Backend: `python3.13.exe -m pytest -q` pelo caminho absoluto instalado, **87 passed in 3.05s**. Sem navegador conectado: revisão visual e interação desktop/mobile pendentes.
+
+### [Planejamento] — 2026-11-08
+**O que foi feito:** Análise estática do Integral Lab (`Downloads/calc2-main/calc2-main`) e abertura de `specs/plataforma-unificada.md`, com inventário, complementaridade, integração de frontend/backend, entregas e critérios de aceite. Proposta arquitetural registrada em DAR-006 de `docs/decisoes.md`.
+
+**Validação:** Conferência documental contra código e configurações dos dois projetos. Nenhum código de aplicação foi alterado; build, testes e validação visual não foram executados nesta entrega documental. Os números de PoW anteriores não representam uma nova execução.
+
 ### [1.1.0] — 2026-10-26
 **O que foi feito:** Desbloqueio de todas as técnicas de integração + handler SqrtQuadraticRule
 

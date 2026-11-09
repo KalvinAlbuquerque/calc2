@@ -1,23 +1,34 @@
-import type { SolveRequest, SolutionResponse } from '../types/solution'
+import type { SolveRequest, SolutionResponse, DefiniteRequest, DefiniteResponse, PreparedIntegral } from '../types/solution'
 
-const BASE_URL = import.meta.env.VITE_API_URL ?? ''
+const BASE_URL = import.meta.env?.VITE_API_URL ?? ''
 
-async function post<T>(path: string, body: unknown): Promise<T> {
+async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal,
   })
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }))
-    throw new Error(err.detail ?? 'Erro desconhecido')
+    const detail = err.detail
+    const message = typeof detail === 'string' ? detail
+      : Array.isArray(detail) ? 'Confira a expressão e os limites informados.'
+      : detail?.message ?? 'Não foi possível concluir o cálculo. Tente novamente.'
+    throw new Error(message)
   }
 
   return res.json() as Promise<T>
 }
 
 export const apiService = {
+  prepareIntegral(req: DefiniteRequest, signal?: AbortSignal): Promise<PreparedIntegral> {
+    return post<PreparedIntegral>('/api/v1/integral/definite/prepare', req, signal)
+  },
+  solveDefinite(req: DefiniteRequest, signal?: AbortSignal): Promise<DefiniteResponse> {
+    return post<DefiniteResponse>('/api/v1/integral/definite/solve', req, signal)
+  },
   solveIntegral(req: SolveRequest): Promise<SolutionResponse> {
     return post<SolutionResponse>('/api/v1/integral/solve', req)
   },

@@ -1,0 +1,893 @@
+[
+  {
+    "prepared": {
+      "expression": "cos(x)",
+      "expression_latex": "\\cos{\\left(x \\right)}",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "pi",
+      "a": 0.0,
+      "b": 3.141592653589793,
+      "tree": {
+        "op": "call",
+        "value": "cos",
+        "children": [
+          {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": 1.0
+      },
+      {
+        "x": 0.39269908169872414,
+        "y": 0.9238795325112867
+      },
+      {
+        "x": 0.7853981633974483,
+        "y": 0.7071067811865476
+      },
+      {
+        "x": 1.1780972450961724,
+        "y": 0.38268343236508984
+      },
+      {
+        "x": 1.5707963267948966,
+        "y": 6.123233995736766e-17
+      },
+      {
+        "x": 1.9634954084936207,
+        "y": -0.3826834323650897
+      },
+      {
+        "x": 2.356194490192345,
+        "y": -0.7071067811865475
+      },
+      {
+        "x": 2.748893571891069,
+        "y": -0.9238795325112867
+      },
+      {
+        "x": 3.141592653589793,
+        "y": -1.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "x",
+      "expression_latex": "x",
+      "variable": "x",
+      "lower_bound": "-1",
+      "upper_bound": "1",
+      "a": -1.0,
+      "b": 1.0,
+      "tree": {
+        "op": "variable",
+        "value": null,
+        "children": []
+      }
+    },
+    "samples": [
+      {
+        "x": -1.0,
+        "y": -1.0
+      },
+      {
+        "x": -0.75,
+        "y": -0.75
+      },
+      {
+        "x": -0.5,
+        "y": -0.5
+      },
+      {
+        "x": -0.25,
+        "y": -0.25
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.25,
+        "y": 0.25
+      },
+      {
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "x": 0.75,
+        "y": 0.75
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "-x**2",
+      "expression_latex": "- x^{2}",
+      "variable": "x",
+      "lower_bound": "-2",
+      "upper_bound": "2",
+      "a": -2.0,
+      "b": 2.0,
+      "tree": {
+        "op": "neg",
+        "value": null,
+        "children": [
+          {
+            "op": "pow",
+            "value": null,
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              },
+              {
+                "op": "number",
+                "value": "2",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": -2.0,
+        "y": -4.0
+      },
+      {
+        "x": -1.5,
+        "y": -2.25
+      },
+      {
+        "x": -1.0,
+        "y": -1.0
+      },
+      {
+        "x": -0.5,
+        "y": -0.25
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": -0.25
+      },
+      {
+        "x": 1.0,
+        "y": -1.0
+      },
+      {
+        "x": 1.5,
+        "y": -2.25
+      },
+      {
+        "x": 2.0,
+        "y": -4.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "sin(x)",
+      "expression_latex": "\\sin{\\left(x \\right)}",
+      "variable": "x",
+      "lower_bound": "pi",
+      "upper_bound": "0",
+      "a": 3.141592653589793,
+      "b": 0.0,
+      "tree": {
+        "op": "call",
+        "value": "sin",
+        "children": [
+          {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 3.141592653589793,
+        "y": 1.2246467991473532e-16
+      },
+      {
+        "x": 2.748893571891069,
+        "y": 0.3826834323650899
+      },
+      {
+        "x": 2.356194490192345,
+        "y": 0.7071067811865476
+      },
+      {
+        "x": 1.9634954084936207,
+        "y": 0.9238795325112867
+      },
+      {
+        "x": 1.5707963267948966,
+        "y": 1.0
+      },
+      {
+        "x": 1.1780972450961724,
+        "y": 0.9238795325112867
+      },
+      {
+        "x": 0.7853981633974483,
+        "y": 0.7071067811865475
+      },
+      {
+        "x": 0.39269908169872414,
+        "y": 0.3826834323650898
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "0",
+      "expression_latex": "0",
+      "variable": "x",
+      "lower_bound": "1",
+      "upper_bound": "1",
+      "a": 1.0,
+      "b": 1.0,
+      "tree": {
+        "op": "number",
+        "value": "0",
+        "children": []
+      }
+    },
+    "samples": [
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.0,
+        "y": 0.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "sqrt(x)",
+      "expression_latex": "\\sqrt{x}",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "0",
+      "a": 0.0,
+      "b": 0.0,
+      "tree": {
+        "op": "call",
+        "value": "sqrt",
+        "children": [
+          {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0,
+        "y": 0.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "2-Abs(x-2)",
+      "expression_latex": "2 - \\left|{x - 2}\\right|",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "4",
+      "a": 0.0,
+      "b": 4.0,
+      "tree": {
+        "op": "sub",
+        "value": null,
+        "children": [
+          {
+            "op": "number",
+            "value": "2",
+            "children": []
+          },
+          {
+            "op": "call",
+            "value": "Abs",
+            "children": [
+              {
+                "op": "sub",
+                "value": null,
+                "children": [
+                  {
+                    "op": "variable",
+                    "value": null,
+                    "children": []
+                  },
+                  {
+                    "op": "number",
+                    "value": "2",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": 0.5
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      },
+      {
+        "x": 1.5,
+        "y": 1.5
+      },
+      {
+        "x": 2.0,
+        "y": 2.0
+      },
+      {
+        "x": 2.5,
+        "y": 1.5
+      },
+      {
+        "x": 3.0,
+        "y": 1.0
+      },
+      {
+        "x": 3.5,
+        "y": 0.5
+      },
+      {
+        "x": 4.0,
+        "y": 0.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "sqrt(4-(x-2)**2)",
+      "expression_latex": "\\sqrt{4 - \\left(x - 2\\right)^{2}}",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "4",
+      "a": 0.0,
+      "b": 4.0,
+      "tree": {
+        "op": "call",
+        "value": "sqrt",
+        "children": [
+          {
+            "op": "sub",
+            "value": null,
+            "children": [
+              {
+                "op": "number",
+                "value": "4",
+                "children": []
+              },
+              {
+                "op": "pow",
+                "value": null,
+                "children": [
+                  {
+                    "op": "sub",
+                    "value": null,
+                    "children": [
+                      {
+                        "op": "variable",
+                        "value": null,
+                        "children": []
+                      },
+                      {
+                        "op": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "op": "number",
+                    "value": "2",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.5,
+        "y": 1.3228756555322954
+      },
+      {
+        "x": 1.0,
+        "y": 1.7320508075688772
+      },
+      {
+        "x": 1.5,
+        "y": 1.9364916731037085
+      },
+      {
+        "x": 2.0,
+        "y": 2.0
+      },
+      {
+        "x": 2.5,
+        "y": 1.9364916731037085
+      },
+      {
+        "x": 3.0,
+        "y": 1.7320508075688772
+      },
+      {
+        "x": 3.5,
+        "y": 1.3228756555322954
+      },
+      {
+        "x": 4.0,
+        "y": 0.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "exp(-x**4)",
+      "expression_latex": "e^{- x^{4}}",
+      "variable": "x",
+      "lower_bound": "-1",
+      "upper_bound": "1",
+      "a": -1.0,
+      "b": 1.0,
+      "tree": {
+        "op": "call",
+        "value": "exp",
+        "children": [
+          {
+            "op": "neg",
+            "value": null,
+            "children": [
+              {
+                "op": "pow",
+                "value": null,
+                "children": [
+                  {
+                    "op": "variable",
+                    "value": null,
+                    "children": []
+                  },
+                  {
+                    "op": "number",
+                    "value": "4",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": -1.0,
+        "y": 0.36787944117144233
+      },
+      {
+        "x": -0.75,
+        "y": 0.7287633299194912
+      },
+      {
+        "x": -0.5,
+        "y": 0.9394130628134758
+      },
+      {
+        "x": -0.25,
+        "y": 0.9961013694701175
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      },
+      {
+        "x": 0.25,
+        "y": 0.9961013694701175
+      },
+      {
+        "x": 0.5,
+        "y": 0.9394130628134758
+      },
+      {
+        "x": 0.75,
+        "y": 0.7287633299194912
+      },
+      {
+        "x": 1.0,
+        "y": 0.36787944117144233
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "log(x)",
+      "expression_latex": "\\ln{\\left(x \\right)}",
+      "variable": "x",
+      "lower_bound": "1",
+      "upper_bound": "E",
+      "a": 1.0,
+      "b": 2.718281828459045,
+      "tree": {
+        "op": "call",
+        "value": "log",
+        "children": [
+          {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "x": 1.2147852285573806,
+        "y": 0.1945672945480117
+      },
+      {
+        "x": 1.4295704571147612,
+        "y": 0.35737401950878844
+      },
+      {
+        "x": 1.644355685672142,
+        "y": 0.4973486270480482
+      },
+      {
+        "x": 1.8591409142295225,
+        "y": 0.6201145069582775
+      },
+      {
+        "x": 2.0739261427869033,
+        "y": 0.7294434981736845
+      },
+      {
+        "x": 2.288711371344284,
+        "y": 0.8279889392428698
+      },
+      {
+        "x": 2.5034965999016645,
+        "y": 0.9176883946489991
+      },
+      {
+        "x": 2.718281828459045,
+        "y": 1.0
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "tan(x)+asin(x)+acos(x)+atan(x)",
+      "expression_latex": "\\tan{\\left(x \\right)} + \\arccos{\\left(x \\right)} + \\arcsin{\\left(x \\right)} + \\arctan{\\left(x \\right)}",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "1/2",
+      "a": 0.0,
+      "b": 0.5,
+      "tree": {
+        "op": "add",
+        "value": null,
+        "children": [
+          {
+            "op": "add",
+            "value": null,
+            "children": [
+              {
+                "op": "add",
+                "value": null,
+                "children": [
+                  {
+                    "op": "call",
+                    "value": "tan",
+                    "children": [
+                      {
+                        "op": "variable",
+                        "value": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "op": "call",
+                    "value": "asin",
+                    "children": [
+                      {
+                        "op": "variable",
+                        "value": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "call",
+                "value": "acos",
+                "children": [
+                  {
+                    "op": "variable",
+                    "value": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "value": "atan",
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": 1.5707963267948966
+      },
+      {
+        "x": 0.0625,
+        "y": 1.695796644357129
+      },
+      {
+        "x": 0.125,
+        "y": 1.820806457916789
+      },
+      {
+        "x": 0.1875,
+        "y": 1.9458728875086504
+      },
+      {
+        "x": 0.25,
+        "y": 2.071116911142797
+      },
+      {
+        "x": 0.3125,
+        "y": 2.1967674395216137
+      },
+      {
+        "x": 0.375,
+        "y": 2.3231935729911015
+      },
+      {
+        "x": 0.4375,
+        "y": 2.4509367938446758
+      },
+      {
+        "x": 0.5,
+        "y": 2.580746425639493
+      }
+    ]
+  },
+  {
+    "prepared": {
+      "expression": "(x+1)/(x+2)-pi/E",
+      "expression_latex": "\\frac{x + 1}{x + 2} - \\frac{\\pi}{e}",
+      "variable": "x",
+      "lower_bound": "0",
+      "upper_bound": "2",
+      "a": 0.0,
+      "b": 2.0,
+      "tree": {
+        "op": "sub",
+        "value": null,
+        "children": [
+          {
+            "op": "div",
+            "value": null,
+            "children": [
+              {
+                "op": "add",
+                "value": null,
+                "children": [
+                  {
+                    "op": "variable",
+                    "value": null,
+                    "children": []
+                  },
+                  {
+                    "op": "number",
+                    "value": "1",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "op": "add",
+                "value": null,
+                "children": [
+                  {
+                    "op": "variable",
+                    "value": null,
+                    "children": []
+                  },
+                  {
+                    "op": "number",
+                    "value": "2",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "div",
+            "value": null,
+            "children": [
+              {
+                "op": "number",
+                "value": "3.141592653589793",
+                "children": []
+              },
+              {
+                "op": "number",
+                "value": "2.718281828459045",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "samples": [
+      {
+        "x": 0.0,
+        "y": -0.6557273497909217
+      },
+      {
+        "x": 0.25,
+        "y": -0.6001717942353662
+      },
+      {
+        "x": 0.5,
+        "y": -0.5557273497909216
+      },
+      {
+        "x": 0.75,
+        "y": -0.5193637134272854
+      },
+      {
+        "x": 1.0,
+        "y": -0.4890606831242551
+      },
+      {
+        "x": 1.25,
+        "y": -0.46341965748322944
+      },
+      {
+        "x": 1.5,
+        "y": -0.44144163550520754
+      },
+      {
+        "x": 1.75,
+        "y": -0.42239401645758845
+      },
+      {
+        "x": 2.0,
+        "y": -0.40572734979092173
+      }
+    ]
+  }
+]

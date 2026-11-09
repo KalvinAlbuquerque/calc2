@@ -19,6 +19,42 @@ export interface SolveRequest {
   variable?: string
 }
 
+export interface DefiniteRequest extends SolveRequest {
+  lower_bound: string
+  upper_bound: string
+}
+
+export interface EvaluationNode {
+  op: 'number' | 'variable' | 'add' | 'sub' | 'mul' | 'div' | 'pow' | 'neg' | 'call'
+  value: string | null
+  children: EvaluationNode[]
+}
+
+export interface PreparedIntegral {
+  expression: string
+  expression_latex: string
+  variable: string
+  lower_bound: string
+  upper_bound: string
+  a: number
+  b: number
+  tree: EvaluationNode
+}
+
+export interface DefiniteResponse {
+  expression: string
+  variable: string
+  lower_bound: string
+  upper_bound: string
+  status: 'exact'
+  primitive: string
+  primitive_latex: string
+  steps: Step[]
+  result: string
+  result_latex: string
+  numeric_value: number
+}
+
 export type TechniqueId =
   | 'immediate'
   | 'quasi_immediate'
@@ -27,4 +63,4 @@ export type TechniqueId =
   | 'trigonometric_substitution'
   | 'derivative'
 
-export type PageId = 'home' | 'integrais' | 'derivadas' | 'explicacoes'
+export type PageId = 'home' | 'integrais' | 'definida' | 'derivadas' | 'explicacoes' | 'referencias' | 'pratica'
