@@ -100,6 +100,9 @@ calculo2/
 
 ## Changelog
 
+### [Encerramento e retomada] — 2026-11-09
+**Registro:** `docs/retomada-2026-11-09.md` reúne objetivo, escopo implementado, limites, comandos, resultados reais dos testes e sequência de retomada. Implementação enviada em `5e6be75` para `origin/main`. Próxima etapa: QA visual e interação em navegador, ainda pendentes; depois analisar o próximo projeto informado. Registro apenas documental, sem nova execução das suítes ou encerramento de processos.
+
 ### [1.5.0 — Laboratório geral] — 2026-11-08
 **O que foi feito:** Entrada livre de f(x), limites e g(x); preparação validada pelo backend com árvore matemática interpretada localmente. Gráfico com sinais negativos e limites invertidos/iguais, acumulação da função aplicada, propriedades numéricas e gráficos para funções informadas. Exemplos fixos viraram atalhos/explicações guiadas. Sem valor exato fictício: referência vinculada à versão e obtida pelo TFC. Edição separada de aplicação, cancelamento e preservação do último gráfico válido. Contrato da API, README, spec e DAR-010 atualizados.
 
