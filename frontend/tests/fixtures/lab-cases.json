@@ -115,7 +115,7 @@
   },
   {
     "prepared": {
-      "expression": "-x**2",
+      "expression": "-x^2",
       "expression_latex": "- x^{2}",
       "variable": "x",
       "lower_bound": "-2",
@@ -442,7 +442,7 @@
   },
   {
     "prepared": {
-      "expression": "sqrt(4-(x-2)**2)",
+      "expression": "sqrt(4-(x-2)^2)",
       "expression_latex": "\\sqrt{4 - \\left(x - 2\\right)^{2}}",
       "variable": "x",
       "lower_bound": "0",
@@ -535,7 +535,7 @@
   },
   {
     "prepared": {
-      "expression": "exp(-x**4)",
+      "expression": "exp(-x^4)",
       "expression_latex": "e^{- x^{4}}",
       "variable": "x",
       "lower_bound": "-1",

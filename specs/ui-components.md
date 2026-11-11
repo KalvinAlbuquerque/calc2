@@ -91,7 +91,7 @@ interface StepCardProps {
 
 **Visual:**
 - Número do passo em círculo colorido
-- Descrição em texto normal
+- Descrição em texto normal com fórmulas KaTeX em linha nos trechos delimitados por `$...$`
 - Expressão renderizada em KaTeX centralizada
 - Linha conectora entre passos (não no último)
 
@@ -103,7 +103,7 @@ Badge colorido indicando a técnica usada.
 | Técnica | Cor |
 |---------|-----|
 | Imediata | Verde |
-| Quasi-imediata | Teal |
+| Integral Semi-imediata | Verde |
 | Substituição de Variável | Azul |
 | Integração por Partes | Roxo |
 | Substituição Trigonométrica | Laranja |

@@ -38,7 +38,7 @@ def _detect_technique(expr, x) -> tuple[str, str]:
     """
     Detecta a técnica de integração mais adequada para a expressão.
     Imediata: argumento direto x (ou polinômio simples).
-    Quasi-imediata: função de argumento linear ax+b.
+    Semi-imediata: função de argumento linear ax+b.
     Retorna (technique_id, technique_name).
     """
     from sympy import Mul, Pow, Add, log, atan, asin, acos
@@ -78,7 +78,7 @@ def _detect_technique(expr, x) -> tuple[str, str]:
                         return "immediate", _TECHNIQUE_NAMES["immediate"]
                 except Exception:
                     pass
-            # (ax+b)^n → quasi-imediata
+            # (ax+b)^n → semi-imediata
             if not exp_val.has(x):
                 try:
                     p = base.as_poly(x)
@@ -87,7 +87,7 @@ def _detect_technique(expr, x) -> tuple[str, str]:
                 except Exception:
                     pass
         if not base.has(x):
-            # a^x → imediata; a^(ax+b) → quasi
+            # a^x → imediata; a^(ax+b) → semi-imediata
             if exp_val == x:
                 return "immediate", _TECHNIQUE_NAMES["immediate"]
             try:
@@ -185,35 +185,35 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         n_symbolic = bool(getattr(n, 'free_symbols', set()))
         if n_symbolic:
             steps.append((
-                "Regra da potência: ∫xⁿ dx = xⁿ⁺¹/(n+1) para n ≠ -1. "
-                "Caso especial n = -1: ∫(1/x) dx = ln|x|.",
+                "Regra da potência: $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ para $n \\ne -1$. "
+                "Caso especial $n = -1$: $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$.",
                 rule.integrand
             ))
         else:
             steps.append((
-                f"Regra da potência (vale para n ≠ -1): ∫xⁿ dx = xⁿ⁺¹/(n+1). Aqui n = {n}.",
+                f"Regra da potência (vale para $n \\ne -1$): $\\int x^n\\,dx = \\frac{{x^{{n+1}}}}{{n+1}} + C$. Aqui $n = {_to_latex(n)}$.",
                 rule.integrand
             ))
         steps.append(("Resultado da regra da potência.", result))
 
     elif rule_type == "ReciprocalRule":
         steps.append((
-            "Caso especial n = -1: ∫(1/x) dx = ln|x|. "
-            "A fórmula xⁿ⁺¹/(n+1) não se aplica pois resultaria em divisão por zero.",
+            "Caso especial $n = -1$: $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$. "
+            "A fórmula $\\frac{x^{n+1}}{n+1}$ não se aplica pois resultaria em divisão por zero.",
             rule.integrand
         ))
-        steps.append(("Resultado: ln|x|.", result))
+        steps.append(("Resultado.", result))
 
     elif rule_type == "ConstantRule":
         steps.append((
-            "A expressão é uma constante. ∫c dx = c·x.",
+            "A expressão é uma constante. $\\int c\\,dx = cx + C$.",
             rule.integrand
         ))
         steps.append(("Resultado.", result))
 
     elif rule_type == "ConstantTimesRule":
         steps.append((
-            f"Fatoramos a constante {rule.constant}: ∫c·f(x) dx = c·∫f(x) dx.",
+            f"Fatoramos a constante ${_to_latex(rule.constant)}$: $\\int cf(x)\\,dx = c\\int f(x)\\,dx$.",
             rule.integrand
         ))
         steps.extend(_extract_rule_steps(rule.substep, x))
@@ -221,7 +221,7 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
 
     elif rule_type == "AddRule":
         steps.append((
-            "A integral de uma soma é a soma das integrais: ∫(f+g) dx = ∫f dx + ∫g dx.",
+            "A integral de uma soma é a soma das integrais: $\\int (f+g)\\,dx = \\int f\\,dx + \\int g\\,dx$.",
             rule.integrand
         ))
         for sub_rule in rule.substeps:
@@ -232,16 +232,16 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         u_func = rule.u_func
         du = u_func.diff(x)
         steps.append((
-            f"Identificamos substituição de variável. Seja u = {u_func}, então du = {du} dx.",
+            f"Identificamos substituição de variável. Seja $u = {_to_latex(u_func)}$, então $du = {_to_latex(du)}\\,d{_to_latex(x)}$.",
             rule.integrand
         ))
         steps.append((
-            "Reescrevemos a integral em termos de u.",
+            "Reescrevemos a integral em termos de $u$.",
             rule.substep.integrand
         ))
         steps.extend(_extract_rule_steps(rule.substep, rule.u_var))
         steps.append((
-            f"Substituímos u de volta por {u_func}.",
+            f"Substituímos $u$ por ${_to_latex(u_func)}$.",
             result
         ))
 
@@ -251,19 +251,19 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         du_part = u_part.diff(x)
         v_part = rule.v_step.eval()
         steps.append((
-            "Produto de funções: aplicamos Integração por Partes (∫u dv = uv − ∫v du).",
+            "Produto de funções: aplicamos Integração por Partes ($\\int u\\,dv = uv - \\int v\\,du$).",
             rule.integrand
         ))
         steps.append((
-            f"Pela regra LIATE: u = {u_part},  dv = {dv_part} dx.",
+            f"Pela regra LIATE: $u = {_to_latex(u_part)}$ e $dv = {_to_latex(dv_part)}\\,d{_to_latex(x)}$.",
             f"u = {u_part}"
         ))
         steps.append((
-            f"Calculamos: du = {du_part} dx,  v = {v_part}.",
+            f"Calculamos: $du = {_to_latex(du_part)}\\,d{_to_latex(x)}$ e $v = {_to_latex(v_part)}$.",
             f"v = {v_part}"
         ))
         steps.append((
-            f"Aplicamos: uv − ∫v du = ({u_part})·({v_part}) − ∫({v_part})·({du_part}) dx.",
+            f"Aplicamos: $uv - \\int v\\,du = ({_to_latex(u_part)})({_to_latex(v_part)}) - \\int ({_to_latex(v_part)})({_to_latex(du_part)})\\,d{_to_latex(x)}$.",
             rule.integrand
         ))
         steps.extend(_extract_rule_steps(rule.second_step, x))
@@ -274,19 +274,19 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         steps.append(("Resultado.", result))
 
     elif rule_type == "ExpRule":
-        steps.append(("Integral da exponencial: ∫eˣ dx = eˣ.", rule.integrand))
+        steps.append(("Integral da exponencial: $\\int e^x\\,dx = e^x + C$.", rule.integrand))
         steps.append(("Resultado.", result))
 
     elif rule_type == "ArctanRule":
         steps.append((
-            "Integral imediata da tabela: ∫1/(1+x²) dx = arctan(x).",
+            "Integral imediata da tabela: $\\int \\frac{1}{1+x^2}\\,dx = \\arctan(x) + C$.",
             rule.integrand
         ))
         steps.append(("Resultado.", result))
 
     elif rule_type == "ArcsinRule":
         steps.append((
-            "Integral imediata da tabela: ∫1/√(1−x²) dx = arcsin(x).",
+            "Integral imediata da tabela: $\\int \\frac{1}{\\sqrt{1-x^2}}\\,dx = \\arcsin(x) + C$.",
             rule.integrand
         ))
         steps.append(("Resultado.", result))
@@ -296,9 +296,9 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         from sympy import cos as cos_s, sin as sin_s
         integrand = rule.integrand
         if integrand.has(cos_s) and not integrand.has(sin_s):
-            desc = "Integral imediata: ∫sec²(x) dx = tan(x)  [SymPy não gera passos para esta forma]."
+            desc = "Integral imediata: $\\int \\sec^2(x)\\,dx = \\tan(x) + C$  [SymPy não gera passos para esta forma]."
         elif integrand.has(sin_s) and not integrand.has(cos_s):
-            desc = "Integral imediata: ∫csc²(x) dx = -cot(x)  [SymPy não gera passos para esta forma]."
+            desc = "Integral imediata: $\\int \\csc^2(x)\\,dx = -\\cot(x) + C$  [SymPy não gera passos para esta forma]."
         else:
             desc = "Integral imediata da tabela (forma reconhecida)."
         steps.append((desc, integrand))
@@ -306,7 +306,7 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
 
     elif rule_type == "RewriteRule":
         steps.append((
-            f"Reescrevemos usando identidade: {rule.integrand} = {rule.rewritten}.",
+            f"Reescrevemos usando a identidade ${_to_latex(rule.integrand)} = {_to_latex(rule.rewritten)}$.",
             rule.integrand
         ))
         steps.extend(_extract_rule_steps(rule.substep, x))
@@ -320,17 +320,17 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         except Exception:
             dx_expr = "..."
         steps.append((
-            f"Substituição trigonométrica: seja x = {func_call}. "
-            f"Então dx = {dx_expr} dθ.",
+            f"Substituição trigonométrica: seja $x = {_to_latex(func_call)}$. "
+            f"Então $dx = {_to_latex(dx_expr)}\\,d\\theta$.",
             rule.integrand
         ))
         steps.append((
-            "Reescrevemos a integral em termos de θ usando identidades trigonométricas.",
+            "Reescrevemos a integral em termos de $\\theta$ usando identidades trigonométricas.",
             rule.rewritten
         ))
         steps.extend(_extract_rule_steps(rule.substep, theta))
         steps.append((
-            "Retornamos para a variável original x via triângulo retângulo.",
+            "Retornamos para a variável original $x$ via triângulo retângulo.",
             result
         ))
 
@@ -340,22 +340,22 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
         if c < 0 and b == 0:
             r_val = _sqrt(_Rat(a, abs(c)))
             steps.append((
-                f"Radicando quadrático: √({a} − {abs(c)}x²). "
-                f"Substituição: x = {r_val}·sin(θ), dx = {r_val}·cos(θ) dθ. "
-                f"Identidade: 1 − sin²θ = cos²θ.",
+                f"Radicando quadrático: $\\sqrt{{{a} - {abs(c)}x^2}}$. "
+                f"Substituição: $x = {_to_latex(r_val)}\\sin(\\theta)$ e $dx = {_to_latex(r_val)}\\cos(\\theta)\\,d\\theta$. "
+                f"Identidade: $1 - \\sin^2\\theta = \\cos^2\\theta$.",
                 rule.integrand
             ))
         elif c > 0 and b == 0:
             r_val = _sqrt(_Rat(a, c))
             steps.append((
-                f"Radicando quadrático: √({a} + {c}x²). "
-                f"Substituição: x = {r_val}·tan(θ), dx = {r_val}·sec²(θ) dθ. "
-                f"Identidade: 1 + tan²θ = sec²θ.",
+                f"Radicando quadrático: $\\sqrt{{{a} + {c}x^2}}$. "
+                f"Substituição: $x = {_to_latex(r_val)}\\tan(\\theta)$ e $dx = {_to_latex(r_val)}\\sec^2(\\theta)\\,d\\theta$. "
+                f"Identidade: $1 + \\tan^2\\theta = \\sec^2\\theta$.",
                 rule.integrand
             ))
         else:
             steps.append((
-                f"Radicando quadrático √({c}x² + {b}x + {a}). "
+                f"Radicando quadrático $\\sqrt{{{c}x^2 + {b}x + {a}}}$. "
                 "Completamos o quadrado e aplicamos substituição trigonométrica.",
                 rule.integrand
             ))
@@ -373,7 +373,7 @@ def _extract_rule_steps(rule, x) -> list[tuple[str, object]]:
     return steps
 
 
-def _build_quasi_immediate_steps(expr, x) -> list[Step]:
+def _build_semi_immediate_steps(expr, x) -> list[Step]:
     """Passos didáticos para ∫f(ax+b)dx = (1/a)·F(ax+b) + C — sem mencionar substituição."""
     from sympy import Pow, integrate
 
@@ -405,9 +405,9 @@ def _build_quasi_immediate_steps(expr, x) -> list[Step]:
         Step(
             step_number=1,
             description=(
-                f"O argumento da função não é apenas x — é '{inner}'. "
-                f"Isso é uma expressão linear ax+b com a = {a}. "
-                f"Usamos a regra semi-imediata."
+                f"O argumento da função é ${_to_latex(inner)}$. "
+                f"Isso é uma expressão afim $ax+b$ com $a = {_to_latex(a)}$. "
+                "Usamos a regra semi-imediata."
             ),
             expression=str(expr),
             expression_latex=f"\\int {_to_latex(expr)} \\, dx"
@@ -415,8 +415,7 @@ def _build_quasi_immediate_steps(expr, x) -> list[Step]:
         Step(
             step_number=2,
             description=(
-                f"Da tabela de integrais (com argumento direto x): "
-                f"∫{str(base_func)} dx = {str(base_integral)} + C."
+                "Consultamos a tabela de integrais para o argumento direto $x$."
             ),
             expression=f"∫ {str(base_func)} dx = {str(base_integral)} + C",
             expression_latex=(
@@ -426,8 +425,8 @@ def _build_quasi_immediate_steps(expr, x) -> list[Step]:
         Step(
             step_number=3,
             description=(
-                f"Regra semi-imediata: trocamos x pelo argumento '{inner}' "
-                f"no resultado da tabela e dividimos por a = {a}."
+                f"Regra semi-imediata: trocamos $x$ por ${_to_latex(inner)}$ "
+                f"no resultado da tabela e dividimos por $a = {_to_latex(a)}$."
             ),
             expression=f"(1/{a}) · ({str(base_integral.subs(x, inner))})",
             expression_latex=(
@@ -472,7 +471,7 @@ def solve_integral(expression: str, variable: str = "x") -> SolutionResponse:
     technique_id, technique_name = _detect_technique(expr, x)
 
     if technique_id == "quasi_immediate":
-        steps = _build_quasi_immediate_steps(expr, x)
+        steps = _build_semi_immediate_steps(expr, x)
     else:
         steps = _build_steps_from_sympy(expr, x)
 
@@ -487,7 +486,7 @@ def solve_integral(expression: str, variable: str = "x") -> SolutionResponse:
         steps = [
             Step(
                 step_number=1,
-                description=f"Resolvemos ∫({expression}) dx pela técnica de {technique_name}.",
+                description=f"Resolvemos a integral pela técnica de {technique_name}.",
                 expression=f"∫ {expression} dx",
                 expression_latex=f"\\int {_to_latex(expr)} \\, dx"
             ),

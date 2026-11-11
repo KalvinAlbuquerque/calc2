@@ -89,7 +89,7 @@ calculo2/
 **Escopo:**
 - [x] Scaffold backend + frontend alinhados
 - [x] Integrais Imediatas (UI conectada)
-- [x] Integrais Quasi-imediatas (UI conectada)
+- [x] Integrais Semi-imediatas (UI conectada)
 - [x] Substituição de Variável (UI conectada)
 - [x] Integração por Partes (UI conectada)
 - [x] Substituição Trigonométrica (UI conectada)
@@ -99,6 +99,21 @@ calculo2/
 ---
 
 ## Changelog
+
+### [Terminologia de integrais semi-imediatas] — 2026-11-10
+Padronizado o rótulo “Integral Semi-imediata” na interface e nas especificações. O identificador `quasi_immediate` mantém a compatibilidade com a API.
+
+**PoW:** Frontend `npm test`: **51 testes passaram**. Backend `pytest -q`: **151 testes passaram**. Build aprovado.
+
+### [Explicações de integrais definidas e seleção no laboratório] — 2026-11-10
+A aba Explicações apresenta área com sinal, somas de Riemann, TFC e um exemplo resolvido. Selecionar um exemplo no laboratório aplica imediatamente a função, o intervalo e a referência exata. Funções digitadas continuam passando pela validação ao aplicar.
+
+**PoW:** Frontend `npm test`: **50 testes passaram**. Build aprovado. Lint com o aviso preexistente em `NotInScope.tsx`. Interação em navegador pendente.
+
+### [Notação e explicações] — 2026-11-10
+Entradas, exemplos e campos textuais da API usam `^` para potências. A API aceita a sintaxe legada com dois asteriscos. As explicações das integrais imediatas e semi-imediatas e os passos dos solvers exibem fórmulas em linha com KaTeX.
+
+**PoW:** Backend `pytest -q`: **151 testes passaram**. Frontend `npm test`: **49 testes passaram**. Build aprovado. Lint com o aviso preexistente em `NotInScope.tsx`.
 
 ### [Encerramento e retomada] — 2026-11-09
 **Registro:** `docs/retomada-2026-11-09.md` reúne objetivo, escopo implementado, limites, comandos, resultados reais dos testes e sequência de retomada. Implementação enviada em `5e6be75` para `origin/main`. Próxima etapa: QA visual e interação em navegador, ainda pendentes; depois analisar o próximo projeto informado. Registro apenas documental, sem nova execução das suítes ou encerramento de processos.
@@ -250,7 +265,7 @@ npx tsc --noEmit — 0 erros
 **Problema:** Os testes anteriores usavam string matching frágil (`"cos(x)" in result`) e cobriam poucos casos. Bugs passavam sem ser detectados.
 
 **Novo arquivo:** `tests/test_correctness.py`
-- 17 integrais imediatas + 9 quasi-imediatas — todas verificadas matematicamente
+- 17 integrais imediatas + 9 semi-imediatas — todas verificadas matematicamente
 - 22 derivadas cobrindo todas as regras da tabela
 - Validação via SymPy: `simplify(parsed_result - integrate(expr, x)) == 0`
 - Verificação: técnica correta, passos não são fallback, LaTeX usa `\ln`, constante K presente
@@ -298,20 +313,20 @@ npx tsc --noEmit — 0 erros
 - `PowerRule` (n concreto): "Regra da potência (vale para n ≠ -1): ... Aqui n = {n}"
 - `PowerRule` (n simbólico): menciona explicitamente o caso especial n = -1 com ln|x|
 - `ReciprocalRule` (1/x): passo dedicado explicando que é o caso n = -1 e por que xⁿ⁺¹/(n+1) não se aplica
-- `AlternativeRule` adicionado (SymPy 1.13 retorna este tipo para quasi-imediatas)
+- `AlternativeRule` adicionado (SymPy 1.13 retorna este tipo para semi-imediatas)
 - `SinRule`, `CosRule`, `ExpRule` com descrições específicas
 
 **PoW — 31 passed in 0.80s**
 
 ### [0.7.0] — 2026-09-27
-**O que foi feito:** Correção da detecção de técnica (imediata vs quasi-imediata) + texto do aviso de fora de escopo
+**O que foi feito:** Correção da detecção de técnica (imediata vs semi-imediata) + texto do aviso de fora de escopo
 
 **Problema:** `sin(x)`, `cos(x)`, `exp(x)` eram classificados como `quasi_immediate` porque a detecção usava `expr.has(sin)` sem verificar se o argumento era exatamente `x`.
 
 **Correção — `integral_solver.py`:**
 - `_detect_technique` reescrito com lógica precisa:
   - Imediata: função elementar com argumento `x` direto (sin(x), cos(x), exp(x), log(x), xⁿ, etc.)
-  - Quasi-imediata: função elementar com argumento linear `ax+b` (sin(2x), exp(3x+1), (2x+1)³, etc.)
+  - Semi-imediata: função elementar com argumento linear `ax+b` (sin(2x), exp(3x+1), (2x+1)³, etc.)
   - Para `Add`: delega a cada termo e retorna a técnica mais complexa
 - Mapa `_TECHNIQUE_NAMES` e `_TECHNIQUE_ORDER` extraídos como constantes
 

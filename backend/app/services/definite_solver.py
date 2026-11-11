@@ -19,7 +19,7 @@ def parse_math(text: str, variable: sp.Symbol, domain_terms=None):
     if len(text) > 500:
         raise ValueError("Expressão ou limite muito longo.")
     try:
-        tree = ast.parse(text, mode="eval")
+        tree = ast.parse(text.replace("^", "**"), mode="eval")
         if sum(1 for _ in ast.walk(tree)) > 150:
             raise ValueError("Expressão muito complexa.")
 
@@ -117,7 +117,7 @@ def prepare_integral(expression: str, variable: str, lower_bound, upper_bound) -
         raise ValueError("Os limites são próximos demais para distingui-los no gráfico.")
     return PreparedIntegral(expression=expression, expression_latex=to_latex(expr), variable=variable,
                             lower_bound=str(a), upper_bound=str(b), a=a_float, b=b_float,
-                            tree=serialize(ast.parse(expression, mode="eval").body))
+                            tree=serialize(ast.parse(expression.replace("^", "**"), mode="eval").body))
 
 
 def solve_definite(expression: str, variable: str, lower_bound, upper_bound) -> DefiniteResponse:
@@ -146,8 +146,8 @@ def solve_definite(expression: str, variable: str, lower_bound, upper_bound) -> 
     if not math.isfinite(numeric):
         raise NotImplementedError("Resultado fora do intervalo numérico suportado.")
     steps = [
-        Step(step_number=1, description="Encontramos uma primitiva F da função no intervalo. A constante de integração se cancela na diferença.", expression=f"F({x}) = {primitive}", expression_latex=f"F({x})={to_latex(primitive)}"),
+        Step(step_number=1, description="Encontramos uma primitiva $F$ da função no intervalo. A constante de integração se cancela na diferença.", expression=f"F({x}) = {primitive}", expression_latex=f"F({x})={to_latex(primitive)}"),
         Step(step_number=2, description="Avaliamos a primitiva no limite superior e no limite inferior.", expression=f"F({b}) = {fb}; F({a}) = {fa}", expression_latex=f"F({to_latex(b)})={to_latex(fb)},\\qquad F({to_latex(a)})={to_latex(fa)}"),
-        Step(step_number=3, description="Pelo Teorema Fundamental do Cálculo, subtraímos F(b) − F(a).", expression=f"({fb}) - ({fa}) = {value}", expression_latex=f"\\int_{{{to_latex(a)}}}^{{{to_latex(b)}}}{to_latex(expr)}\\,d{x}=\\left({to_latex(fb)}\\right)-\\left({to_latex(fa)}\\right)={to_latex(value)}"),
+        Step(step_number=3, description="Pelo Teorema Fundamental do Cálculo, calculamos $F(b) - F(a)$.", expression=f"({fb}) - ({fa}) = {value}", expression_latex=f"\\int_{{{to_latex(a)}}}^{{{to_latex(b)}}}{to_latex(expr)}\\,d{x}=\\left({to_latex(fb)}\\right)-\\left({to_latex(fa)}\\right)={to_latex(value)}"),
     ]
     return DefiniteResponse(expression=str(expr), variable=variable, lower_bound=str(a), upper_bound=str(b), primitive=str(primitive), primitive_latex=to_latex(primitive), steps=steps, result=str(value), result_latex=to_latex(value), numeric_value=numeric)

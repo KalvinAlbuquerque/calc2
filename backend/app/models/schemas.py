@@ -1,20 +1,27 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional, Literal
 
 
 class SolveRequest(BaseModel):
-    expression: str = Field(..., description="Expressão matemática em sintaxe SymPy")
+    expression: str = Field(..., description="Expressão matemática com ^ para pot?ncias")
     variable: str = Field(default="x", description="Variável de integração")
 
 
-class Step(BaseModel):
+class MathResponse(BaseModel):
+    @field_validator("expression", "result", "primitive", "lower_bound", "upper_bound", check_fields=False)
+    @classmethod
+    def format_power(cls, value: str) -> str:
+        return value.replace("**", "^")
+
+
+class Step(MathResponse):
     step_number: int
     description: str
     expression: str
     expression_latex: str
 
 
-class SolutionResponse(BaseModel):
+class SolutionResponse(MathResponse):
     expression: str
     technique: str
     technique_name: str
@@ -36,7 +43,7 @@ class DefiniteRequest(BaseModel):
     upper_bound: str | float
 
 
-class DefiniteResponse(BaseModel):
+class DefiniteResponse(MathResponse):
     expression: str
     variable: str
     lower_bound: str
@@ -56,7 +63,7 @@ class EvaluationNode(BaseModel):
     children: list["EvaluationNode"] = Field(default_factory=list)
 
 
-class PreparedIntegral(BaseModel):
+class PreparedIntegral(MathResponse):
     expression: str
     expression_latex: str
     variable: str

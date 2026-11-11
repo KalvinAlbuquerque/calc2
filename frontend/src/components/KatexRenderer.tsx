@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useMemo } from 'react'
 import katex from 'katex'
 
 interface Props {
@@ -8,21 +8,20 @@ interface Props {
 }
 
 export function KatexRenderer({ latex: latexStr, displayMode = false, className }: Props) {
-  const ref = useRef<HTMLSpanElement>(null)
-
-  useEffect(() => {
-    if (!ref.current) return
+  const html = useMemo(() => {
     try {
-      katex.render(latexStr, ref.current, {
+      return katex.renderToString(latexStr, {
         displayMode,
-        throwOnError: false,
+        throwOnError: true,
         strict: false,
-        trust: true,
+        trust: false,
       })
     } catch {
-      if (ref.current) ref.current.textContent = latexStr
+      return null
     }
   }, [latexStr, displayMode])
 
-  return <span ref={ref} className={className} />
+  return html === null
+    ? <span className={className}>Fórmula indisponível</span>
+    : <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
 }

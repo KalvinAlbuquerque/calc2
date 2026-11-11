@@ -11,7 +11,7 @@ const TECHNIQUE_CONFIG: Record<TechniqueId, { label: string; color: string; bg: 
     color: 'var(--brand-green)', bg: 'rgba(0,200,83,0.10)', borderAlpha: 'rgba(0,200,83,0.25)',
   },
   quasi_immediate: {
-    label: 'Quasi-imediata',
+    label: 'Integral Semi-imediata',
     color: 'var(--brand-green-dark)', bg: 'rgba(0,200,83,0.08)', borderAlpha: 'rgba(0,200,83,0.20)',
   },
   substitution: {

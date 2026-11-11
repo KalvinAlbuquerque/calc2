@@ -7,10 +7,10 @@ from fastapi import HTTPException
 
 
 @pytest.mark.parametrize("expression,a,b", [
-    ("cos(x)", "0", "pi"), ("x", "-1", "1"), ("-x**2", "-2", "2"),
+    ("cos(x)", "0", "pi"), ("x", "-1", "1"), ("-x^2", "-2", "2"),
     ("sin(x)", "pi", "0"), ("0", "1", "1"), ("sqrt(x)", "0", "0"),
     ("1/x", "1", "2"), ("2-Abs(x-2)", "0", "4"),
-    ("sqrt(4-(x-2)**2)", "0", "4"), ("exp(-x**4)", "-1", "1"),
+    ("sqrt(4-(x-2)^2)", "0", "4"), ("exp(-x^4)", "-1", "1"),
     ("log(x)", "1/2", "E"),
     ("tan(x)+asin(x)+acos(x)+atan(x)", "0", "1/2"),
 ])
@@ -38,7 +38,7 @@ def test_prepare_does_not_require_primitive(monkeypatch):
     def fail(*args, **kwargs):
         raise AssertionError("Preparação não deve tentar integrar.")
     monkeypatch.setattr("app.services.definite_solver.sp.integrate", fail)
-    assert prepare_integral("exp(-x**4)", "x", "0", "1").tree.op == "call"
+    assert prepare_integral("exp(-x^4)", "x", "0", "1").tree.op == "call"
 
 
 def test_prepare_preserves_exact_limits_and_original_tree():

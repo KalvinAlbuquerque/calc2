@@ -48,41 +48,41 @@ def _no_fallback(steps) -> bool:
 
 INTEGRAL_CASES = [
     # ── Imediatas ────────────────────────────────────────────────────────────
-    ("x**2",               "immediate",       "potência x²"),
-    ("x**3",               "immediate",       "potência x³"),
-    ("x**5",               "immediate",       "potência x⁵"),
-    ("x**(-2)",            "immediate",       "potência x⁻²"),
-    ("x**(-3)",            "immediate",       "potência x⁻³"),
+    ("x^2",               "immediate",       "potência x²"),
+    ("x^3",               "immediate",       "potência x³"),
+    ("x^5",               "immediate",       "potência x⁵"),
+    ("x^(-2)",            "immediate",       "potência x⁻²"),
+    ("x^(-3)",            "immediate",       "potência x⁻³"),
     ("sqrt(x)",            "immediate",       "raiz quadrada √x"),
     ("5",                  "immediate",       "constante 5"),
     ("1/x",                "immediate",       "1/x → ln|x|"),
     ("exp(x)",             "immediate",       "eˣ"),
     ("sin(x)",             "immediate",       "sin(x)"),
     ("cos(x)",             "immediate",       "cos(x)"),
-    ("1/cos(x)**2",        "immediate",       "sec²(x) → tan x"),
-    ("1/sin(x)**2",        "immediate",       "csc²(x) → -cot x"),
-    ("1/(1+x**2)",         "immediate",       "1/(1+x²) → arctan x"),
-    ("1/sqrt(1-x**2)",     "immediate",       "1/√(1-x²) → arcsin x"),
+    ("1/cos(x)^2",        "immediate",       "sec²(x) → tan x"),
+    ("1/sin(x)^2",        "immediate",       "csc²(x) → -cot x"),
+    ("1/(1+x^2)",         "immediate",       "1/(1+x²) → arctan x"),
+    ("1/sqrt(1-x^2)",     "immediate",       "1/√(1-x²) → arcsin x"),
     # ── Substituição de variável ─────────────────────────────────────────────
     ("tan(x)",             "substitution",    "tan(x)"),
     ("cot(x)",             "substitution",    "cot(x)"),
-    ("x/(x**2+1)",         "substitution",    "sub x/(x²+1)"),
+    ("x/(x^2+1)",         "substitution",    "sub x/(x²+1)"),
     ("sin(x)*cos(x)",      "substitution",    "sub sin(x)cos(x)"),
     # ── Integração por partes ────────────────────────────────────────────────
     ("x*exp(x)",           "integration_by_parts", "IBP x·eˣ"),
     ("x*sin(x)",           "integration_by_parts", "IBP x·sin(x)"),
     ("x*cos(x)",           "integration_by_parts", "IBP x·cos(x)"),
     # ── Substituição trigonométrica ──────────────────────────────────────────
-    ("sqrt(1-x**2)",       "trigonometric_substitution", "trig sub √(1-x²)"),
-    ("sqrt(4-x**2)",       "trigonometric_substitution", "trig sub √(4-x²)"),
-    # ── Quasi-imediatas ──────────────────────────────────────────────────────
+    ("sqrt(1-x^2)",       "trigonometric_substitution", "trig sub √(1-x²)"),
+    ("sqrt(4-x^2)",       "trigonometric_substitution", "trig sub √(4-x²)"),
+    # ── Semi-imediatas ──────────────────────────────────────────────────────
     ("sin(2*x)",           "quasi_immediate", "sin(2x)"),
     ("cos(3*x)",           "quasi_immediate", "cos(3x)"),
     ("sin(3*x + 1)",       "quasi_immediate", "sin(3x+1)"),
     ("exp(2*x)",           "quasi_immediate", "e^(2x)"),
     ("exp(3*x + 1)",       "quasi_immediate", "e^(3x+1)"),
-    ("(2*x + 1)**3",       "quasi_immediate", "(2x+1)³"),
-    ("(3*x - 2)**(-2)",    "quasi_immediate", "(3x-2)⁻²"),
+    ("(2*x + 1)^3",       "quasi_immediate", "(2x+1)³"),
+    ("(3*x - 2)^(-2)",    "quasi_immediate", "(3x-2)⁻²"),
     ("1/(2*x + 1)",        "quasi_immediate", "1/(2x+1) → ln|2x+1|"),
     ("1/(3*x + 1)",        "quasi_immediate", "1/(3x+1) → ln|3x+1|"),
 ]
@@ -130,11 +130,11 @@ DERIVATIVE_CASES = [
     # ── Regras básicas ───────────────────────────────────────────────────────
     ("5",          "constante"),
     ("x",          "variável simples"),
-    ("x**2",       "potência x²"),
-    ("x**3",       "potência x³"),
-    ("x**5",       "potência x⁵"),
-    ("x**(-1)",    "potência x⁻¹"),
-    ("x**(-2)",    "potência x⁻²"),
+    ("x^2",       "potência x²"),
+    ("x^3",       "potência x³"),
+    ("x^5",       "potência x⁵"),
+    ("x^(-1)",    "potência x⁻¹"),
+    ("x^(-2)",    "potência x⁻²"),
     ("sqrt(x)",    "raiz quadrada"),
     # ── Funções elementares ──────────────────────────────────────────────────
     ("exp(x)",     "eˣ"),
@@ -146,13 +146,13 @@ DERIVATIVE_CASES = [
     ("acos(x)",    "arccos(x)"),
     ("atan(x)",    "arctan(x)"),
     # ── Regras combinadas (gateadas no frontend, mas o backend deve acertar) ─
-    ("3*x**2",          "constante × função"),
-    ("x**2 + sin(x)",   "soma"),
+    ("3*x^2",          "constante × função"),
+    ("x^2 + sin(x)",   "soma"),
     ("x * exp(x)",      "produto"),
     ("sin(x) / x",      "quociente"),
-    ("sin(x**2)",       "cadeia sin(u)"),
-    ("exp(x**2)",       "cadeia exp(u)"),
-    ("(x**2 + 1)**3",   "cadeia potência"),
+    ("sin(x^2)",       "cadeia sin(u)"),
+    ("exp(x^2)",       "cadeia exp(u)"),
+    ("(x^2 + 1)^3",   "cadeia potência"),
 ]
 
 

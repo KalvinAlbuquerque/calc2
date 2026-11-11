@@ -38,7 +38,7 @@ Dado uma expressão matemática como input, o sistema deve:
 
 ---
 
-### 2. Integrais Quasi-imediatas
+### 2. Integrais Semi-imediatas
 **Definição:** Integrais que se reduzem a imediatas com ajuste multiplicativo de constante.
 
 **Exemplo:** ∫ sen(3x) dx

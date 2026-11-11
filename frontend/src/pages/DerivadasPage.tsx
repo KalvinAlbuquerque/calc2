@@ -32,7 +32,6 @@ export function DerivadasPage() {
     try {
       const expr = expression
         .replace(/(\d)([a-zA-Z])/g, '$1*$2')
-        .replace(/\^/g, '**')
         .replace(/\bln\(/g, 'log(')
       const result = await apiService.solveDerivative({ expression: expr })
 

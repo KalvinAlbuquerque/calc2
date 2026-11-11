@@ -31,7 +31,7 @@ export function evaluateMath(node: EvaluationNode, x: number): number {
 }
 
 export function normalizeExpression(value: string) {
-  return value.trim().replace(/\^/g, '**').replace(/\bln\(/g, 'log(').replace(/\bsen\(/g, 'sin(').replace(/\babs\(/g, 'Abs(')
+  return value.trim().replace(/\*\*/g, '^').replace(/\bln\(/g, 'log(').replace(/\bsen\(/g, 'sin(').replace(/\babs\(/g, 'Abs(')
 }
 
 export function plotFromPrepared(prepared: PreparedIntegral): PlotFunction {

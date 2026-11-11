@@ -65,7 +65,7 @@ def _generate_steps(expr, x) -> list[Step]:
     # 2. Variável simples
     if expr == x:
         steps.append(_step(1,
-            "Derivada da variável: d/dx(x) = 1.",
+            "A derivada da variável em relação a ela mesma é um.",
             "1", "1"
         ))
         return steps
@@ -83,7 +83,7 @@ def _generate_steps(expr, x) -> list[Step]:
             d_term = diff(term, x)
             sign = "+" if i > 2 else ""
             steps.append(_step(i,
-                f"Derivamos a parcela {i - 1}: {term}",
+                f"Derivamos a parcela {i - 1}, ${_tex(term)}$.",
                 f"d/dx({term}) = {d_term}",
                 f"\\frac{{d}}{{dx}}\\left({_tex(term)}\\right) = {_tex(d_term)}"
             ))
@@ -103,12 +103,12 @@ def _generate_steps(expr, x) -> list[Step]:
         df = diff(f, x)
         result = diff(expr, x)
         steps.append(_step(1,
-            f"Identificamos constante multiplicando função. Regra: d/dx(c·f) = c·f'.",
+            "Identificamos constante multiplicando função. $\\frac{d}{dx}(cf) = cf'$.",
             f"d/dx({c}·{f}) = {c}·d/dx({f})",
             f"\\frac{{d}}{{dx}}\\left({_tex(c)} \\cdot {_tex(f)}\\right) = {_tex(c)} \\cdot \\frac{{d}}{{dx}}\\left({_tex(f)}\\right)"
         ))
         steps.append(_step(2,
-            f"Derivamos f(x) = {f}.",
+            f"Derivamos $f(x) = {_tex(f)}$.",
             f"f'(x) = {df}",
             f"f'(x) = {_tex(df)}"
         ))
@@ -125,19 +125,19 @@ def _generate_steps(expr, x) -> list[Step]:
         dv = diff(v, x)
         result = diff(expr, x)
         steps.append(_step(1,
-            "Identificamos um quociente. Regra do quociente: (u/v)' = (u'·v − u·v') / v².",
+            "Identificamos um quociente. Regra do quociente: $\\left(\\frac{u}{v}\\right)' = \\frac{u'v-uv'}{v^2}$.",
             f"u = {u},  v = {v}",
             f"u = {_tex(u)}, \\quad v = {_tex(v)}"
         ))
         steps.append(_step(2,
-            "Calculamos u' e v'.",
+            "Calculamos $u'$ e $v'$.",
             f"u' = {du},  v' = {dv}",
             f"u' = {_tex(du)}, \\quad v' = {_tex(dv)}"
         ))
         num_expr = f"({du})·({v}) − ({u})·({dv})"
         num_tex = f"({_tex(du)}) \\cdot ({_tex(v)}) - ({_tex(u)}) \\cdot ({_tex(dv)})"
         steps.append(_step(3,
-            "Aplicamos a fórmula: numerador = u'·v − u·v'.",
+            "Aplicamos a fórmula: o numerador é $u'v-uv'$.",
             num_expr,
             f"\\frac{{ {num_tex} }}{{ \\left({_tex(v)}\\right)^2 }}"
         ))
@@ -156,18 +156,18 @@ def _generate_steps(expr, x) -> list[Step]:
         dv = diff(v, x)
         result = diff(expr, x)
         steps.append(_step(1,
-            "Identificamos produto de funções. Regra do produto: (u·v)' = u'·v + u·v'.",
+            "Identificamos produto de funções. Regra do produto: $(uv)' = u'v+uv'$.",
             f"u = {u},  v = {v}",
             f"u = {_tex(u)}, \\quad v = {_tex(v)}"
         ))
         steps.append(_step(2,
-            "Calculamos u' e v' separadamente.",
+            "Calculamos $u'$ e $v'$ separadamente.",
             f"u' = {du},  v' = {dv}",
             f"u' = {_tex(du)}, \\quad v' = {_tex(dv)}"
         ))
         intermediate_tex = f"({_tex(du)}) \\cdot ({_tex(v)}) + ({_tex(u)}) \\cdot ({_tex(dv)})"
         steps.append(_step(3,
-            "Aplicamos: (u·v)' = u'·v + u·v'.",
+            "Aplicamos: $(uv)' = u'v+uv'$.",
             f"({du})·({v}) + ({u})·({dv})",
             intermediate_tex
         ))
@@ -185,7 +185,7 @@ def _generate_steps(expr, x) -> list[Step]:
         if base == x and not exp_val.has(x):
             result = diff(expr, x)
             steps.append(_step(1,
-                f"Regra da potência: d/dx(xⁿ) = n·xⁿ⁻¹. Aqui n = {exp_val}.",
+                f"Regra da potência: $\\frac{{d}}{{dx}}(x^n) = nx^{{n-1}}$. Aqui $n = {_tex(exp_val)}$.",
                 f"d/dx(x^{exp_val}) = {exp_val}·x^{exp_val - 1}",
                 f"\\frac{{d}}{{dx}}\\left(x^{{{_tex(exp_val)}}}\\right) = {_tex(exp_val)} \\cdot x^{{{_tex(exp_val - 1)}}}"
             ))
@@ -197,13 +197,13 @@ def _generate_steps(expr, x) -> list[Step]:
             du = diff(base, x)
             result = diff(expr, x)
             steps.append(_step(1,
-                f"Regra da cadeia com potência: d/dx(u^n) = n·u^(n−1)·u'. Aqui u = {base}, n = {exp_val}.",
+                f"Regra da cadeia com potência: $\\frac{{d}}{{dx}}(u^n) = nu^{{n-1}}u'$. Aqui $u = {_tex(base)}$ e $n = {_tex(exp_val)}$.",
                 f"u = {base},  u' = {du}",
                 f"u = {_tex(base)}, \\quad u' = {_tex(du)}"
             ))
             int_tex = f"{_tex(exp_val)} \\cdot \\left({_tex(base)}\\right)^{{{_tex(exp_val - 1)}}} \\cdot {_tex(du)}"
             steps.append(_step(2,
-                "Aplicamos n·u^(n−1)·u'.",
+                "Aplicamos $nu^{n-1}u'$.",
                 f"{exp_val}·({base})^{exp_val - 1}·({du})",
                 int_tex
             ))
@@ -215,7 +215,7 @@ def _generate_steps(expr, x) -> list[Step]:
             df = diff(exp_val, x)
             result = diff(expr, x)
             steps.append(_step(1,
-                f"Derivada de aᵘ com regra da cadeia: d/dx(aᵘ) = aᵘ·ln(a)·u'. Aqui a = {base}, u = {exp_val}.",
+                f"Derivada de $a^u$ pela regra da cadeia. $\\frac{{d}}{{dx}}(a^u) = a^u\\ln(a)u'$, com $a = {_tex(base)}$ e $u = {_tex(exp_val)}$.",
                 f"u = {exp_val},  u' = {df}",
                 f"u = {_tex(exp_val)}, \\quad u' = {_tex(df)}"
             ))
@@ -246,7 +246,7 @@ def _generate_steps(expr, x) -> list[Step]:
 
             if arg == x:
                 steps.append(_step(1,
-                    f"Derivada imediata da tabela: d/dx({f_str.replace('u','x')}) = {df_str.replace('u','x')}.",
+                    f"Derivada imediata da tabela: $\\frac{{d}}{{dx}}({_tex(expr)}) = {_tex(result)}$.",
                     str(result),
                     _tex(result)
                 ))
@@ -254,17 +254,17 @@ def _generate_steps(expr, x) -> list[Step]:
                 du = diff(arg, x)
                 outer_d = diff(expr.func(symbols('u')), symbols('u')).subs(symbols('u'), arg)
                 steps.append(_step(1,
-                    f"Função composta. Regra da cadeia: d/dx(f(u)) = f'(u)·u'. Identificamos u = {arg}.",
+                    f"Função composta. Regra da cadeia: $\\frac{{d}}{{dx}}(f(u)) = f'(u)u'$. Identificamos $u = {_tex(arg)}$.",
                     f"u = {arg},  u' = {du}",
                     f"u = {_tex(arg)}, \\quad u' = {_tex(du)}"
                 ))
                 steps.append(_step(2,
-                    f"Derivada externa: d/du({f_str}) = {df_str}.",
+                    f"Derivada externa: $\\frac{{d}}{{du}}({f_tex}) = {df_tex}$.",
                     f"f'(u) = {df_str.replace('u', str(arg))}",
-                    f"f'(u) = {df_tex.replace('u', _tex(arg))}"
+                    f"f'({_tex(arg)}) = {_tex(outer_d)}"
                 ))
                 steps.append(_step(3,
-                    f"Multiplicamos pela derivada interna u' = {du}.",
+                    f"Multiplicamos pela derivada interna $u' = {_tex(du)}$.",
                     str(result), _tex(result)
                 ))
             return steps

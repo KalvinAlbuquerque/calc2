@@ -12,7 +12,7 @@ O inventário abaixo registra a análise inicial. A seção de acompanhamento re
 
 ## Acompanhamento — 2026-11-08
 
-Implementado o primeiro marco: nova página inicial, navegação compartilhada por hash com links diretos e histórico nativo, carregamento de páginas sob demanda, acesso separado às referências e módulo de integral definida com seis exemplos, três métodos, 2–1.000 retângulos, explicações de conceito e lupa com posição/zoom controláveis por teclado e toque. Os solvers existentes continuam nas páginas originais. A antiga introdução às primitivas foi preservada em Explicações.
+Implementado o primeiro marco: nova página inicial, navegação compartilhada por hash com links diretos e histórico nativo, carregamento de páginas sob demanda, acesso separado às referências e módulo de integral definida com seis exemplos, três métodos, 2–1.000 retângulos, explicações de conceito e lupa com posição/zoom controláveis por teclado e toque. Os solvers existentes continuam nas páginas originais. Explicações inclui técnicas de integração e uma aba de integrais definidas com área com sinal, somas de Riemann, TFC e um exemplo resolvido.
 
 O laboratório foi adaptado em componentes e catálogo próprios, usando os tokens atuais e o renderizador KaTeX compartilhado, sem adotar Next.js ou adicionar dependências. A lupa usa um painel de ampliação sobre o gráfico em vez de depender da roda do mouse. O indicador percentual de precisão foi substituído por erro absoluto. Retângulos mantêm largura matemática mesmo em partições densas.
 
@@ -38,7 +38,7 @@ Validação desta entrega: **27 testes do frontend passando**, incluindo quadrat
 
 ### Quarto marco — função e limites livres
 
-Implementado formulário de f(x), a e b com aplicação explícita. Os seis exemplos preenchem o formulário. O backend valida continuidade real no intervalo e devolve uma árvore matemática restrita por `/integral/definite/prepare`; o frontend interpreta essa árvore sem eval. Expressão e limites aplicados alimentam gráfico, somas, acumulação e resolução simbólica. Editar ou falhar na validação preserva a última função aplicada, com aviso de alterações pendentes. Edição, troca de exemplo, reset e saída cancelam a requisição anterior; referências exatas possuem versão associada à função aplicada.
+Implementado formulário de f(x), a e b com aplicação explícita. Selecionar um dos seis exemplos atualiza imediatamente o formulário, o gráfico e o valor exato cadastrado. O backend valida continuidade real no intervalo e devolve uma árvore matemática restrita por `/integral/definite/prepare`; o frontend interpreta essa árvore sem eval. Expressão e limites aplicados alimentam gráfico, somas, acumulação e resolução simbólica. Editar ou falhar na validação preserva a última função aplicada, com aviso de alterações pendentes. Edição, troca de exemplo, reset e saída cancelam a requisição anterior; referências exatas possuem versão associada à função aplicada.
 
 Gráfico com escala que inclui zero e sinais negativos, retângulos com dimensões não negativas, orientação preservada e intervalo degenerado sem divisão por zero. A acumulação com limite móvel agora usa a função aplicada. O exemplo fixo das duas partes do TFC foi mantido como explicação guiada, explicitamente identificado.
 
@@ -151,7 +151,7 @@ Limites iguais/invertidos, domínio real e singularidades são tratados antes da
 1. **Base visual e primeiro módulo:** navegação comum e módulo de integral definida com conceito, catálogo e laboratório; preservar acesso às funcionalidades atuais.
 2. **Ponte simbólica:** endpoint de integral definida e ação do laboratório que abre primitiva, avaliação dos limites e comparação numérica no mesmo fluxo.
 3. **Percurso completo:** incorporar TFC, propriedades e questão ao sistema comum; concluir responsividade e acessibilidade.
-4. **Laboratório com entrada livre (implementado):** informar função e limites; usar a mesma entrada validada no gráfico, nas três somas, acumulação, propriedades e resolução pelo TFC. Os seis exemplos são atalhos de preenchimento. Validação visual/interação real pendente.
+4. **Laboratório com entrada livre (implementado):** informar função e limites; usar a mesma entrada validada no gráfico, nas três somas, acumulação, propriedades e resolução pelo TFC. Os seis exemplos podem ser aplicados diretamente, sem requisição ao backend. Validação visual/interação real pendente.
 5. **Verificação final:** testar o fluxo completo em navegador, revisar desktop/mobile, teclado/toque, foco, fórmulas e desempenho. Concluir os critérios que dependem de interação real.
 6. **Expansão por outros projetos:** analisar cada próxima origem antes de especificar novos assuntos. Novos métodos numéricos, contas de usuário e progresso salvo continuam fora do escopo atual.
 

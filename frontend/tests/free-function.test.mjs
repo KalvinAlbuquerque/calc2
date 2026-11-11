@@ -63,7 +63,7 @@ test('interpretação rejeita operação desconhecida, divisão por zero e domí
 })
 
 test('entrada normaliza atalhos matemáticos sem executar texto', () => {
-  assert.equal(normalizeExpression(' ln(x) + sen(x)^2 + abs(x) '), 'log(x) + sin(x)**2 + Abs(x)')
+  assert.equal(normalizeExpression(' ln(x) + sen(x)^2 + abs(x) '), 'log(x) + sin(x)^2 + Abs(x)')
 })
 
 test('amostragem não ultrapassa os extremos válidos do semicírculo', () => {

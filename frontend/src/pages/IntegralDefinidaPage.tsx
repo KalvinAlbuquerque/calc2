@@ -8,7 +8,7 @@ import { RiemannPractice } from '../components/RiemannPractice'
 import { AppliedProperties } from '../components/AppliedProperties'
 import { AppliedAccumulation } from '../components/AppliedAccumulation'
 import { definiteRequestFor, formatNumber, RIEMANN_EXAMPLES, riemannSum } from '../data/riemann'
-import type { RiemannMethod } from '../data/riemann'
+import type { RiemannExample, RiemannMethod } from '../data/riemann'
 import type { PlotFunction } from '../data/riemann'
 import type { DefiniteRequest } from '../types/solution'
 import { apiService } from '../services/api'
@@ -46,6 +46,17 @@ export function IntegralDefinidaPage() {
   const result = calculation.result
   const dirty = JSON.stringify(draft) !== JSON.stringify(applied.request)
   const activeReference = reference?.version === applied.version ? reference : null
+  function selectExample(item: RiemannExample) {
+    pending.current?.abort()
+    setApplying(false)
+    setInputError(null)
+    const request = definiteRequestFor(item)
+    const version = applied.version + 1
+    setDraft(request)
+    setApplied({ plot: item, request, version })
+    setReference({ latex: item.exactLatex, value: item.exact, version })
+  }
+
   function editDraft(patch: Partial<DefiniteRequest>) {
     pending.current?.abort(); setApplying(false); setInputError(null)
     setDraft(previous => ({ ...previous, ...patch }))
@@ -84,17 +95,17 @@ export function IntegralDefinidaPage() {
 
     <section className="lab-panel" aria-labelledby="lab-heading">
       <div className="lab-heading"><div><h2 id="lab-heading">Laboratório de Riemann</h2><p>Troque a curva, escolha onde medir e compare os resultados.</p></div>
-        <button type="button" onClick={() => { pending.current?.abort(); setApplying(false); setInputError(null); setDraft(initialRequest); setApplied(previous => ({ plot: RIEMANN_EXAMPLES[0], request: initialRequest, version: previous.version + 1 })); setReference({ latex: RIEMANN_EXAMPLES[0].exactLatex, value: RIEMANN_EXAMPLES[0].exact, version: applied.version + 1 }); setCount(8); setMethod('mid') }}>Restaurar exemplo</button></div>
+        <button type="button" onClick={() => { selectExample(RIEMANN_EXAMPLES[0]); setCount(8); setMethod('mid') }}>Restaurar exemplo</button></div>
       <form className="function-form" onSubmit={event => { event.preventDefault(); void applyFunction() }}>
         <label>Função f(x)<input required maxLength={500} value={draft.expression} onChange={e => editDraft({ expression: e.target.value })} spellCheck={false} /></label>
         <label>Limite a<input required maxLength={100} value={draft.lower_bound} onChange={e => editDraft({ lower_bound: e.target.value })} spellCheck={false} /></label>
         <label>Limite b<input required maxLength={100} value={draft.upper_bound} onChange={e => editDraft({ upper_bound: e.target.value })} spellCheck={false} /></label>
         <button type="submit" className="platform-primary" disabled={applying}>{applying ? 'Validando…' : 'Aplicar função e limites'}</button>
       </form>
-      <p className="function-help">Use x, pi, E, +, −, *, /, ^, sin, cos, tan, exp, ln, sqrt e abs. A função deve ser real e contínua no intervalo fechado. Os exemplos abaixo preenchem o formulário; clique em Aplicar.</p>
+      <p className="function-help">Os exemplos atualizam o gráfico na hora. Para usar sua própria função, digite a expressão e os limites e clique em Aplicar. Use x, pi, E, +, −, *, /, ^, sin, cos, tan, exp, ln, sqrt e abs. A função deve ser real e contínua no intervalo fechado.</p>
       {dirty && <p className="function-help" role="status">Há alterações não aplicadas. O gráfico e a resolução continuam usando a função aplicada abaixo.</p>}
       {inputError && <p className="definite-error" role="alert">{inputError} A última função aplicada foi preservada.</p>}
-      <div className="shape-options" aria-label="Preencher com um exemplo">{RIEMANN_EXAMPLES.map(item => <button key={item.id} type="button" onClick={() => { pending.current?.abort(); setApplying(false); setDraft(definiteRequestFor(item)); setInputError(null) }}><KatexRenderer latex={item.latex} /><span>{item.name}</span></button>)}</div>
+      <div className="shape-options" role="group" aria-label="Selecionar um exemplo">{RIEMANN_EXAMPLES.map(item => <button key={item.id} type="button" aria-pressed={example.id === item.id} onClick={() => selectExample(item)}><KatexRenderer latex={item.latex} /><span>{item.name}</span></button>)}</div>
       <div className="lab-workspace"><div className="lab-chart">
         <div className="lab-chart-heading"><KatexRenderer latex={`f(x)=${example.latex}`} /><span>Aplicado: de {applied.request.lower_bound} até {applied.request.upper_bound}</span></div>
         <RiemannGraph key={applied.version} example={example} count={count} method={method} />
@@ -109,7 +120,7 @@ export function IntegralDefinidaPage() {
         {result ? <><p className="lab-dx">Δx = {formatNumber(result.dx)}</p>
         <div className="sum-result" role="status" aria-live="off"><span>Soma aproximada</span><strong>{formatNumber(result.sum)}</strong></div>
         <dl className="lab-metrics"><div><dt>Valor exato</dt><dd>{activeReference ? <KatexRenderer latex={activeReference.latex} /> : 'Calcule pelo TFC abaixo'}</dd></div><div><dt>Erro absoluto</dt><dd>{activeReference ? formatNumber(Math.abs(result.sum - activeReference.value)) : 'Sem referência exata'}</dd></div></dl></> : <p role="alert">{calculation.error}</p>}
-        <p className="lab-footnote">O exemplo inicial usa uma referência conhecida. Para funções aplicadas, a referência vem do backend ao resolver pelo TFC. A soma usa ponto flutuante.</p>
+        <p className="lab-footnote">Os exemplos têm valores exatos conhecidos. Para uma função digitada, calcule a referência pelo TFC. A soma usa ponto flutuante.</p>
       </aside></div>
     </section>
 

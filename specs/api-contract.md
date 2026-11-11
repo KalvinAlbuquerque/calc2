@@ -50,24 +50,24 @@ Avalia integrais reais em intervalos finitos e contínuos, com primitiva e passo
 **Request:**
 ```json
 {
-  "expression": "x**2",
+  "expression": "x^2",
   "variable": "x",
   "lower_bound": "0",
   "upper_bound": "2"
 }
 ```
 
-Expressão obrigatória de até 500 caracteres, variável opcional de uma letra (`x` por padrão), limites obrigatórios como string ou número. Strings preservam constantes como `pi`, `E` e aritmética exata. Operadores: `+`, `-`, `*`, `/`, `**`; funções: `sin`, `cos`, `tan`, `exp`, `log`, `sqrt`, `Abs`, `asin`, `acos`, `atan`. Usar multiplicação explícita e sintaxe SymPy, sem LaTeX. Parser por AST restrito a essas operações, com limites de complexidade e expoentes numéricos.
+Expressão obrigatória de até 500 caracteres, variável opcional de uma letra (`x` por padrão), limites obrigatórios como string ou número. Strings preservam constantes como `pi`, `E` e aritmética exata. Operadores: `+`, `-`, `*`, `/`, `^`; funções: `sin`, `cos`, `tan`, `exp`, `log`, `sqrt`, `Abs`, `asin`, `acos`, `atan`. Usar multiplicação explícita, sem LaTeX. Parser por AST restrito a essas operações, com limites de complexidade e expoentes numéricos.
 
 **Response 200 — campos principais (os três passos completos também são retornados):**
 ```json
 {
-  "expression": "x**2",
+  "expression": "x^2",
   "variable": "x",
   "lower_bound": "0",
   "upper_bound": "2",
   "status": "exact",
-  "primitive": "x**3/3",
+  "primitive": "x^3/3",
   "primitive_latex": "\\frac{x^{3}}{3}",
   "result": "8/3",
   "result_latex": "\\frac{8}{3}",
@@ -104,7 +104,7 @@ Resolve uma integral indefinida com passos didáticos.
 
 | Campo        | Tipo   | Obrigatório | Descrição                          |
 |--------------|--------|-------------|-------------------------------------|
-| `expression` | string | sim         | Expressão matemática (sintaxe SymPy ou LaTeX) |
+| `expression` | string | sim         | Expressão em sintaxe de calculadora, como `x^2` |
 | `variable`   | string | não         | Variável de integração (default: `x`) |
 
 **Response 200:**
@@ -130,7 +130,7 @@ Resolve uma integral indefinida com passos didáticos.
 ```json
 {
   "error": "invalid_expression",
-  "message": "Não foi possível interpretar a expressão: 'x **'",
+  "message": "Não foi possível interpretar a expressão: 'x ^'",
   "detail": "..."
 }
 ```
@@ -152,7 +152,7 @@ Resolve uma derivada com passos (Entrega futura).
 **Request Body:**
 ```json
 {
-  "expression": "x**3 * sin(x)",
+  "expression": "x^3 * sin(x)",
   "variable": "x",
   "order": 1
 }
@@ -163,15 +163,15 @@ Resolve uma derivada com passos (Entrega futura).
 ## Convenções
 
 ### Sintaxe de Expressões (input)
-O frontend envia expressões em formato **SymPy string**:
-- Potência: `x**2` (não `x^2`)
+O frontend envia expressões em texto com a sintaxe da calculadora:
+- Potência: `x^2`. A API também aceita a sintaxe legada com dois asteriscos.
 - Multiplicação explícita: `2*x` (não `2x`)
 - Funções: `sin(x)`, `cos(x)`, `exp(x)`, `log(x)`, `sqrt(x)`
 
 O frontend também aceita LaTeX do usuário e converte antes de enviar.
 
 ### LaTeX no Response
-Todos os campos `expression_latex` e `result_latex` usam sintaxe KaTeX-compatível.
+Os campos `*_latex` usam sintaxe compatível com KaTeX. Em `steps[].description`, trechos delimitados por `$...$` são fórmulas KaTeX em linha. Os campos textuais de expressão e resultado usam `^` para potências.
 
 ---
 

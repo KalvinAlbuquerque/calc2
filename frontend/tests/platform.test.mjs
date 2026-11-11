@@ -5,8 +5,15 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { RIEMANN_EXAMPLES, riemannSum, formatNumber } from '../src/data/riemann.ts'
 import { NAVIGATION, pageFromHash } from '../src/utils/navigation.ts'
 import { IntegralDefinidaPage } from '../src/pages/IntegralDefinidaPage.tsx'
+import { ExplicacoesPage } from '../src/pages/ExplicacoesPage.tsx'
 import { RiemannGraph } from '../src/components/RiemannGraph.tsx'
 import { SolutionDisplay } from '../src/components/SolutionDisplay.tsx'
+import { TechniqueBadge } from '../src/components/TechniqueBadge.tsx'
+
+test('identificador da API recebe o rótulo Integral Semi-imediata', () => {
+  const html = renderToStaticMarkup(createElement(TechniqueBadge, { technique: 'quasi_immediate' }))
+  assert.match(html, />Integral Semi-imediata<\/span>/)
+})
 
 test('x² em [0,2], n=2: esquerda=1, direita=5 e meio=2,5', () => {
   for (const [method, expected] of [['left', 1], ['right', 5], ['mid', 2.5]]) {
@@ -53,7 +60,14 @@ test('módulo renderiza catálogo, controles acessíveis e resultado inicial', (
   assert.match(html, /min="2" max="1000"/)
   assert.match(html, /Soma aproximada/)
   assert.match(html, /2,65625/)
-  assert.match(html, /aria-pressed="true"/)
+  const catalog = html.match(/<div class="shape-options"[^>]*>(.*?)<\/div>/s)?.[1] ?? ''
+  assert.equal((catalog.match(/aria-pressed="true"/g) ?? []).length, 1)
+  assert.equal((catalog.match(/aria-pressed="false"/g) ?? []).length, 5)
+})
+
+test('Explicações oferece acesso à aba de integrais definidas', () => {
+  const html = renderToStaticMarkup(createElement(ExplicacoesPage))
+  assert.match(html, /<button[^>]*aria-pressed="false"[^>]*>Integrais Definidas<\/button>/)
 })
 
 test('gráfico com 1.000 retângulos renderiza coordenadas finitas e acesso à lupa', () => {
@@ -65,8 +79,10 @@ test('gráfico com 1.000 retângulos renderiza coordenadas finitas e acesso à l
 
 test('componente de solução existente continua renderizando passos', () => {
   const html = renderToStaticMarkup(createElement(SolutionDisplay, { isLoading: false, solution: {
-    expression: 'x**2', technique: 'immediate', technique_name: 'Imediata', result: 'x**3/3 + C', result_latex: 'x^3/3+C',
-    steps: [{ step_number: 1, description: 'Aplicamos a regra da potência.', expression: 'x**3/3', expression_latex: 'x^3/3' }],
+    expression: 'x^2', technique: 'immediate', technique_name: 'Imediata', result: 'x^3/3 + C', result_latex: 'x^3/3+C',
+    steps: [{ step_number: 1, description: 'Aplicamos a regra da potência $n = 2$.', expression: 'x^3/3', expression_latex: 'x^3/3' }],
   } }))
   assert.match(html, /Aplicamos a regra da potência/)
+  assert.match(html, /<annotation encoding="application\/x-tex">n = 2<\/annotation>/)
+  assert.doesNotMatch(html, /\$n = 2\$|Fórmula indisponível/)
 })

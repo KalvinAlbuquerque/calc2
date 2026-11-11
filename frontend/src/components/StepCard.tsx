@@ -33,9 +33,11 @@ export function StepCard({ stepNumber, description, expressionLatex, isLast }: P
         )}
       </div>
 
-      <div className={`flex-1 ${!isLast ? 'pb-8' : ''}`}>
+      <div className={`min-w-0 flex-1 ${!isLast ? 'pb-8' : ''}`}>
         <p className="text-xl mb-4" style={{ color: 'var(--text-secondary)' }}>
-          {description}
+          {description.split(/\$([^$]+)\$/).map((part, index) =>
+            index % 2 === 0 ? part : <KatexRenderer key={index} latex={part} />
+          )}
         </p>
         <div
           className="katex-step rounded-lg px-8 py-6 text-center overflow-x-auto"

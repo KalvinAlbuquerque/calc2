@@ -5,8 +5,10 @@ from app.services.integral_solver import solve_integral
 # ── Integrais Imediatas ──────────────────────────────────────────────────────
 
 def test_integral_power():
-    sol = solve_integral("x**2")
-    assert "x**3/3" in sol.result or "x³/3" in sol.result
+    sol = solve_integral("x^2")
+    assert sol.result == "x^3/3 + K"
+    assert sol.expression == "x^2"
+    assert r"$\int x^n" in sol.steps[0].description
     assert sol.technique in ("immediate", "quasi_immediate")
 
 
@@ -54,7 +56,7 @@ def test_integral_x_sin():
 # ── Passos ────────────────────────────────────────────────────────────────────
 
 def test_steps_have_descriptions():
-    sol = solve_integral("x**3")
+    sol = solve_integral("x^3")
     for step in sol.steps:
         assert len(step.description) > 5
         assert step.expression_latex != ""
@@ -74,5 +76,5 @@ def test_invalid_expression_raises():
 
 
 def test_result_contains_C():
-    sol = solve_integral("x**2")
+    sol = solve_integral("x^2")
     assert "+ K" in sol.result or "+K" in sol.result

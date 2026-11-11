@@ -8,7 +8,7 @@ from app.routers.integral import solve_defined
 
 
 @pytest.mark.parametrize("expr,a,b,expected", [
-    ("x**2", "0", "2", Rational(8, 3)),
+    ("x^2", "0", "2", Rational(8, 3)),
     ("sin(x)", "0", "pi", 2),
     ("sqrt(x)", "0", "4", Rational(16, 3)),
     ("2-Abs(x-2)", "0", "4", 4),

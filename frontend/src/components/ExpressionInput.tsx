@@ -44,6 +44,9 @@ export function ExpressionInput({ value, onChange, onSubmit, isLoading, submitLa
 
   function toPreviewLatex(expr: string): string {
     return expr
+      .replace(/\*\*/g, '^')
+      .replace(/\^\(([^()]+)\)/g, '^{$1}')
+      .replace(/\^(-?\d+(?:\.\d+)?)/g, '^{$1}')
       .replace(/\*/g, ' \\cdot ')
       .replace(/sqrt\(([^)]+)\)/g, '\\sqrt{$1}')
       .replace(/exp\(([^)]+)\)/g, 'e^{$1}')
@@ -56,6 +59,9 @@ export function ExpressionInput({ value, onChange, onSubmit, isLoading, submitLa
   }
 
   const preview = value ? toPreviewLatex(value) : ''
+  const previewFormula = submitLabel === 'Integrar'
+    ? `\\int ${preview}\\,dx`
+    : `\\frac{d}{dx}\\left(${preview}\\right)`
 
   return (
     <div className="space-y-4">
@@ -108,9 +114,7 @@ export function ExpressionInput({ value, onChange, onSubmit, isLoading, submitLa
             border: '1px solid var(--border)',
           }}
         >
-          <span className="text-2xl font-mono-data" style={{ color: 'var(--text-muted)' }}>∫</span>
-          <KatexRenderer latex={preview} className="katex-step" />
-          <span className="text-2xl font-mono-data" style={{ color: 'var(--text-muted)' }}>dx</span>
+          <KatexRenderer latex={previewFormula} className="katex-step" />
         </div>
       )}
 

@@ -8,7 +8,7 @@ import { DefiniteResult } from '../src/components/DefiniteSolution.tsx'
 
 test('catálogo envia expressões SymPy e preserva pi como limite exato', () => {
   assert.deepEqual(RIEMANN_EXAMPLES.map(e => definiteRequestFor(e).expression), [
-    'x**2', 'sin(x)', 'sqrt(x)', '2-Abs(x-2)', 'sqrt(4-(x-2)**2)', '(3-x)**2',
+    'x^2', 'sin(x)', 'sqrt(x)', '2-Abs(x-2)', 'sqrt(4-(x-2)^2)', '(3-x)^2',
   ])
   assert.equal(definiteRequestFor(RIEMANN_EXAMPLES[1]).upper_bound, 'pi')
 })

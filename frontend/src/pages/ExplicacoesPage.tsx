@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { KatexRenderer } from '../components/KatexRenderer'
 import { TabelasContent } from './TabelasPage'
 
-type ExplTab = 'tecnicas' | 'tabelas'
+type ExplTab = 'tecnicas' | 'definidas' | 'tabelas'
 
 // ── worked examples data ──────────────────────────────────────────────────────
 
@@ -66,6 +66,7 @@ function RuleCard({ latex, label }: { latex: string; label: string }) {
         borderRadius: 10,
         padding: '1.5rem 2rem',
         textAlign: 'center',
+        overflowX: 'auto',
       }}
     >
       <p
@@ -90,17 +91,17 @@ function ExampleCard({ ex }: { ex: SemiExample }) {
   const steps = [
     {
       num: 1,
-      text: `Argumento: ${ex.argument} → a = ${ex.a}`,
-      formula: null as string | null,
+      text: 'Identifique o coeficiente do argumento.',
+      formula: `\\text{Argumento: } ${ex.argument} \\implies a = ${ex.a}`,
     },
     {
       num: 2,
-      text: 'Da tabela (argumento direto x):',
+      text: <>Consulte a tabela para o argumento <KatexRenderer latex="x" />.</>,
       formula: `${ex.tableEntry} = ${ex.tableResult}`,
     },
     {
       num: 3,
-      text: `Troca x → ${ex.argument}, divide por ${ex.a}:`,
+      text: <>Troque <KatexRenderer latex="x" /> por <KatexRenderer latex={ex.argument} /> e divida por <KatexRenderer latex={String(ex.a)} />.</>,
       formula: `${ex.step3} = ${ex.result}`,
     },
   ]
@@ -156,16 +157,14 @@ function ExampleCard({ ex }: { ex: SemiExample }) {
               style={{
                 color: 'var(--text-secondary)',
                 fontSize: '0.9rem',
-                marginBottom: step.formula ? '0.4rem' : 0,
+                marginBottom: '0.4rem',
               }}
             >
               {step.text}
             </p>
-            {step.formula && (
-              <div style={{ overflow: 'hidden' }}>
-                <KatexRenderer latex={step.formula} />
-              </div>
-            )}
+            <div style={{ overflowX: 'auto' }}>
+              <KatexRenderer latex={step.formula} />
+            </div>
           </div>
         </div>
       ))}
@@ -188,7 +187,7 @@ function TecnicasTab() {
             Integrais Imediatas
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
-            Quando o argumento da função é simplesmente <strong>x</strong>, você consulta a tabela e escreve o resultado direto.
+            Quando o argumento da função é simplesmente <KatexRenderer latex="x" />, você consulta a tabela e escreve o resultado direto.
           </p>
         </div>
 
@@ -231,13 +230,13 @@ function TecnicasTab() {
             Integrais Semi-imediatas
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
-            Quando o argumento é uma expressão linear <strong>ax + b</strong> (ex: 3x, 2x+1), você não pode usar a tabela direto — mas a correção é uma conta simples.
+            Para um argumento da forma <KatexRenderer latex="ax+b" />, como <KatexRenderer latex="3x" /> ou <KatexRenderer latex="2x+1" />, use a primitiva da tabela e divida pelo coeficiente <KatexRenderer latex="a" />.
           </p>
         </div>
 
         <RuleCard
           label="Regra Semi-imediata"
-          latex="\int f(ax+b)\,dx = \frac{1}{a} \cdot F(ax+b) + C"
+          latex="\int f(ax+b)\,dx = \frac{1}{a} \cdot F(ax+b) + C \qquad (a \ne 0)"
         />
 
         {/* Como encontrar o a */}
@@ -250,10 +249,10 @@ function TecnicasTab() {
           }}
         >
           <p style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.6rem', fontSize: '0.95rem' }}>
-            Como identificar o a?
+            Como identificar <KatexRenderer latex="a" />?
           </p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.93rem', lineHeight: 1.6, marginBottom: '0.85rem' }}>
-            O <strong>a</strong> é o número que <strong>multiplica o x</strong> dentro da função:
+            O <KatexRenderer latex="a" /> é o número que multiplica <KatexRenderer latex="x" /> dentro da função:
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             {[
@@ -285,7 +284,7 @@ function TecnicasTab() {
                     fontSize: '0.88rem',
                   }}
                 >
-                  a = {a}
+                  <KatexRenderer latex={`a = ${a}`} />
                 </span>
               </div>
             ))}
@@ -310,7 +309,7 @@ function TecnicasTab() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
               gap: '1rem',
             }}
           >
@@ -330,7 +329,7 @@ function TecnicasTab() {
           }}
         >
           <p style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem', fontSize: '0.95rem' }}>
-            Por que dividir por a?
+            Por que dividir por <KatexRenderer latex="a" />?
           </p>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.93rem', lineHeight: 1.7, marginBottom: '0.75rem' }}>
             Se você derivar <KatexRenderer latex="F(ax+b)" /> pela regra da cadeia, obtém:
@@ -340,7 +339,7 @@ function TecnicasTab() {
             displayMode
           />
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.93rem', lineHeight: 1.7, marginTop: '0.75rem' }}>
-            Sobra um fator <strong>a</strong> extra. Dividir por <strong>a</strong> cancela esse excesso e a derivada volta a ser exatamente <KatexRenderer latex="f(ax+b)" />.
+            Sobra um fator <KatexRenderer latex="a" /> extra. Dividir por <KatexRenderer latex="a" /> cancela esse excesso e a derivada volta a ser exatamente <KatexRenderer latex="f(ax+b)" />.
           </p>
         </div>
       </section>
@@ -351,11 +350,57 @@ function TecnicasTab() {
 
 // ── página principal ──────────────────────────────────────────────────────────
 
+function IntegraisDefinidasTab() {
+  return (
+    <article className="space-y-8 max-w-4xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+      <section className="space-y-3">
+        <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>Integrais definidas</h2>
+        <p>
+          A integral definida mede quanto uma função <KatexRenderer latex="f" /> acumula entre os limites
+          {' '}<KatexRenderer latex="a" /> e <KatexRenderer latex="b" />. Se <KatexRenderer latex="a<b" />,
+          a região acima do eixo contribui positivamente e a região abaixo contribui negativamente.
+        </p>
+        <p>
+          Se os limites coincidem, a integral vale zero. Trocar a ordem dos limites inverte o sinal.
+          Para somar as áreas geométricas dos dois lados do eixo, integre <KatexRenderer latex="|f(x)|" />.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>Da soma de retângulos à integral</h3>
+        <p>
+          Divida o intervalo em <KatexRenderer latex="n" /> partes de largura <KatexRenderer latex="\Delta x=(b-a)/n" />.
+          Em cada parte, escolha um ponto <KatexRenderer latex="x_i^*" /> e multiplique o valor da função nesse ponto pela largura.
+          Para uma função contínua, a soma dessas contribuições se aproxima da integral à medida que os retângulos ficam mais estreitos.
+        </p>
+        <RuleCard label="Soma de Riemann" latex="\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x" />
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>Como calcular o valor exato</h3>
+        <p>
+          Pelo Teorema Fundamental do Cálculo, se <KatexRenderer latex="f" /> é contínua e
+          {' '}<KatexRenderer latex="F'(x)=f(x)" />, avalie a primitiva no limite superior e subtraia o valor no limite inferior.
+          Qualquer constante de integração aparece nos dois valores e se cancela.
+        </p>
+        <RuleCard label="Teorema Fundamental do Cálculo" latex="\int_a^b f(x)\,dx=F(b)-F(a)" />
+        <p>
+          Para integrar <KatexRenderer latex="x^2" /> de <KatexRenderer latex="0" /> a <KatexRenderer latex="2" />,
+          escolha <KatexRenderer latex="F(x)=\frac{x^3}{3}" /> e substitua os dois limites.
+        </p>
+        <RuleCard label="Exemplo" latex="\int_0^2 x^2\,dx = \frac{2^3}{3}-\frac{0^3}{3}=\frac{8}{3}" />
+      </section>
+      <a className="platform-primary inline-flex" href="#/integral-definida">Explorar no laboratório de Riemann</a>
+    </article>
+  )
+}
+
 export function ExplicacoesPage() {
   const [tab, setTab] = useState<ExplTab>('tecnicas')
 
   const tabs: { id: ExplTab; label: string }[] = [
     { id: 'tecnicas', label: 'Técnicas de Integração' },
+    { id: 'definidas', label: 'Integrais Definidas' },
     { id: 'tabelas',  label: 'Tabelas' },
   ]
 
@@ -371,13 +416,13 @@ export function ExplicacoesPage() {
           Explicações
         </h1>
         <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-          Técnicas de integração explicadas passo a passo, com tabelas de referência.
+          Aprenda técnicas de integração, veja como calcular integrais definidas e consulte as tabelas de referência.
         </p>
       </div>
 
       {/* Sub-tab switcher */}
       <div
-        className="flex gap-1 p-1 rounded-lg"
+        className="flex flex-wrap gap-1 p-1 rounded-lg"
         style={{
           backgroundColor: 'var(--bg-elevated)',
           border: '1px solid var(--border)',
@@ -389,6 +434,8 @@ export function ExplicacoesPage() {
           return (
             <button
               key={t.id}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setTab(t.id)}
               className="px-5 py-2 rounded text-base font-medium transition-colors"
               style={{
@@ -405,6 +452,7 @@ export function ExplicacoesPage() {
 
       {/* Content */}
       {tab === 'tecnicas' && <TecnicasTab />}
+      {tab === 'definidas' && <IntegraisDefinidasTab />}
       {tab === 'tabelas'  && <TabelasContent />}
 
     </div>

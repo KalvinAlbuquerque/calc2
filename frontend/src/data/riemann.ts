@@ -22,8 +22,8 @@ export interface PlotFunction {
 }
 
 const SYMBOLIC_EXPRESSIONS: Record<RiemannExample['id'], string> = {
-  quadratic: 'x**2', sine: 'sin(x)', sqrt: 'sqrt(x)', triangle: '2-Abs(x-2)',
-  semicircle: 'sqrt(4-(x-2)**2)', decreasing: '(3-x)**2',
+  quadratic: 'x^2', sine: 'sin(x)', sqrt: 'sqrt(x)', triangle: '2-Abs(x-2)',
+  semicircle: 'sqrt(4-(x-2)^2)', decreasing: '(3-x)^2',
 }
 
 export function definiteRequestFor(example: RiemannExample) {
