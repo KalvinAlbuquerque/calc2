@@ -1,0 +1,1206 @@
+{
+  "applications": [
+    {
+      "prepared": {
+        "request": {
+          "kind": "area",
+          "f": "x",
+          "g": "x^2",
+          "a": "0",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "x",
+          "expression_latex": "x",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "x^2",
+          "expression_latex": "x^{2}",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "pow",
+            "value": null,
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              },
+              {
+                "op": "number",
+                "value": "2",
+                "children": []
+              }
+            ]
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "area",
+        "method": "Área geométrica entre curvas",
+        "formula_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+            "expression_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0, 1\\right\\}",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0, 1\\right\\}"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(x \\left(1 - x\\right)\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(x \\left(1 - x\\right)\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=- \\frac{x^{3}}{3} + \\frac{x^{2}}{2},\\quad F(1)-F(0)=\\frac{1}{6}",
+            "expression_latex": "F(x)=- \\frac{x^{3}}{3} + \\frac{x^{2}}{2},\\quad F(1)-F(0)=\\frac{1}{6}"
+          },
+          {
+            "step_number": 5,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "A=\\frac{1}{6}",
+            "expression_latex": "A=\\frac{1}{6}"
+          }
+        ],
+        "result": "1/6",
+        "result_latex": "\\frac{1}{6}",
+        "numeric_value": 0.16666666666666666,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [
+          "0",
+          "1"
+        ],
+        "coincident": false,
+        "signed_value_latex": "\\frac{1}{6}",
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "area",
+          "f": "x",
+          "g": "0",
+          "a": "-1",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "x",
+          "expression_latex": "x",
+          "variable": "x",
+          "lower_bound": "-1",
+          "upper_bound": "1",
+          "a": -1.0,
+          "b": 1.0,
+          "tree": {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "0",
+          "expression_latex": "0",
+          "variable": "x",
+          "lower_bound": "-1",
+          "upper_bound": "1",
+          "a": -1.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "0",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "area",
+        "method": "Área geométrica entre curvas",
+        "formula_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+            "expression_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{-1}^{0}\\left(- x\\right)\\,dx",
+            "expression_latex": "\\int_{-1}^{0}\\left(- x\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=- \\frac{x^{2}}{2},\\quad F(0)-F(-1)=\\frac{1}{2}",
+            "expression_latex": "F(x)=- \\frac{x^{2}}{2},\\quad F(0)-F(-1)=\\frac{1}{2}"
+          },
+          {
+            "step_number": 5,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(x\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(x\\right)\\,dx"
+          },
+          {
+            "step_number": 6,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\frac{x^{2}}{2},\\quad F(1)-F(0)=\\frac{1}{2}",
+            "expression_latex": "F(x)=\\frac{x^{2}}{2},\\quad F(1)-F(0)=\\frac{1}{2}"
+          },
+          {
+            "step_number": 7,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "A=1",
+            "expression_latex": "A=1"
+          }
+        ],
+        "result": "1",
+        "result_latex": "1",
+        "numeric_value": 1.0,
+        "partitions": [
+          "-1",
+          "0",
+          "1"
+        ],
+        "intersections": [
+          "0"
+        ],
+        "coincident": false,
+        "signed_value_latex": "0",
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "area",
+          "f": "sin(x)",
+          "g": "cos(x)",
+          "a": "0",
+          "b": "pi",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": [
+            {
+              "x": "pi/4",
+              "y": "sqrt(2)/2",
+              "label": "P"
+            }
+          ]
+        },
+        "f": {
+          "expression": "sin(x)",
+          "expression_latex": "\\sin{\\left(x \\right)}",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "pi",
+          "a": 0.0,
+          "b": 3.141592653589793,
+          "tree": {
+            "op": "call",
+            "value": "sin",
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              }
+            ]
+          }
+        },
+        "g": {
+          "expression": "cos(x)",
+          "expression_latex": "\\cos{\\left(x \\right)}",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "pi",
+          "a": 0.0,
+          "b": 3.141592653589793,
+          "tree": {
+            "op": "call",
+            "value": "cos",
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              }
+            ]
+          }
+        },
+        "k": 0.0,
+        "annotations": [
+          {
+            "x": 0.7853981633974483,
+            "y": 0.7071067811865476,
+            "label": "P"
+          }
+        ]
+      },
+      "result": {
+        "kind": "area",
+        "method": "Área geométrica entre curvas",
+        "formula_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "A=\\int_a^b|f(x)-g(x)|\\,dx",
+            "expression_latex": "A=\\int_a^b|f(x)-g(x)|\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{\\frac{\\pi}{4}\\right\\}",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{\\frac{\\pi}{4}\\right\\}"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{\\frac{\\pi}{4}}\\left(- \\sin{\\left(x \\right)} + \\cos{\\left(x \\right)}\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{\\frac{\\pi}{4}}\\left(- \\sin{\\left(x \\right)} + \\cos{\\left(x \\right)}\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\sin{\\left(x \\right)} + \\cos{\\left(x \\right)},\\quad F(\\frac{\\pi}{4})-F(0)=-1 + \\sqrt{2}",
+            "expression_latex": "F(x)=\\sin{\\left(x \\right)} + \\cos{\\left(x \\right)},\\quad F(\\frac{\\pi}{4})-F(0)=-1 + \\sqrt{2}"
+          },
+          {
+            "step_number": 5,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{\\frac{\\pi}{4}}^{\\pi}\\left(\\sin{\\left(x \\right)} - \\cos{\\left(x \\right)}\\right)\\,dx",
+            "expression_latex": "\\int_{\\frac{\\pi}{4}}^{\\pi}\\left(\\sin{\\left(x \\right)} - \\cos{\\left(x \\right)}\\right)\\,dx"
+          },
+          {
+            "step_number": 6,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=- \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)},\\quad F(\\pi)-F(\\frac{\\pi}{4})=1 + \\sqrt{2}",
+            "expression_latex": "F(x)=- \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)},\\quad F(\\pi)-F(\\frac{\\pi}{4})=1 + \\sqrt{2}"
+          },
+          {
+            "step_number": 7,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "A=2 \\sqrt{2}",
+            "expression_latex": "A=2 \\sqrt{2}"
+          }
+        ],
+        "result": "2*sqrt(2)",
+        "result_latex": "2 \\sqrt{2}",
+        "numeric_value": 2.8284271247461903,
+        "partitions": [
+          "0",
+          "pi/4",
+          "pi"
+        ],
+        "intersections": [
+          "pi/4"
+        ],
+        "coincident": false,
+        "signed_value_latex": "2",
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "volume",
+          "f": "sqrt(x)",
+          "g": "0",
+          "a": "0",
+          "b": "4",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "sqrt(x)",
+          "expression_latex": "\\sqrt{x}",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "4",
+          "a": 0.0,
+          "b": 4.0,
+          "tree": {
+            "op": "call",
+            "value": "sqrt",
+            "children": [
+              {
+                "op": "variable",
+                "value": null,
+                "children": []
+              }
+            ]
+          }
+        },
+        "g": {
+          "expression": "0",
+          "expression_latex": "0",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "4",
+          "a": 0.0,
+          "b": 4.0,
+          "tree": {
+            "op": "number",
+            "value": "0",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "volume",
+        "method": "Discos e arruelas",
+        "formula_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+            "expression_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}"
+          },
+          {
+            "step_number": 3,
+            "description": "Medimos os raios como distâncias ao eixo. Se a região atravessa o eixo, não há furo.",
+            "expression": "R(x)=\\sqrt{x},\\qquad r(x)=0",
+            "expression_latex": "R(x)=\\sqrt{x},\\qquad r(x)=0"
+          },
+          {
+            "step_number": 4,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{4}\\left(\\pi x\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{4}\\left(\\pi x\\right)\\,dx"
+          },
+          {
+            "step_number": 5,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\frac{\\pi x^{2}}{2},\\quad F(4)-F(0)=8 \\pi",
+            "expression_latex": "F(x)=\\frac{\\pi x^{2}}{2},\\quad F(4)-F(0)=8 \\pi"
+          },
+          {
+            "step_number": 6,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "V=8 \\pi",
+            "expression_latex": "V=8 \\pi"
+          }
+        ],
+        "result": "8*pi",
+        "result_latex": "8 \\pi",
+        "numeric_value": 25.132741228718345,
+        "partitions": [
+          "0",
+          "4"
+        ],
+        "intersections": [
+          "0"
+        ],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "volume",
+          "f": "2",
+          "g": "1",
+          "a": "0",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "2",
+          "expression_latex": "2",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "2",
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "1",
+          "expression_latex": "1",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "1",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "volume",
+        "method": "Discos e arruelas",
+        "formula_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+            "expression_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset"
+          },
+          {
+            "step_number": 3,
+            "description": "Medimos os raios como distâncias ao eixo. Se a região atravessa o eixo, não há furo.",
+            "expression": "R(x)=2,\\qquad r(x)=1",
+            "expression_latex": "R(x)=2,\\qquad r(x)=1"
+          },
+          {
+            "step_number": 4,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(3 \\pi\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(3 \\pi\\right)\\,dx"
+          },
+          {
+            "step_number": 5,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=3 \\pi x,\\quad F(1)-F(0)=3 \\pi",
+            "expression_latex": "F(x)=3 \\pi x,\\quad F(1)-F(0)=3 \\pi"
+          },
+          {
+            "step_number": 6,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "V=3 \\pi",
+            "expression_latex": "V=3 \\pi"
+          }
+        ],
+        "result": "3*pi",
+        "result_latex": "3 \\pi",
+        "numeric_value": 9.42477796076938,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "volume",
+          "f": "1",
+          "g": "-1",
+          "a": "0",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "1",
+          "expression_latex": "1",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "1",
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "-1",
+          "expression_latex": "-1",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "neg",
+            "value": null,
+            "children": [
+              {
+                "op": "number",
+                "value": "1",
+                "children": []
+              }
+            ]
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "volume",
+        "method": "Discos e arruelas",
+        "formula_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+            "expression_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset"
+          },
+          {
+            "step_number": 3,
+            "description": "Medimos os raios como distâncias ao eixo. Se a região atravessa o eixo, não há furo.",
+            "expression": "R(x)=1,\\qquad r(x)=0",
+            "expression_latex": "R(x)=1,\\qquad r(x)=0"
+          },
+          {
+            "step_number": 4,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(\\pi\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(\\pi\\right)\\,dx"
+          },
+          {
+            "step_number": 5,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\pi x,\\quad F(1)-F(0)=\\pi",
+            "expression_latex": "F(x)=\\pi x,\\quad F(1)-F(0)=\\pi"
+          },
+          {
+            "step_number": 6,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "V=\\pi",
+            "expression_latex": "V=\\pi"
+          }
+        ],
+        "result": "pi",
+        "result_latex": "\\pi",
+        "numeric_value": 3.141592653589793,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "volume",
+          "f": "x",
+          "g": "0",
+          "a": "0",
+          "b": "1",
+          "axis": "vertical",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "x",
+          "expression_latex": "x",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "0",
+          "expression_latex": "0",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "0",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "volume",
+        "method": "Cascas cilíndricas",
+        "formula_latex": "V=2\\pi\\int_a^b|x-k|\\,|f(x)-g(x)|\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "V=2\\pi\\int_a^b|x-k|\\,|f(x)-g(x)|\\,dx",
+            "expression_latex": "V=2\\pi\\int_a^b|x-k|\\,|f(x)-g(x)|\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\left\\{0\\right\\}"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(2 \\pi x^{2}\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(2 \\pi x^{2}\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\frac{2 \\pi x^{3}}{3},\\quad F(1)-F(0)=\\frac{2 \\pi}{3}",
+            "expression_latex": "F(x)=\\frac{2 \\pi x^{3}}{3},\\quad F(1)-F(0)=\\frac{2 \\pi}{3}"
+          },
+          {
+            "step_number": 5,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "V=\\frac{2 \\pi}{3}",
+            "expression_latex": "V=\\frac{2 \\pi}{3}"
+          }
+        ],
+        "result": "2*pi/3",
+        "result_latex": "\\frac{2 \\pi}{3}",
+        "numeric_value": 2.0943951023931957,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [
+          "0"
+        ],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente.",
+          "Região/curva em um único lado do eixo vertical, sem sobreposição radial."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "volume",
+          "f": "2",
+          "g": "1",
+          "a": "0",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "3",
+          "annotations": []
+        },
+        "f": {
+          "expression": "2",
+          "expression_latex": "2",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "2",
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "1",
+          "expression_latex": "1",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "1",
+            "children": []
+          }
+        },
+        "k": 3.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "volume",
+        "method": "Discos e arruelas",
+        "formula_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx",
+            "expression_latex": "V=\\pi\\int_a^b(R(x)^2-r(x)^2)\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Resolvemos a igualdade entre as curvas no intervalo, incluindo contatos sem troca de ordem.",
+            "expression": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset",
+            "expression_latex": "f(x)=g(x)\\quad\\Longrightarrow\\quad x\\in \\emptyset"
+          },
+          {
+            "step_number": 3,
+            "description": "Medimos os raios como distâncias ao eixo. Se a região atravessa o eixo, não há furo.",
+            "expression": "R(x)=2,\\qquad r(x)=1",
+            "expression_latex": "R(x)=2,\\qquad r(x)=1"
+          },
+          {
+            "step_number": 4,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(3 \\pi\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(3 \\pi\\right)\\,dx"
+          },
+          {
+            "step_number": 5,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=3 \\pi x,\\quad F(1)-F(0)=3 \\pi",
+            "expression_latex": "F(x)=3 \\pi x,\\quad F(1)-F(0)=3 \\pi"
+          },
+          {
+            "step_number": 6,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "V=3 \\pi",
+            "expression_latex": "V=3 \\pi"
+          }
+        ],
+        "result": "3*pi",
+        "result_latex": "3 \\pi",
+        "numeric_value": 9.42477796076938,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "arc",
+          "f": "x",
+          "g": "0",
+          "a": "0",
+          "b": "1",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "x",
+          "expression_latex": "x",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "variable",
+            "value": null,
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "0",
+          "expression_latex": "0",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "1",
+          "a": 0.0,
+          "b": 1.0,
+          "tree": {
+            "op": "number",
+            "value": "0",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "arc",
+        "method": "Comprimento de arco",
+        "formula_latex": "L=\\int_a^b\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "L=\\int_a^b\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+            "expression_latex": "L=\\int_a^b\\sqrt{1+[f\\prime(x)]^2}\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Derivamos a curva para medir seu comprimento.",
+            "expression": "f\\prime(x)=1",
+            "expression_latex": "f\\prime(x)=1"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{1}\\left(\\sqrt{2}\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{1}\\left(\\sqrt{2}\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=\\sqrt{2} x,\\quad F(1)-F(0)=\\sqrt{2}",
+            "expression_latex": "F(x)=\\sqrt{2} x,\\quad F(1)-F(0)=\\sqrt{2}"
+          },
+          {
+            "step_number": 5,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "L=\\sqrt{2}",
+            "expression_latex": "L=\\sqrt{2}"
+          }
+        ],
+        "result": "sqrt(2)",
+        "result_latex": "\\sqrt{2}",
+        "numeric_value": 1.4142135623730951,
+        "partitions": [
+          "0",
+          "1"
+        ],
+        "intersections": [],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente.",
+          "Derivada contínua e finita no intervalo fechado (curva C¹)."
+        ]
+      }
+    },
+    {
+      "prepared": {
+        "request": {
+          "kind": "surface",
+          "f": "1",
+          "g": "0",
+          "a": "0",
+          "b": "2",
+          "axis": "horizontal",
+          "k": "0",
+          "annotations": []
+        },
+        "f": {
+          "expression": "1",
+          "expression_latex": "1",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "2",
+          "a": 0.0,
+          "b": 2.0,
+          "tree": {
+            "op": "number",
+            "value": "1",
+            "children": []
+          }
+        },
+        "g": {
+          "expression": "0",
+          "expression_latex": "0",
+          "variable": "x",
+          "lower_bound": "0",
+          "upper_bound": "2",
+          "a": 0.0,
+          "b": 2.0,
+          "tree": {
+            "op": "number",
+            "value": "0",
+            "children": []
+          }
+        },
+        "k": 0.0,
+        "annotations": []
+      },
+      "result": {
+        "kind": "surface",
+        "method": "Área da superfície lateral",
+        "formula_latex": "S=2\\pi\\int_a^b r(x)\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+        "steps": [
+          {
+            "step_number": 1,
+            "description": "Escolhemos a fórmula geométrica e verificamos suas hipóteses.",
+            "expression": "S=2\\pi\\int_a^b r(x)\\sqrt{1+[f\\prime(x)]^2}\\,dx",
+            "expression_latex": "S=2\\pi\\int_a^b r(x)\\sqrt{1+[f\\prime(x)]^2}\\,dx"
+          },
+          {
+            "step_number": 2,
+            "description": "Derivamos a curva para medir seu comprimento.",
+            "expression": "f\\prime(x)=0",
+            "expression_latex": "f\\prime(x)=0"
+          },
+          {
+            "step_number": 3,
+            "description": "Montamos a integral deste trecho, sem contar contribuições negativas ou sobrepostas.",
+            "expression": "\\int_{0}^{2}\\left(2 \\pi\\right)\\,dx",
+            "expression_latex": "\\int_{0}^{2}\\left(2 \\pi\\right)\\,dx"
+          },
+          {
+            "step_number": 4,
+            "description": "Avaliamos uma primitiva nos extremos do trecho pelo Teorema Fundamental.",
+            "expression": "F(x)=2 \\pi x,\\quad F(2)-F(0)=4 \\pi",
+            "expression_latex": "F(x)=2 \\pi x,\\quad F(2)-F(0)=4 \\pi"
+          },
+          {
+            "step_number": 5,
+            "description": "Somamos as medidas dos trechos.",
+            "expression": "S=4 \\pi",
+            "expression_latex": "S=4 \\pi"
+          }
+        ],
+        "result": "4*pi",
+        "result_latex": "4 \\pi",
+        "numeric_value": 12.566370614359172,
+        "partitions": [
+          "0",
+          "2"
+        ],
+        "intersections": [],
+        "coincident": false,
+        "signed_value_latex": null,
+        "conditions": [
+          "Funções reais e contínuas no intervalo fechado; limites em ordem crescente.",
+          "Derivada contínua e finita no intervalo fechado (curva C¹).",
+          "Somente superfície lateral da curva f; tampas e segunda curva excluídas."
+        ]
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "request": {
+        "expression": "x^2+y^2",
+        "x_min": "-1",
+        "x_max": "1",
+        "y_min": "-1",
+        "y_max": "1"
+      },
+      "expression_latex": "x^{2} + y^{2}",
+      "tree": {
+        "op": "add",
+        "value": null,
+        "children": [
+          {
+            "op": "pow",
+            "value": null,
+            "children": [
+              {
+                "op": "variable",
+                "value": "x",
+                "children": []
+              },
+              {
+                "op": "number",
+                "value": "2",
+                "children": []
+              }
+            ]
+          },
+          {
+            "op": "pow",
+            "value": null,
+            "children": [
+              {
+                "op": "variable",
+                "value": "y",
+                "children": []
+              },
+              {
+                "op": "number",
+                "value": "2",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "bounds": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request": {
+        "expression": "sqrt(x)+y",
+        "x_min": "-1",
+        "x_max": "1",
+        "y_min": "-1",
+        "y_max": "1"
+      },
+      "expression_latex": "\\sqrt{x} + y",
+      "tree": {
+        "op": "add",
+        "value": null,
+        "children": [
+          {
+            "op": "call",
+            "value": "sqrt",
+            "children": [
+              {
+                "op": "variable",
+                "value": "x",
+                "children": []
+              }
+            ]
+          },
+          {
+            "op": "variable",
+            "value": "y",
+            "children": []
+          }
+        ]
+      },
+      "bounds": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "request": {
+        "expression": "sin(x)*cos(y)",
+        "x_min": "-1",
+        "x_max": "1",
+        "y_min": "-1",
+        "y_max": "1"
+      },
+      "expression_latex": "\\sin{\\left(x \\right)} \\cos{\\left(y \\right)}",
+      "tree": {
+        "op": "mul",
+        "value": null,
+        "children": [
+          {
+            "op": "call",
+            "value": "sin",
+            "children": [
+              {
+                "op": "variable",
+                "value": "x",
+                "children": []
+              }
+            ]
+          },
+          {
+            "op": "call",
+            "value": "cos",
+            "children": [
+              {
+                "op": "variable",
+                "value": "y",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "bounds": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

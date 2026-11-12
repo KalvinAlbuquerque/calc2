@@ -6,9 +6,15 @@
 
 ## Objetivo
 
+**Segunda origem integrada (2026-11-12):** `mat2-main`, com acompanhamento próprio em [Integração do mat2 sem IA](integracao-mat2-sem-ia.md). Aplicações da integral e visualizações 3D implementadas sem IA. Testes automatizados aprovados; QA real em navegador pendente. O estado dos quatro marcos abaixo permanece separado dessa integração.
+
 Construir uma nova experiência de plataforma reunindo os módulos deste repositório e de projetos complementares, com navegação, linguagem visual, contratos e recursos compartilhados. A integração deve conectar os conteúdos pedagogicamente e tecnicamente. Novos projetos serão inventariados nesta spec antes de ampliar o escopo.
 
 O inventário abaixo registra a análise inicial. A seção de acompanhamento registra o que já foi implementado e suas limitações.
+
+## Segunda origem — mat2 / Torno (2026-11-12)
+
+Registro inicial em [Integração mat2 / Torno](aplicacoes-integral-mat2.md), superado pela [spec sem IA aprovada](integracao-mat2-sem-ia.md). Implementadas regiões entre curvas, volume, arco, superfície lateral e explorador z=f(x,y), com contratos determinísticos e malhas SVG próprias. Tutor e dependências de IA excluídos. O QA pendente dos marcos anteriores permanece aberto junto da revisão em navegador dos módulos novos.
 
 ## Acompanhamento — 2026-11-08
 

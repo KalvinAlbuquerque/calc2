@@ -63,4 +63,4 @@ export type TechniqueId =
   | 'trigonometric_substitution'
   | 'derivative'
 
-export type PageId = 'home' | 'integrais' | 'definida' | 'derivadas' | 'explicacoes' | 'referencias' | 'pratica'
+export type PageId = 'home' | 'integrais' | 'definida' | 'derivadas' | 'explicacoes' | 'referencias' | 'pratica' | 'aplicacoes' | 'superficies'

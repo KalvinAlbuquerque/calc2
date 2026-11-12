@@ -17,9 +17,19 @@ Rotas: `/#/`, `/#/integrais`, `/#/integral-definida`, `/#/derivadas`, `/#/explic
 
 Integral definida inclui função e limites livres, conceito, laboratório, duas partes do TFC, propriedades interativas e uma questão com dicas. Informe, por exemplo, `cos(x)`, `0` e `pi` e clique em Aplicar. Use multiplicação explícita (`2*x`); os atalhos `^`, `ln`, `sen` e `abs` são normalizados. O backend precisa comprovar continuidade real no intervalo fechado. A mesma questão específica de x² está disponível em Prática, sem nota ou progresso salvo.
 
-Os seis exemplos preenchem o formulário; o gráfico só muda ao aplicar. A entrada aplicada alimenta somas, gráfico, acumulação, propriedades e o botão “Resolver pelo Teorema Fundamental”. Inversão e aditividade usam f; linearidade/comparação usam g validada nos mesmos limites. Alterar sliders não chama o backend. A comparação amostrada não prova desigualdades globais. Se o TFC não obtiver resultado simbólico, a simulação pode continuar sem referência exata ou erro absoluto.
+Os seis exemplos aplicam imediatamente a função e o intervalo. Entradas digitadas só mudam o gráfico ao aplicar. A entrada aplicada alimenta somas, gráfico, acumulação, propriedades e o botão “Resolver pelo Teorema Fundamental”. Inversão e aditividade usam f; linearidade/comparação usam g validada nos mesmos limites. Alterar sliders não chama o backend. A comparação amostrada não prova desigualdades globais. Se o TFC não obtiver resultado simbólico, a simulação pode continuar sem referência exata ou erro absoluto.
 
 `npm test` usa o runner nativo do Node, o TypeScript instalado e renderização React no servidor. Cobre matemática, contrato compartilhado de avaliação, estrutura renderizada e cliente HTTP simulado; não executa interação ou inspeção visual em navegador. Fixtures compartilhadas são geradas pelo serviço real: na pasta backend, executar `python -m tests.export_lab_fixtures` para regenerar. A suíte Python também verifica essas fixtures.
+
+## Aplicações da integral e superfícies (2026-11-12)
+
+`/#/aplicacoes`: área entre curvas, volumes por discos/arruelas e cascas, comprimento de arco e superfície lateral. Exemplos locais, entrada livre de f/g/limites/eixo, marcações exatas, região 2D, giro e câmera 3D. Aplicar valida no backend; Montar e resolver verifica a geometria e apresenta passos/resultado exato. Curvas com interseções não certificáveis ou primitivas não suportadas mantêm o desenho, sem resultado inventado. Arco e superfície exigem derivada contínua finita no intervalo fechado; eixo vertical interior não é suportado. Superfície lateral não inclui tampas.
+
+`/#/superficies`: z=f(x,y), domínio retangular, câmera e reset, sem integrais duplas. Malha limitada omite células com pontos inválidos e mostra aviso de domínio parcial. Escala uniforme, sem compressão oculta de z. A malha não comprova continuidade entre amostras.
+
+SVG/React próprios, sem IA, credenciais, Chainlit, CDN ou nova dependência. Resoluções usam os endpoints FastAPI novos, com timeout de processo de 12 segundos. A documentação de todos os campos fica em `specs/api-contract.md`.
+
+Para regenerar os contratos de referência, na pasta backend execute `python -m tests.export_application_fixtures`. Os testes TypeScript comparam os resultados reais do Python com quadratura independente e verificam fórmulas/malhas. Estes testes não substituem QA de interação/foco/toque ou inspeção visual no navegador, ainda pendentes.
 
 ## Notas do scaffold original
 

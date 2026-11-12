@@ -12,6 +12,7 @@ export function PlatformHomePage() {
       <a href="#/integrais"><span className="path-symbol" aria-hidden="true">∫</span><h3>Encontrar uma primitiva</h3><p>Resolva integrais indefinidas com técnica identificada e passos explicados.</p><span>Resolver integral</span></a>
       <a href="#/derivadas"><span className="path-symbol" aria-hidden="true">f′</span><h3>Investigar uma derivada</h3><p>Acompanhe as regras de derivação e suas aplicações em cada passo.</p><span>Resolver derivada</span></a>
     </div></section>
+    <section className="application-reference"><h2>Quando a integral vira geometria</h2><p>Meça áreas entre curvas, gire sólidos de revolução e acompanhe o comprimento de uma curva ou sua superfície lateral.</p><a href="#/aplicacoes">Explorar aplicações da integral</a><a href="#/superficies">Investigar superfícies 3D</a></section>
     <div className="reference-banner"><div><h2>Uma referência sempre por perto</h2><p>Consulte fórmulas ou retome as explicações de cada técnica.</p></div><a href="#/referencias">Consultar tabelas</a><a href="#/explicacoes">Estudar as técnicas</a></div>
   </div>
 }

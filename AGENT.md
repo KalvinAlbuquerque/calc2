@@ -100,6 +100,25 @@ calculo2/
 
 ## Changelog
 
+### [Aplicações geométricas e superfícies sem IA] — 2026-11-12
+Implementado o escopo aprovado de `specs/integracao-mat2-sem-ia.md`: área entre curvas, discos/arruelas/cascas, arco, superfície lateral e explorador z=f(x,y). Formulários e exemplos, regiões e anotações exatas, malhas SVG com escala uniforme, θ/câmera/reset, passos determinísticos e atividades. Links à home, explicações, referências e prática. Novos endpoints FastAPI com validação e orçamento de 12 segundos em processos descartáveis. Sem código/assets copiados da origem, pacote gráfico ou dependência de IA. DAR-013 registra a alternativa SVG ao JSXGraph proposto.
+
+**PoW real:** Backend `pytest -q`: **188 passed in 10.52s**. Frontend `npm test`: **71 passed, 0 failed**. Build aprovado (460 módulos); lint sem erros, somente aviso preexistente em NotInScope.tsx. Dez aplicações e três superfícies exportadas do Python verificam contratos, quadratura independente e fórmulas no TypeScript. Testes incluem domínio, geometria, rotas ASGI e encerramento real do worker por timeout.
+
+**Limite de validação:** Inventário da ferramenta de navegador vazio; tentativa de abrir IAB retornou `Browser is not available: iab`. QA visual, cliques, teclado/toque e desempenho real continuam pendentes. Implementação e checks automatizados concluídos; não declarar aceite completo do marco 6.
+
+**Verificação local HTTP:** Frontend em `http://127.0.0.1:5173` e API em `http://127.0.0.1:8000`, iniciados para revisão. `/health` pelo proxy respondeu `ok`; resolução de área entre x e x² em [0,1] pelo proxy retornou `1/6` e cinco passos. Última regressão completa do backend: **188 passed in 11.61s**. Retomada e roteiro de QA em `docs/retomada-2026-11-12.md`.
+
+### [Planejamento — integração do mat2 sem IA] — 2026-11-12
+Revisão estática do projeto `Downloads/mat2-main/mat2-main` e nova proposta em `specs/integracao-mat2-sem-ia.md`: aplicações da integral (área, volume, arco e superfície lateral) e explorador de superfícies 3D. Identificada a separação entre gráficos existentes e resoluções atualmente geradas pela IA. Planejados formulários, validação e cálculos determinísticos, sem Chainlit/LangChain/Gemini. Proposta arquitetural em DAR-012, aguardando aprovação do usuário antes de implementar.
+
+**Validação:** análise de código e conferência documental; nenhuma aplicação alterada, dependência instalada ou suíte executada. QA de navegador continua pendente.
+
+### [Planejamento — integração mat2 / Torno] — 2026-11-12
+Análise estática do segundo projeto externo em `Downloads/mat2-main/mat2-main`. Aberta `specs/aplicacoes-integral-mat2.md` com inventário do tutor Gemini/Chainlit e gráficos 2D/3D, diferenças entre visualização e cálculo verificado, propostas de arquitetura, escopo matemático, dúvidas e marcos de integração. Implementação depende de aprovação explícita do usuário. Proposta arquitetural em DAR-011.
+
+**Validação:** Leitura do código/configuração/testes da origem e comparação com pontos de entrada atuais. Nenhuma dependência instalada, chamada de IA ou implementação realizada; testes de aplicação e QA visual não executados nesta etapa documental.
+
 ### [Terminologia de integrais semi-imediatas] — 2026-11-10
 Padronizado o rótulo “Integral Semi-imediata” na interface e nas especificações. O identificador `quasi_immediate` mantém a compatibilidade com a API.
 

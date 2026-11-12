@@ -7,12 +7,14 @@ const FUNCTIONS: Record<string, (value: number) => number> = {
 }
 
 /** Interpret only the mathematical tree validated by the backend; never execute source text. */
-export function evaluateMath(node: EvaluationNode, x: number): number {
-  const child = (i: number) => evaluateMath(node.children[i], x)
+export function evaluateMath(node: EvaluationNode, x: number, y = 0): number {
+  const child = (i: number) => evaluateMath(node.children[i], x, y)
   let value: number
   switch (node.op) {
     case 'number': value = Number(node.value); break
-    case 'variable': value = x; break
+    case 'variable':
+      if (node.value && node.value !== 'x' && node.value !== 'y') throw new Error('Variável numérica não suportada.')
+      value = node.value === 'y' ? y : x; break
     case 'add': value = child(0) + child(1); break
     case 'sub': value = child(0) - child(1); break
     case 'mul': value = child(0) * child(1); break

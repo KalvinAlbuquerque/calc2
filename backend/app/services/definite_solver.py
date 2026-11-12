@@ -14,7 +14,7 @@ FUNCTIONS = {name: getattr(sp, name) for name in (
 )}
 
 
-def parse_math(text: str, variable: sp.Symbol, domain_terms=None):
+def parse_math(text: str, variable: sp.Symbol, domain_terms=None, extra_symbols=None):
     """Parse only arithmetic and listed math calls, without evaluating Python code."""
     if len(text) > 500:
         raise ValueError("Expressão ou limite muito longo.")
@@ -35,7 +35,7 @@ def parse_math(text: str, variable: sp.Symbol, domain_terms=None):
                     raise ValueError("Número muito grande.")
                 return sp.Rational(str(node.value))
             if isinstance(node, ast.Name):
-                names = {str(variable): variable, "pi": sp.pi, "E": sp.E}
+                names = {str(variable): variable, "pi": sp.pi, "E": sp.E, **(extra_symbols or {})}
                 if node.id in names:
                     return names[node.id]
             if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):

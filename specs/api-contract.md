@@ -2,7 +2,7 @@
 
 **Módulo:** `api`
 **Status:** Em desenvolvimento
-**Última atualização:** 2026-11-08
+**Última atualização:** 2026-11-12
 
 ---
 
@@ -14,6 +14,45 @@
 ---
 
 ## Endpoints
+
+### Aplicações geométricas — 2026-11-12
+
+`POST /api/v1/applications/prepare` e `POST /api/v1/applications/solve` recebem:
+
+```json
+{
+  "kind": "area",
+  "f": "x",
+  "g": "x^2",
+  "a": "0",
+  "b": "1",
+  "axis": "horizontal",
+  "k": "0",
+  "annotations": [{"x": "1/2", "y": "1/4", "label": "P"}]
+}
+```
+
+- `kind`: `area`, `volume`, `arc` ou `surface` (superfície lateral de revolução, não z=f(x,y)). `f` é obrigatório; g=0, a=0, b=1, axis=horizontal, k=0 são padrões.
+- Expressões f/g: até 300 caracteres; limites e eixo: strings de até 80 caracteres. Sintaxe AST restrita da integral definida. UI normaliza `ln`, `sen`, `abs` e `^`. Limites/eixo têm módulo máximo de 10.000; exige a<b. Arco e superfície lateral usam apenas f.
+- `axis`: horizontal significa y=k; vertical significa x=k. Cascas e superfície em torno de eixo vertical rejeitam a<k<b para evitar multiplicidade. Região g=0 é explícita e independe do eixo.
+- Até oito anotações. Coordenadas são constantes exatas; y=null ou omitido representa linha vertical; label tem até 24 caracteres e é renderizado como texto. Não certificam interseções.
+- Preparação responde `{request, f, g, k, annotations}`. f/g seguem `PreparedIntegral`; k e coordenadas das anotações são números finitos. Prepara sem exigir interseções certificáveis ou primitiva. A versão da entrada é controlada pelo cliente, que cancela requisições e mantém resultados associados à entrada aplicada.
+- Resolução responde `{kind, method, formula_latex, steps, result, result_latex, numeric_value, partitions, intersections, coincident, signed_value_latex, conditions}`. `partitions` e `intersections` são listas de constantes exatas textuais; interseções incluem contatos e extremos. Curvas idênticas usam `coincident=true`, sem fingir uma lista finita de interseções. Área inclui a integral com sinal para comparação quando avaliável. `steps` usa o schema compartilhado `Step`.
+- Área: partições com todas as raízes certificadas de f−g e integral por trechos da distância. Volume horizontal: raízes adicionais de f−k, g−k e f+g−2k certificam mudanças dos raios; disco sem furo quando a região atravessa o eixo. Volume vertical: cascas em um lado do eixo. Arco/superfície: derivada real, contínua e finita no intervalo fechado.
+- Máximo de 32 pontos de partição. As operações novas rodam em processo descartável com espera de até 12 segundos após iniciar o processo; o processo é encerrado ao exceder o orçamento. Cancelamento HTTP no cliente impede aplicar respostas antigas; um cálculo já recebido pelo servidor pode continuar até seu limite.
+- HTTP 422 para entrada/domínio/geometria inválidos, 501 para certificação/primitiva não suportada ou tempo esgotado; `detail.message` contém orientação. Sem fallback numérico silencioso. Endpoints antigos e seus limites invertidos/iguais não mudam.
+
+### POST /api/v1/plots/surface/prepare
+
+Explorador multivariável, sem integração simbólica:
+
+```json
+{"expression":"x^2+y^2","x_min":"-1","x_max":"1","y_min":"-1","y_max":"1"}
+```
+
+Resposta: `{request, expression_latex, tree, bounds}`. `bounds` contém [[x inicial,x final],[y inicial,y final]] em números. Apenas x/y são variáveis; `EvaluationNode` neste contrato usa `value: "x"` ou `"y"` nos nós `variable`. O contrato univariável antigo continua com value=null. Expressão até 300 caracteres, cada limite até 80, constantes de módulo até 10.000 e início<fim.
+
+Preparação verifica sintaxe e limites, sem alegar continuidade multivariável. Frontend amostra malha 24×24, omite células tocando nós indefinidos ou valores acima de 1.000.000 em módulo e preserva o gráfico anterior se não houver células válidas. A escala 3D é uniforme e os intervalos amostrados são exibidos. Malha parcial não prova validade entre amostras. Mesma política de tempo e erros das aplicações.
 
 ### POST /api/v1/integral/definite/prepare
 
