@@ -2,6 +2,16 @@
 
 Registro de decisões técnicas relevantes e suas justificativas.
 
+## [DAR-014] Organização por assunto e revelação progressiva
+**Data:** 2026-11-12
+**Estado:** Implementado; inspeção e interação real em navegador pendentes.
+
+**Decisão:** Preservar identidade PANDORA e organizar Explicações, Aplicações e Prática em índice de assuntos com um conteúdo principal. Agrupar ferramentas no cabeçalho e usar disclosures HTML para edição avançada, câmera e conteúdos complementares. URLs por hash passam a aceitar `?tema=` com valores cadastrados, mantendo rotas anteriores e histórico nativo.
+
+**Motivo:** A expansão dos módulos acumulou formulários, avisos, exercícios e referências no mesmo campo visual. A unidade de estudo passa a ser uma ideia com interpretação, hipóteses, fórmula e exemplo. Resoluções usam lista contínua de passos e conservam todas as fórmulas da API. Sem dependência de roteamento, novo tema ou alteração de solver.
+
+**Foco e limites:** Mudança de assunto conserva foco no índice; mudança de módulo mantém foco no main. Menus nativos têm fechamento por Escape/click fora e recolhem ao trocar de módulo. Testes cobrem estrutura e navegação lógica, sem substituir interação real. Escopo e evidências em [UX de estudo matemático](../specs/ux-estudo-matematico.md).
+
 ## [DAR-013] Aplicações determinísticas e malhas SVG próprias
 **Data:** 2026-11-12
 **Estado:** Implementado; QA visual/interação em navegador pendente.

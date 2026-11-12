@@ -100,6 +100,13 @@ calculo2/
 
 ## Changelog
 
+### [UX de estudo matemático] — 2026-11-12
+Reorganizado o frontend mantendo PANDORA: cabeçalho com ferramentas agrupadas, índices de assunto em Explicações/Aplicações/Prática, uma atividade por vez e controles avançados recolhidos. Explicações agora oferece capítulos próprios de área, volume, arco e superfície, com interpretação, hipóteses e exemplos desenvolvidos. Laboratórios iniciam pelo exemplo/gráfico; resoluções usam lista contínua de passos; câmera, propriedades e conteúdo complementar abrem sob demanda. Links com `?tema=` conectam teoria, prática e laboratórios e preservam histórico; mudança de assunto conserva o foco local. Spec em `specs/ux-estudo-matematico.md`; DAR-014 registra a organização.
+
+**PoW:** `npm test`: **77 passed, 0 failed**; build TypeScript/Vite aprovado (468 módulos); lint sem erros e somente aviso preexistente em NotInScope.tsx. Cobertura adicional de capítulos, fórmulas KaTeX, links diretos, atividade única, disclosures iniciais, destinos da navegação e preservação das respostas reais da API. Backend e contratos não alterados; suíte Python não reexecutada nesta etapa.
+
+**Limite:** A ferramenta de navegador retornou inventário vazio. Sem alegação de revisão visual/interação real desktop/mobile; teclado, histórico real e fluidez devem ser conferidos ao vivo. Nenhuma dependência nova.
+
 ### [Aplicações geométricas e superfícies sem IA] — 2026-11-12
 Implementado o escopo aprovado de `specs/integracao-mat2-sem-ia.md`: área entre curvas, discos/arruelas/cascas, arco, superfície lateral e explorador z=f(x,y). Formulários e exemplos, regiões e anotações exatas, malhas SVG com escala uniforme, θ/câmera/reset, passos determinísticos e atividades. Links à home, explicações, referências e prática. Novos endpoints FastAPI com validação e orçamento de 12 segundos em processos descartáveis. Sem código/assets copiados da origem, pacote gráfico ou dependência de IA. DAR-013 registra a alternativa SVG ao JSXGraph proposto.
 

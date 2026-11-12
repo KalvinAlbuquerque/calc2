@@ -60,14 +60,15 @@ test('módulo renderiza catálogo, controles acessíveis e resultado inicial', (
   assert.match(html, /min="2" max="1000"/)
   assert.match(html, /Soma aproximada/)
   assert.match(html, /2,65625/)
-  const catalog = html.match(/<div class="shape-options"[^>]*>(.*?)<\/div>/s)?.[1] ?? ''
-  assert.equal((catalog.match(/aria-pressed="true"/g) ?? []).length, 1)
-  assert.equal((catalog.match(/aria-pressed="false"/g) ?? []).length, 5)
+  const catalog = html.match(/<label class="example-select riemann-example-select">Exemplo<select>(.*?)<\/select>/s)?.[1] ?? ''
+  assert.equal((catalog.match(/<option/g) ?? []).length, 7)
+  assert.equal((catalog.match(/selected=""/g) ?? []).length, 1)
+  assert.match(catalog, /value="0" selected=""/)
 })
 
 test('Explicações oferece acesso à aba de integrais definidas', () => {
   const html = renderToStaticMarkup(createElement(ExplicacoesPage))
-  assert.match(html, /<button[^>]*aria-pressed="false"[^>]*>Integrais Definidas<\/button>/)
+  assert.match(html, /<button[^>]*aria-pressed="false"[^>]*><span>Integrais Definidas<\/span>/)
 })
 
 test('gráfico com 1.000 retângulos renderiza coordenadas finitas e acesso à lupa', () => {

@@ -81,31 +81,26 @@ export function IntegralDefinidaPage() {
   }
 
   return <div className="defined-module">
-    <header className="module-intro">
-      <div><p className="module-subtitle">Integral definida</p><h1>Uma curva.<br />Muitas pequenas somas.</h1></div>
-      <div className="module-intro-copy"><p>Preencha a região com retângulos e descubra como uma aproximação se transforma na ideia de integral.</p>
-        <KatexRenderer latex="\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^n f(x_i^*)\,\Delta x" displayMode />
-      </div>
-    </header>
+    <header className="page-heading"><h1>Integral definida</h1><p>Compare as somas de Riemann e acompanhe a passagem da aproximação ao valor exato.</p></header>
 
-    <section className="concept-strip" aria-label="Como construir uma soma de Riemann">
+    <details className="study-disclosure riemann-concept"><summary>Como construir uma soma de Riemann</summary><section className="concept-strip" aria-label="Como construir uma soma de Riemann">
       <div className="concept-buttons">{CONCEPTS.map(([title], i) => <button key={title} type="button" aria-pressed={concept === i} onClick={() => setConcept(i)}><span>{i + 1}</span>{title}</button>)}</div>
       <p aria-live="polite">{CONCEPTS[concept][1]}</p>
-    </section>
+    </section></details>
 
     <section className="lab-panel" aria-labelledby="lab-heading">
       <div className="lab-heading"><div><h2 id="lab-heading">Laboratório de Riemann</h2><p>Troque a curva, escolha onde medir e compare os resultados.</p></div>
         <button type="button" onClick={() => { selectExample(RIEMANN_EXAMPLES[0]); setCount(8); setMethod('mid') }}>Restaurar exemplo</button></div>
-      <form className="function-form" onSubmit={event => { event.preventDefault(); void applyFunction() }}>
+      <label className="example-select riemann-example-select">Exemplo<select value={RIEMANN_EXAMPLES.findIndex(item=>item.id===example.id)} onChange={e=>{const item=RIEMANN_EXAMPLES[Number(e.target.value)];if(item)selectExample(item)}}><option value="-1" disabled>Função personalizada</option>{RIEMANN_EXAMPLES.map((item,index)=><option key={item.id} value={index}>{item.name}</option>)}</select></label>
+      <details className="study-disclosure custom-functions"><summary>Definir minha função e limites</summary><form className="function-form" onSubmit={event => { event.preventDefault(); void applyFunction() }}>
         <label>Função f(x)<input required maxLength={500} value={draft.expression} onChange={e => editDraft({ expression: e.target.value })} spellCheck={false} /></label>
         <label>Limite a<input required maxLength={100} value={draft.lower_bound} onChange={e => editDraft({ lower_bound: e.target.value })} spellCheck={false} /></label>
         <label>Limite b<input required maxLength={100} value={draft.upper_bound} onChange={e => editDraft({ upper_bound: e.target.value })} spellCheck={false} /></label>
         <button type="submit" className="platform-primary" disabled={applying}>{applying ? 'Validando…' : 'Aplicar função e limites'}</button>
       </form>
-      <p className="function-help">Os exemplos atualizam o gráfico na hora. Para usar sua própria função, digite a expressão e os limites e clique em Aplicar. Use x, pi, E, +, −, *, /, ^, sin, cos, tan, exp, ln, sqrt e abs. A função deve ser real e contínua no intervalo fechado.</p>
+      <p className="function-help">Use x, pi, E, +, −, *, /, ^, sin, cos, tan, exp, ln, sqrt e abs. A função deve ser real e contínua no intervalo fechado.</p></details>
       {dirty && <p className="function-help" role="status">Há alterações não aplicadas. O gráfico e a resolução continuam usando a função aplicada abaixo.</p>}
       {inputError && <p className="definite-error" role="alert">{inputError} A última função aplicada foi preservada.</p>}
-      <div className="shape-options" role="group" aria-label="Selecionar um exemplo">{RIEMANN_EXAMPLES.map(item => <button key={item.id} type="button" aria-pressed={example.id === item.id} onClick={() => selectExample(item)}><KatexRenderer latex={item.latex} /><span>{item.name}</span></button>)}</div>
       <div className="lab-workspace"><div className="lab-chart">
         <div className="lab-chart-heading"><KatexRenderer latex={`f(x)=${example.latex}`} /><span>Aplicado: de {applied.request.lower_bound} até {applied.request.upper_bound}</span></div>
         <RiemannGraph key={applied.version} example={example} count={count} method={method} />
@@ -124,15 +119,15 @@ export function IntegralDefinidaPage() {
       </aside></div>
     </section>
 
-    <AppliedAccumulation key={applied.version} plot={example} count={count} method={method} />
+    <details className="study-disclosure"><summary>Investigar a função de acumulação</summary><AppliedAccumulation key={applied.version} plot={example} count={count} method={method} /></details>
     <details className="guided-examples"><summary>Ver explicação guiada das duas partes do TFC com f(x) = x²</summary><CalculusTheorem /></details>
     {result && <DefiniteSolution key={applied.version} request={applied.request} approximation={result.sum} onResolved={solution => setReference({ latex: solution.result_latex, value: solution.numeric_value, version: applied.version })} />}
-    <AppliedProperties key={applied.version} plot={example} request={applied.request} count={count} method={method} />
+    <details className="study-disclosure"><summary>Explorar as propriedades da integral</summary><AppliedProperties key={applied.version} plot={example} request={applied.request} count={count} method={method} /></details>
     <details className="guided-examples"><summary>Ver exemplos guiados das quatro propriedades</summary><IntegralProperties /></details>
 
-    <section className="lab-reading"><div><h2>O que sobra e o que falta?</h2><p>Retângulos acima da curva contam contribuição a mais; espaços abaixo dela contam a menos. O erro absoluto mede a diferença entre a soma e o valor da integral.</p></div>
+    <details className="study-disclosure"><summary>Interpretar o erro e o sinal da integral</summary><section className="lab-reading"><div><h2>O que sobra e o que falta?</h2><p>Retângulos acima da curva contam contribuição a mais; espaços abaixo dela contam a menos. O erro absoluto mede a diferença entre a soma e o valor da integral.</p></div>
       <div><h2>1.000 ainda é finito</h2><p>O controle termina em 1.000 por ser uma simulação. A definição usa n → ∞. O erro tende a zero para estes exemplos, mas não precisa diminuir a cada alteração de n.</p></div>
-      <div><h2>Área ou integral?</h2><p>A integral considera o sinal: regiões abaixo do eixo contribuem negativamente. Ao inverter os limites, a orientação também muda o sinal. A área geométrica é sempre não negativa.</p></div></section>
-    <RiemannPractice />
+      <div><h2>Área ou integral?</h2><p>A integral considera o sinal: regiões abaixo do eixo contribuem negativamente. Ao inverter os limites, a orientação também muda o sinal. A área geométrica é sempre não negativa.</p></div></section></details>
+    <details className="study-disclosure"><summary>Praticar somas de Riemann</summary><RiemannPractice /></details>
   </div>
 }

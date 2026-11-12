@@ -14,5 +14,5 @@ export const NAVIGATION: { id: PageId; path: string; label: string }[] = [
 export const SECONDARY_NAVIGATION = [{ id: 'superficies' as const, path: '/superficies', label: 'Superfícies 3D' }]
 
 export function pageFromHash(hash: string): PageId {
-  return [...NAVIGATION, ...SECONDARY_NAVIGATION].find(item => `#${item.path}` === hash)?.id ?? 'home'
+  return [...NAVIGATION, ...SECONDARY_NAVIGATION].find(item => `#${item.path}` === hash.split('?')[0])?.id ?? 'home'
 }

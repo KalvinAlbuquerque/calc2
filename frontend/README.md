@@ -23,6 +23,8 @@ Os seis exemplos aplicam imediatamente a função e o intervalo. Entradas digita
 
 ## Aplicações da integral e superfícies (2026-11-12)
 
+Atualização de UX: Explicações, Aplicações e Prática apresentam um assunto por vez, com índice e links diretos como `/#/explicacoes?tema=volume`, `/#/aplicacoes?tema=volume` e `/#/pratica?tema=volume`. Os laboratórios começam com um exemplo selecionável; funções livres e controles avançados ficam em seções expansíveis. As explicações das aplicações incluem hipóteses e exemplos desenvolvidos. Tabelas ficam na página Referências. Detalhes em `specs/ux-estudo-matematico.md`.
+
 `/#/aplicacoes`: área entre curvas, volumes por discos/arruelas e cascas, comprimento de arco e superfície lateral. Exemplos locais, entrada livre de f/g/limites/eixo, marcações exatas, região 2D, giro e câmera 3D. Aplicar valida no backend; Montar e resolver verifica a geometria e apresenta passos/resultado exato. Curvas com interseções não certificáveis ou primitivas não suportadas mantêm o desenho, sem resultado inventado. Arco e superfície exigem derivada contínua finita no intervalo fechado; eixo vertical interior não é suportado. Superfície lateral não inclui tampas.
 
 `/#/superficies`: z=f(x,y), domínio retangular, câmera e reset, sem integrais duplas. Malha limitada omite células com pontos inválidos e mostra aviso de domínio parcial. Escala uniforme, sem compressão oculta de z. A malha não comprova continuidade entre amostras.

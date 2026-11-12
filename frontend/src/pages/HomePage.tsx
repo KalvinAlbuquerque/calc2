@@ -3,6 +3,7 @@ import type { PageId } from '../types/solution'
 
 interface Props {
   onNavigate: (page: PageId) => void
+  embedded?: boolean
 }
 
 function FormulaBlock({ latex }: { latex: string }) {
@@ -30,12 +31,12 @@ function SectionTag({ letter, title }: { letter: string; title: string }) {
   )
 }
 
-export function HomePage({ onNavigate }: Props) {
+export function HomePage({ onNavigate, embedded = false }: Props) {
   return (
     <div className="space-y-12 max-w-4xl mx-auto">
 
       {/* Hero */}
-      <div className="space-y-5">
+      {embedded ? <header className="theory-article"><h2>Primitivas e integral indefinida</h2><p>Comece pela relação entre derivar e integrar. Depois, veja por que a integral indefinida representa uma família de funções.</p></header> : <div className="space-y-5">
         <div className="flex items-center gap-3">
           <span
             className="text-sm font-mono-data px-2.5 py-1 rounded"
@@ -75,7 +76,7 @@ export function HomePage({ onNavigate }: Props) {
             <span style={{ color: 'var(--brand-blue)' }}>✓</span> Semi-imediatas
           </div>
         </div>
-      </div>
+      </div>}
 
       <hr style={{ borderColor: 'var(--border)' }} />
 

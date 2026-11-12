@@ -18,6 +18,7 @@ export function RevolutionGraph({prepared}:{prepared:PreparedApplication}) {
   return <div className="revolution-graph">
     <label className="turn-control">Giro da região: <strong>{degrees}°</strong><input type="range" min="0" max="360" step="1" value={degrees} onChange={e=>setDegrees(Number(e.target.value))}/></label>
     <GeometryView mesh={calculation.mesh} title={prepared.request.kind==='surface'?'Superfície lateral de revolução sem tampas':'Sólido de revolução'} outline={prepared.request.kind==='surface'?[curve('f')]:[curve('f'),curve('g')]} axisLine={axisLine}/>
-    <p className="lab-footnote">Eixo: {prepared.request.axis==='horizontal'?'y':'x'} = {prepared.request.k}. {prepared.request.kind==='surface'?'Somente a curva f gera esta superfície, sem tampas.':'A malha mostra a rotação das fronteiras da região; superfícies podem coincidir ou ficar no interior do sólido.'} A medida calculada usa 360°, independentemente do giro mostrado.</p>
+    <p className="graph-instruction">Eixo {prepared.request.axis==='horizontal'?'y':'x'} = {prepared.request.k}. A medida corresponde à volta completa de 360°.</p>
+    <details className="graph-note"><summary>Sobre o desenho</summary><p>{prepared.request.kind==='surface'?'Somente a curva f gera esta superfície, sem tampas.':'A malha mostra a rotação das fronteiras da região; superfícies podem coincidir ou ficar no interior do sólido.'}</p></details>
   </div>
 }

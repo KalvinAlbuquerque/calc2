@@ -28,13 +28,14 @@ export function GeometryView({ mesh, title, outline = [], axisLine }: { mesh: Me
       {axisLine&&<polyline className="geometry-rotation-axis" points={points(axisLine)} fill="none"/>}
       {outline.map((curve,index)=><polyline key={index} className="geometry-outline" points={points(curve)} fill="none"/>)}
     </svg>
-    <div className="camera-controls">
+    <p className="graph-instruction">Arraste para girar. A escala é a mesma nos três eixos.</p>
+    <details className="study-disclosure camera-tools"><summary>Ajustar câmera e consultar escala</summary><div className="camera-controls">
       <label>Rotação da câmera: {Math.round(azimuth)}°<input type="range" min="-180" max="180" value={azimuth} onChange={e=>setAzimuth(Number(e.target.value))}/></label>
       <label>Inclinação: {Math.round(elevation)}°<input type="range" min="-75" max="75" value={elevation} onChange={e=>setElevation(Number(e.target.value))}/></label>
       <button type="button" onClick={()=>{setAzimuth(35);setElevation(20)}}>Restaurar câmera</button>
     </div>
-    <p className="lab-footnote">Arraste para girar ou use os controles. Escala uniforme, sem comprimir alturas.</p>
     <dl className="geometry-ranges">{mesh.bounds.map(([lo,hi],i)=><div key={i}><dt>{mesh.labels[i]}</dt><dd>{formatNumber(lo)} a {formatNumber(hi)}</dd></div>)}</dl>
+    </details>
     {mesh.omitted>0&&<p role="status" className="geometry-warning">Domínio parcial: {mesh.omitted} de {mesh.total} células foram omitidas por valores indefinidos ou fora da escala. A malha não certifica continuidade entre amostras.</p>}
   </div>
 }

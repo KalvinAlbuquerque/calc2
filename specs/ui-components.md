@@ -6,6 +6,8 @@
 
 ## Extensão de aplicações geométricas — 2026-11-12
 
+**Atualização de UX:** `StudyIndex`, `PlatformNavigation`, `ApplicationTheory` e `ApplicationSolution` organizam conteúdo por assunto, menus de ferramentas e passos de leitura contínua. Funções avançadas, câmera e conteúdos complementares usam disclosures nativos. Explicações deixa de receber aplicações como bloco global anexado. Prática apresenta uma questão por assunto. Fluxos, rotas com `?tema=` e limites de validação em [UX de estudo matemático](ux-estudo-matematico.md).
+
 `ApplicationsPage` reúne quatro laboratórios com formulário, exemplos, entrada aplicada, resolução e prática. `SurfacesPage` explora z=f(x,y). `RegionGraph` desenha curvas, região e até oito anotações; rótulos são texto React. `RevolutionGraph` conecta θ de 0° a 360°, curva geradora e eixo. `GeometryView` oferece câmera por arraste e sliders HTML, reset, limites numéricos dos eixos e avisos de domínio parcial, mantendo escala uniforme. Renderização nativa SVG, sem pacote gráfico ou CDN adicional.
 
 Aplicações compartilham tokens PANDORA, KaTeX e StepCard. `ApplicationReferences` conecta fórmulas, hipóteses e links a Explicações/Referências; `ApplicationPractice` oferece uma questão fixa por assunto no laboratório e em Prática. Responsividade implementada em CSS; inspeção/interação real desktop/mobile pendentes por indisponibilidade de navegador na sessão. Detalhes em `integracao-mat2-sem-ia.md`.

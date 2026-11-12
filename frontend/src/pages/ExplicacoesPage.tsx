@@ -1,8 +1,22 @@
-import { useState } from 'react'
+import { lazy, Suspense } from 'react'
 import { KatexRenderer } from '../components/KatexRenderer'
-import { TabelasContent } from './TabelasPage'
+import { StudyIndex } from '../components/StudyIndex'
+import { ApplicationTheory } from '../components/ApplicationTheory'
+import { useStudyTopic } from '../hooks/useStudyTopic'
+import { NAVIGATION } from '../utils/navigation'
+import type { ApplicationKind } from '../types/applications'
 
-type ExplTab = 'tecnicas' | 'definidas' | 'tabelas'
+const HomeLesson = lazy(() => import('./HomePage').then(m => ({ default: m.HomePage })))
+const TOPICS = [
+  { id: 'tecnicas', label: 'Técnicas de Integração', description: 'Primitivas e regra da cadeia' },
+  { id: 'definidas', label: 'Integrais Definidas', description: 'Riemann e Teorema Fundamental' },
+  { id: 'area', label: 'Área entre curvas' },
+  { id: 'volume', label: 'Volume de revolução' },
+  { id: 'arc', label: 'Comprimento de arco' },
+  { id: 'surface', label: 'Área de superfície' },
+  { id: 'fundamentos', label: 'Revisar primitivas' },
+] as const
+const TOPIC_IDS = TOPICS.map(topic => topic.id)
 
 // ── worked examples data ──────────────────────────────────────────────────────
 
@@ -64,20 +78,17 @@ function RuleCard({ latex, label }: { latex: string; label: string }) {
         backgroundColor: 'var(--blue-bg)',
         border: '1px solid var(--blue-border)',
         borderRadius: 10,
-        padding: '1.5rem 2rem',
+          padding: '1rem 1.5rem',
         textAlign: 'center',
         overflowX: 'auto',
       }}
     >
       <p
         style={{
-          fontSize: '0.7rem',
-          fontWeight: 700,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
+          fontSize: '0.8rem',
+          fontWeight: 500,
           color: 'var(--brand-blue)',
           marginBottom: '0.75rem',
-          fontFamily: 'var(--font-mono, monospace)',
         }}
       >
         {label}
@@ -107,18 +118,7 @@ function ExampleCard({ ex }: { ex: SemiExample }) {
   ]
 
   return (
-    <div style={{ border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
-      {/* Integral header */}
-      <div
-        style={{
-          padding: '0.9rem 1.5rem',
-          backgroundColor: 'var(--bg-elevated)',
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
-        <KatexRenderer latex={ex.integral} />
-      </div>
-
+    <div>
       {/* Steps */}
       {steps.map((step, i) => (
         <div
@@ -127,8 +127,7 @@ function ExampleCard({ ex }: { ex: SemiExample }) {
             display: 'flex',
             alignItems: 'flex-start',
             gap: '0.9rem',
-            padding: '0.85rem 1.5rem',
-            backgroundColor: i % 2 === 0 ? 'var(--bg-surface)' : 'var(--bg-elevated)',
+            padding: '1rem 0',
             borderBottom: i < steps.length - 1 ? '1px solid var(--border)' : undefined,
           }}
         >
@@ -309,12 +308,14 @@ function TecnicasTab() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
+              gridTemplateColumns: 'minmax(0, 1fr)',
               gap: '1rem',
             }}
           >
-            {SEMI_EXAMPLES.map(ex => (
-              <ExampleCard key={ex.integral} ex={ex} />
+            {SEMI_EXAMPLES.map((ex, index) => (
+              <details key={ex.integral} className="study-disclosure" name="semi-immediate-examples" open={index === 0}>
+                <summary><KatexRenderer latex={ex.integral} /></summary><ExampleCard ex={ex} />
+              </details>
             ))}
           </div>
         </div>
@@ -396,65 +397,17 @@ function IntegraisDefinidasTab() {
 }
 
 export function ExplicacoesPage() {
-  const [tab, setTab] = useState<ExplTab>('tecnicas')
-
-  const tabs: { id: ExplTab; label: string }[] = [
-    { id: 'tecnicas', label: 'Técnicas de Integração' },
-    { id: 'definidas', label: 'Integrais Definidas' },
-    { id: 'tabelas',  label: 'Tabelas' },
-  ]
-
-  return (
-    <div className="space-y-8">
-
-      {/* Título */}
-      <div>
-        <h1
-          className="font-bold mb-3 leading-tight"
-          style={{ color: 'var(--text-primary)', fontSize: '3.2rem' }}
-        >
-          Explicações
-        </h1>
-        <p className="text-xl" style={{ color: 'var(--text-secondary)' }}>
-          Aprenda técnicas de integração, veja como calcular integrais definidas e consulte as tabelas de referência.
-        </p>
+  const [topic, selectTopic] = useStudyTopic('explicacoes', TOPIC_IDS, 'tecnicas')
+  return <div className="explanations-page">
+    <header className="page-heading"><h1>Explicações</h1><p>Uma ideia, suas hipóteses e um exemplo resolvido. Escolha o assunto que quer estudar.</p></header>
+    <div className="study-layout">
+      <div className="study-sidebar"><StudyIndex title="Conteúdo" topics={TOPICS} selected={topic} onSelect={id => selectTopic(id as typeof topic)} /><a className="study-index-link" href="#/referencias">Consultar tabelas de fórmulas</a></div>
+      <div className="study-content" key={topic}>
+        {topic === 'tecnicas' && <TecnicasTab />}
+        {topic === 'definidas' && <IntegraisDefinidasTab />}
+        {['area', 'volume', 'arc', 'surface'].includes(topic) && <ApplicationTheory kind={topic as ApplicationKind} />}
+        {topic === 'fundamentos' && <Suspense fallback={<p role="status">Carregando introdução…</p>}><HomeLesson embedded onNavigate={page => { window.location.hash = NAVIGATION.find(item => item.id === page)?.path ?? '/' }} /></Suspense>}
       </div>
-
-      {/* Sub-tab switcher */}
-      <div
-        className="flex flex-wrap gap-1 p-1 rounded-lg"
-        style={{
-          backgroundColor: 'var(--bg-elevated)',
-          border: '1px solid var(--border)',
-          display: 'inline-flex',
-        }}
-      >
-        {tabs.map(t => {
-          const isActive = tab === t.id
-          return (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => setTab(t.id)}
-              className="px-5 py-2 rounded text-base font-medium transition-colors"
-              style={{
-                backgroundColor: isActive ? 'var(--blue-bg)' : 'transparent',
-                color: isActive ? 'var(--brand-blue)' : 'var(--text-secondary)',
-                border: isActive ? '1px solid var(--blue-border)' : '1px solid transparent',
-              }}
-            >
-              {t.label}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Content */}
-      {tab === 'tecnicas' && <TecnicasTab />}
-      {tab === 'definidas' && <IntegraisDefinidasTab />}
-      {tab === 'tabelas'  && <TabelasContent />}
-
     </div>
-  )
+  </div>
 }
