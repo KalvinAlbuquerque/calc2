@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
@@ -51,6 +51,35 @@ class ApplicationResult(BaseModel):
     conditions: list[str]
 
 
+class CentroidCurvesRequest(BaseModel):
+    mode: Literal['curves']
+    f: str = Field(min_length=1, max_length=300)
+    g: str = Field(min_length=1, max_length=300)
+    a: str = Field(min_length=1, max_length=80)
+    b: str = Field(min_length=1, max_length=80)
+
+
+Coordinate = Annotated[float, Field(ge=-10000, le=10000, allow_inf_nan=False)]
+
+
+class CentroidPolygonRequest(BaseModel):
+    mode: Literal['polygon']
+    points: list[tuple[Coordinate, Coordinate]] = Field(min_length=3, max_length=32)
+
+
+CentroidRequest = Annotated[CentroidCurvesRequest | CentroidPolygonRequest, Field(discriminator='mode')]
+
+
+class CentroidResult(BaseModel):
+    area_latex: str
+    x_latex: str
+    y_latex: str
+    x: float
+    y: float
+    steps: list[Step]
+    prepared: PreparedApplication | None = None
+
+
 class SurfaceRequest(BaseModel):
     expression: str = Field(default='x^2+y^2', min_length=1, max_length=300)
     x_min: str = Field(default='-1', min_length=1, max_length=80)
@@ -64,3 +93,5 @@ class PreparedSurface(BaseModel):
     expression_latex: str
     tree: EvaluationNode
     bounds: list[list[float]]
+    gradient_x_latex: str = ''
+    gradient_y_latex: str = ''

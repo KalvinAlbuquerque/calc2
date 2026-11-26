@@ -6,11 +6,11 @@ const GROUPS: { label: string; items: { id: PageId; label: string; path: string;
   { label: 'Laboratórios', items: [
     { id: 'definida', label: 'Integral definida', path: '/integral-definida', description: 'Somas de Riemann e TFC' },
     { id: 'aplicacoes', label: 'Aplicações da integral', path: '/aplicacoes', description: 'Área, volume, arco e superfície' },
-    { id: 'superficies', label: 'Superfícies 3D', path: '/superficies', description: 'Funções de duas variáveis' },
   ] },
   { label: 'Resolver', items: [
     { id: 'integrais', label: 'Integral indefinida', path: '/integrais', description: 'Primitivas e técnicas de integração' },
     { id: 'derivadas', label: 'Derivada', path: '/derivadas', description: 'Regras e resolução passo a passo' },
+    { id: 'parciais', label: 'Derivadas parciais', path: '/derivadas-parciais', description: 'Gradiente e derivadas de n variáveis' },
   ] },
 ]
 
@@ -38,6 +38,6 @@ export function PlatformNavigation({ page }: { page: PageId }) {
     {GROUPS.map(group => <details key={`${page}-${group.label}`} className="navigation-menu" data-active={group.items.some(item => item.id === page) || undefined} onToggle={event => { if (event.currentTarget.open) navigation.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(menu => { if (menu !== event.currentTarget) menu.open = false }) }}>
       <summary>{group.label}</summary><div className="navigation-popover">{group.items.map(item => <a key={item.id} href={`#${item.path}`} aria-current={page === item.id ? 'page' : undefined}><span>{item.label}</span><small>{item.description}</small></a>)}</div>
     </details>)}
-    {link('pratica')}{link('referencias')}
+    {link('superficies')}{link('pratica')}{link('referencias')}
   </nav>
 }

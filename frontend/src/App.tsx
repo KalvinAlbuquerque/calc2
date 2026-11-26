@@ -13,6 +13,7 @@ const TabelasPage = lazy(() => import('./pages/TabelasPage').then(m => ({ defaul
 const PraticaPage = lazy(() => import('./pages/PraticaPage').then(m => ({ default: m.PraticaPage })))
 const ApplicationsPage = lazy(() => import('./pages/ApplicationsPage').then(m => ({ default: m.ApplicationsPage })))
 const SurfacesPage = lazy(() => import('./pages/SurfacesPage').then(m => ({ default: m.SurfacesPage })))
+const PartialDerivativasPage = lazy(() => import('./pages/PartialDerivativasPage').then(m => ({ default: m.PartialDerivativasPage })))
 
 export default function App() {
   const [page, setPage] = useState<PageId>(() => pageFromHash(window.location.hash))
@@ -43,6 +44,7 @@ export default function App() {
         {page === 'pratica' && <PraticaPage />}
         {page === 'aplicacoes' && <ApplicationsPage />}
         {page === 'superficies' && <SurfacesPage />}
+        {page === 'parciais' && <PartialDerivativasPage />}
         {page === 'explicacoes' && <ExplicacoesPage />}
       </Suspense>
     </main>

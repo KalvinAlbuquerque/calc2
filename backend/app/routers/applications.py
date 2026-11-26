@@ -4,7 +4,10 @@ import multiprocessing as mp
 from fastapi import APIRouter, HTTPException
 from starlette.concurrency import run_in_threadpool
 
-from app.models.applications import ApplicationRequest, ApplicationResult, PreparedApplication, SurfaceRequest, PreparedSurface
+from app.models.applications import (
+    ApplicationRequest, ApplicationResult, CentroidRequest, CentroidResult,
+    PreparedApplication, SurfaceRequest, PreparedSurface,
+)
 
 router = APIRouter(prefix='/api/v1', tags=['applications'])
 TIMEOUT_SECONDS = 12
@@ -12,8 +15,17 @@ TIMEOUT_SECONDS = 12
 
 def _worker(connection, operation, payload):
     from app.services.applications import prepare_application, solve_application, prepare_surface
+    from app.models.applications import CentroidCurvesRequest, CentroidPolygonRequest
+    from app.services.centroid import centroid_curves, centroid_polygon
     try:
-        function, model = {'prepare': (prepare_application, ApplicationRequest), 'solve': (solve_application, ApplicationRequest), 'surface': (prepare_surface, SurfaceRequest)}[operation]
+        operations = {
+            'prepare': (prepare_application, ApplicationRequest),
+            'solve': (solve_application, ApplicationRequest),
+            'surface': (prepare_surface, SurfaceRequest),
+            'centroid': (centroid_curves, CentroidCurvesRequest) if payload.get('mode') == 'curves'
+            else (centroid_polygon, CentroidPolygonRequest),
+        }
+        function, model = operations[operation]
         result = function(model.model_validate(payload))
         connection.send(('ok', result.model_dump()))
     except ValueError as exc: connection.send(('invalid', str(exc)))
@@ -52,6 +64,11 @@ async def prepare(request: ApplicationRequest):
 @router.post('/applications/solve', response_model=ApplicationResult)
 async def solve(request: ApplicationRequest):
     return await run_in_threadpool(bounded_operation, 'solve', request)
+
+
+@router.post('/applications/centroid', response_model=CentroidResult)
+async def centroid(request: CentroidRequest):
+    return await run_in_threadpool(bounded_operation, 'centroid', request)
 
 
 @router.post('/plots/surface/prepare', response_model=PreparedSurface)

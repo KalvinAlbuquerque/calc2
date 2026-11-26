@@ -1,5 +1,5 @@
-import type { SolveRequest, SolutionResponse, DefiniteRequest, DefiniteResponse, PreparedIntegral } from '../types/solution'
-import type { ApplicationRequest, ApplicationResult, PreparedApplication, SurfaceRequest, PreparedSurface } from '../types/applications'
+import type { SolveRequest, SolutionResponse, DefiniteRequest, DefiniteResponse, PreparedIntegral, PartialResponse } from '../types/solution'
+import type { ApplicationRequest, ApplicationResult, CentroidRequest, CentroidResult, PreparedApplication, SurfaceRequest, PreparedSurface } from '../types/applications'
 
 const BASE_URL = import.meta.env?.VITE_API_URL ?? ''
 
@@ -24,6 +24,9 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
 }
 
 export const apiService = {
+  solveCentroid(req: CentroidRequest, signal?: AbortSignal) {
+    return post<CentroidResult>('/api/v1/applications/centroid', req, signal)
+  },
   prepareApplication(req: ApplicationRequest, signal?: AbortSignal) {
     return post<PreparedApplication>('/api/v1/applications/prepare', req, signal)
   },
@@ -44,5 +47,8 @@ export const apiService = {
   },
   solveDerivative(req: SolveRequest): Promise<SolutionResponse> {
     return post<SolutionResponse>('/api/v1/derivative/solve', req)
+  },
+  solvePartial(expression: string, variables: string[], signal?: AbortSignal): Promise<PartialResponse> {
+    return post<PartialResponse>('/api/v1/partial/solve', { expression, variables }, signal)
   },
 }

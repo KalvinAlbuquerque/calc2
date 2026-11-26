@@ -29,4 +29,28 @@ export const INITIAL_SURFACE: PreparedSurface = {
   request: { expression: 'x^2+y^2', x_min: '-1', x_max: '1', y_min: '-1', y_max: '1' },
   expression_latex: 'x^2+y^2', bounds: [[-1, 1], [-1, 1]],
   tree: { op: 'add', value: null, children: [square, { op: 'pow', value: null, children: [{ op: 'variable', value: 'y', children: [] }, n(2)] }] },
+  gradient_x_latex: '2 x', gradient_y_latex: '2 y',
 }
+
+const surfaceY: EvaluationNode = { op: 'variable', value: 'y', children: [] }
+const ySquared: EvaluationNode = { op: 'pow', value: null, children: [surfaceY, n(2)] }
+const sum = (...children: EvaluationNode[]): EvaluationNode => ({ op: 'add', value: null, children })
+const product = (...children: EvaluationNode[]): EvaluationNode => ({ op: 'mul', value: null, children })
+const call = (value: string, child: EvaluationNode): EvaluationNode => ({ op: 'call', value, children: [child] })
+const doubleWell = surfaceExample('(x^2-1)^2+y^2', '(x^2-1)^2+y^2',
+  sum({ op: 'pow', value: null, children: [sum(square, n(-1)), n(2)] }, ySquared), '4x(x^2-1)', '2y')
+doubleWell.bounds = [[-1.8, 1.8], [-1.5, 1.5]]
+doubleWell.request = { ...doubleWell.request, x_min: '-1.8', x_max: '1.8', y_min: '-1.5', y_max: '1.5' }
+
+function surfaceExample(expression: string, expression_latex: string, tree: EvaluationNode, gradient_x_latex: string, gradient_y_latex: string): PreparedSurface {
+  return { ...INITIAL_SURFACE, request: { ...INITIAL_SURFACE.request, expression }, expression_latex, tree, gradient_x_latex, gradient_y_latex }
+}
+
+export const SURFACE_EXAMPLES = [
+  { label: 'Paraboloide', prepared: INITIAL_SURFACE, level: .5, observation: 'Aumente z e observe os círculos crescerem. Nos níveis mais altos, o domínio recorta os círculos.' },
+  { label: 'Sela', prepared: surfaceExample('x^2-y^2', 'x^2-y^2', sum(square, product(n(-1), ySquared)), '2x', '-2y'), level: 0,
+    observation: 'Veja o corte antes e depois de z = 0. Em que direção os ramos abrem?', animation: { levels: [-.65, 0, .65] as const, criticalNote: 'Em z = 0, aparecem as retas y = x e y = −x.' } },
+  { label: 'Dois anéis viram um', prepared: doubleWell, level: .4,
+    observation: 'Comece com dois contornos separados. Em que altura eles se encontram?', animation: { levels: [.4, 1, 1.6] as const, criticalNote: 'Em z = 1, os contornos se encontram na origem e formam um oito.' } },
+  { label: 'Ondas', prepared: surfaceExample('sin(x)*cos(y)', '\\sin(x)\\cos(y)', product(call('sin', x), call('cos', surfaceY)), '\\cos(x)\\cos(y)', '-\\sin(x)\\sin(y)'), level: 0, observation: 'Em z = 0, o corte passa por x = 0. Mova o plano para comparar níveis positivos e negativos.' },
+]

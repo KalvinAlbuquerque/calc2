@@ -2,7 +2,7 @@ import type { PreparedApplication } from '../types/applications'
 import { evaluateMath } from '../utils/evaluateMath'
 import { formatNumber } from '../data/riemann'
 
-export function RegionGraph({ prepared }: { prepared: PreparedApplication }) {
+export function RegionGraph({ prepared, centroid }: { prepared: PreparedApplication; centroid?: { x:number; y:number } }) {
   const { a,b }=prepared.f
   let data
   try {
@@ -38,5 +38,7 @@ export function RegionGraph({ prepared }: { prepared: PreparedApplication }) {
       {mark.y===null?<line x1={sx(mark.x)} x2={sx(mark.x)} y1="30" y2="270"/>:<circle cx={sx(mark.x)} cy={sy(mark.y)} r="4"/>}
       <text x={sx(mark.x)+(sx(mark.x)>400?-5:5)} textAnchor={sx(mark.x)>400?'end':'start'} y={mark.y===null?24:sy(mark.y)-9}>{mark.label}</text>
     </g>)}
+    {centroid&&<g className="centroid-marker"><circle cx={sx(centroid.x)} cy={sy(centroid.y)} r="6"/>
+      <text x={sx(centroid.x)+10} y={sy(centroid.y)-9}>C</text></g>}
   </svg><figcaption>Azul: f(x). {region?'Tracejado: g(x). Preenchimento: região geradora. ':''}Gráfico amostrado; interseções exatas são verificadas na resolução.</figcaption></figure>
 }

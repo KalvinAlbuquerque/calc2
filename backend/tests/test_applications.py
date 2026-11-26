@@ -81,6 +81,28 @@ def test_exact_annotations_and_named_surface_tree():
     with pytest.raises(ValueError):prepare_surface(SurfaceRequest(x_min='1',x_max='1'))
 
 
+@pytest.mark.parametrize('expression',[
+    'x^2+y^2',
+    'sin(x)*cos(y)',
+    'x^2*y+y^3',
+])
+def test_surface_gradient_fields_present(expression):
+    surface = prepare_surface(SurfaceRequest(expression=expression))
+    assert len(surface.gradient_x_latex) > 0
+    assert len(surface.gradient_y_latex) > 0
+
+
+def test_surface_gradient_paraboloid():
+    x, y = sp.symbols('x y')
+    surface = prepare_surface(SurfaceRequest(expression='x^2+y^2'))
+    # Verify symbolic correctness by re-deriving and comparing LaTeX
+    from app.services.latex_utils import to_latex
+    expected_gx = to_latex(sp.diff(x**2 + y**2, x))
+    expected_gy = to_latex(sp.diff(x**2 + y**2, y))
+    assert surface.gradient_x_latex == expected_gx
+    assert surface.gradient_y_latex == expected_gy
+
+
 @pytest.mark.parametrize('path,body,status',[
     ('applications/prepare',{'f':'x'},200),
     ('applications/solve',{'f':'x','g':'x^2'},200),

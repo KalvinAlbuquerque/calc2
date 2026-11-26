@@ -2,6 +2,9 @@ import { lazy, Suspense } from 'react'
 import { KatexRenderer } from '../components/KatexRenderer'
 import { StudyIndex } from '../components/StudyIndex'
 import { ApplicationTheory } from '../components/ApplicationTheory'
+import { SurfaceTheory } from '../components/SurfaceTheory'
+import { MultivariableIntegrationTheory } from '../components/MultivariableIntegrationTheory'
+import { CentroidTheory } from '../components/CentroidTheory'
 import { useStudyTopic } from '../hooks/useStudyTopic'
 import { NAVIGATION } from '../utils/navigation'
 import type { ApplicationKind } from '../types/applications'
@@ -14,6 +17,9 @@ const TOPICS = [
   { id: 'volume', label: 'Volume de revolução' },
   { id: 'arc', label: 'Comprimento de arco' },
   { id: 'surface', label: 'Área de superfície' },
+  { id: 'centroide', label: 'Centroide' },
+  { id: 'superficies', label: 'Gráficos de funções de duas variáveis' },
+  { id: 'integracao-varias-variaveis', label: 'Integração de funções de várias variáveis' },
   { id: 'fundamentos', label: 'Revisar primitivas' },
 ] as const
 const TOPIC_IDS = TOPICS.map(topic => topic.id)
@@ -176,6 +182,33 @@ function ExampleCard({ ex }: { ex: SemiExample }) {
 function TecnicasTab() {
   return (
     <div className="space-y-14">
+
+      {/* ── Relação f ↔ F ── */}
+      <section className="space-y-5">
+        <div>
+          <h2
+            style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.35rem' }}
+          >
+            Primitiva e função: f e F
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.6 }}>
+            A integral e a derivada são operações inversas. Dada uma função <KatexRenderer latex="f" />, sua <strong>primitiva</strong> <KatexRenderer latex="F" /> satisfaz <KatexRenderer latex="F'(x) = f(x)" />.
+          </p>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'stretch', gap: '0', borderRadius: 10, overflow: 'hidden', border: '1px solid var(--border)' }}>
+          <div style={{ flex: 1, padding: '1.25rem 1.5rem', backgroundColor: 'var(--bg-surface)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>Derivar</span>
+            <KatexRenderer latex="F(x) \xrightarrow{\displaystyle\frac{d}{dx}} f(x)" displayMode />
+            <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}><KatexRenderer latex="F'(x) = f(x)" /></span>
+          </div>
+          <div style={{ width: 1, backgroundColor: 'var(--border)' }} />
+          <div style={{ flex: 1, padding: '1.25rem 1.5rem', backgroundColor: 'var(--blue-bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--brand-blue)' }}>Integrar</span>
+            <KatexRenderer latex="f(x) \xrightarrow{\displaystyle\int} F(x) + C" displayMode />
+            <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}><KatexRenderer latex="\int f(x)\,dx = F(x) + C" /></span>
+          </div>
+        </div>
+      </section>
 
       {/* ── Integrais Imediatas ── */}
       <section className="space-y-5">
@@ -399,13 +432,16 @@ function IntegraisDefinidasTab() {
 export function ExplicacoesPage() {
   const [topic, selectTopic] = useStudyTopic('explicacoes', TOPIC_IDS, 'tecnicas')
   return <div className="explanations-page">
-    <header className="page-heading"><h1>Explicações</h1><p>Uma ideia, suas hipóteses e um exemplo resolvido. Escolha o assunto que quer estudar.</p></header>
+    <header className="page-heading"><h1>A Teoria</h1><p>Uma ideia, suas hipóteses e um exemplo resolvido. Escolha o assunto que quer estudar.</p></header>
     <div className="study-layout">
       <div className="study-sidebar"><StudyIndex title="Conteúdo" topics={TOPICS} selected={topic} onSelect={id => selectTopic(id as typeof topic)} /><a className="study-index-link" href="#/referencias">Consultar tabelas de fórmulas</a></div>
       <div className="study-content" key={topic}>
         {topic === 'tecnicas' && <TecnicasTab />}
         {topic === 'definidas' && <IntegraisDefinidasTab />}
         {['area', 'volume', 'arc', 'surface'].includes(topic) && <ApplicationTheory kind={topic as ApplicationKind} />}
+        {topic === 'superficies' && <SurfaceTheory />}
+        {topic === 'integracao-varias-variaveis' && <MultivariableIntegrationTheory />}
+        {topic === 'centroide' && <CentroidTheory />}
         {topic === 'fundamentos' && <Suspense fallback={<p role="status">Carregando introdução…</p>}><HomeLesson embedded onNavigate={page => { window.location.hash = NAVIGATION.find(item => item.id === page)?.path ?? '/' }} /></Suspense>}
       </div>
     </div>

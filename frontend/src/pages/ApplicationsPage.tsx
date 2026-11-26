@@ -4,6 +4,7 @@ import { RegionGraph } from '../components/RegionGraph'
 import { ApplicationSolution } from '../components/ApplicationSolution'
 import { StudyIndex } from '../components/StudyIndex'
 import { ApplicationPractice } from '../components/ApplicationPractice'
+import { CentroidLab } from '../components/CentroidLab'
 import { APPLICATION_EXAMPLES, APPLICATION_LESSONS } from '../data/applications'
 import { apiService } from '../services/api'
 import { normalizeExpression } from '../utils/evaluateMath'
@@ -14,15 +15,15 @@ import { topicHref } from '../utils/studyTopics'
 import type { ApplicationKind, ApplicationRequest, ApplicationResult, PreparedApplication } from '../types/applications'
 
 const RevolutionGraph=lazy(()=>import('../components/RevolutionGraph').then(m=>({default:m.RevolutionGraph})))
-const TOPICS = (Object.keys(APPLICATION_LESSONS) as ApplicationKind[]).map(id => ({ id, label: APPLICATION_LESSONS[id].title }))
+const TOPICS = [...(Object.keys(APPLICATION_LESSONS) as ApplicationKind[]).map(id => ({ id, label: APPLICATION_LESSONS[id].title })), { id: 'centroide' as const, label: 'Centroide' }]
 const TOPIC_IDS = TOPICS.map(topic => topic.id)
 
 export function ApplicationsPage() {
   const [kind,setKind]=useStudyTopic('aplicacoes', TOPIC_IDS, 'area')
   return <div className="applications-module">
     <header className="page-heading"><h1>Aplicações da integral</h1><p>Explore a geometria, identifique a medida e acompanhe a resolução.</p></header>
-    <div className="study-layout"><div className="study-sidebar"><StudyIndex title="O que você quer medir?" topics={TOPICS} selected={kind} onSelect={id=>setKind(id as ApplicationKind)} /><a className="study-index-link" href="#/superficies">Explorar z = f(x,y)</a></div>
-      <div className="study-content"><ApplicationLab key={kind} kind={kind}/></div>
+    <div className="study-layout"><div className="study-sidebar"><StudyIndex title="O que você quer medir?" topics={TOPICS} selected={kind} onSelect={id=>setKind(id as typeof kind)} /><a className="study-index-link" href="#/superficies">Explorar z = f(x,y)</a></div>
+      <div className="study-content">{kind==='centroide'?<CentroidLab/>:<ApplicationLab key={kind} kind={kind}/>}</div>
     </div>
   </div>
 }

@@ -72,3 +72,24 @@ class PreparedIntegral(MathResponse):
     a: float
     b: float
     tree: EvaluationNode
+
+
+class PartialRequest(BaseModel):
+    expression: str = Field(..., min_length=1, max_length=500)
+    variables: list[str] = Field(default=['x', 'y'], min_length=1, max_length=4)
+
+
+class PartialEntry(BaseModel):
+    variable: str
+    variable_latex: str
+    result: str
+    result_latex: str
+    steps: list[Step]
+
+
+class PartialResponse(BaseModel):
+    expression: str
+    expression_latex: str
+    variables: list[str]
+    partials: list[PartialEntry]
+    gradient_latex: str

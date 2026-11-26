@@ -100,12 +100,82 @@ calculo2/
 
 ## Changelog
 
+### [Integração em uma variável com parâmetros] — 2026-11-25
+A Teoria agora apresenta a integração de funções de várias variáveis em relação a x ou y, mantendo a outra variável fixa. O exemplo mostra as primitivas com C(y) e C(x) e uma integral definida em x cujo resultado continua dependendo de y. O link do explorador abre esse capítulo.
+
+**PoW:** 82 testes de frontend aprovados e build concluído.
+
+### [Exemplo de integral dupla] — 2026-11-25
+A Teoria apresenta o capítulo Gráficos de funções de duas variáveis e, em Integrais duplas, a resolução do volume sob o paraboloide no domínio do explorador. Superfícies 3D oferece um link para o cálculo.
+
+O índice de A Teoria agora exibe apenas os títulos dos tópicos Centroide e Gráficos de funções de duas variáveis. Os 82 testes de frontend passaram após o ajuste.
+
+**PoW:** 82 testes de frontend aprovados, build concluído e lint com o aviso preexistente em `NotInScope.tsx`.
+
+### [Interface de desenho do centroide] — 2026-11-25
+O modo Desenhar polígono tem plano cartesiano ampliado com vértices identificados e fechamento tracejado. Os campos, a tabela de coordenadas e os controles ficam ao lado do plano em telas largas e abaixo em telas estreitas.
+
+**PoW:** 82 testes de frontend aprovados, build concluído e lint com o aviso preexistente em `NotInScope.tsx`. Conferência visual em navegador pendente.
+
+### [Centroide de regiões planas] — 2026-11-25
+Adaptadas as duas entradas do projeto do Aurélício em Aplicações da integral. O laboratório calcula o centroide de uma região entre curvas por integração simbólica dos momentos ou de um polígono simples pela soma orientada das arestas. A interface marca o centroide no gráfico e permite desenhar ou digitar vértices. A Teoria e Tabelas incluem o tópico. Contrato e escopo em `specs/api-contract.md` e `specs/centroide.md`, com decisão em DAR-015.
+
+**PoW:** 215 testes de backend e 82 de frontend aprovados. Build aprovado e lint com o aviso preexistente em `NotInScope.tsx`. Clique, toque e aparência aguardam revisão em navegador.
+
+### [Demonstrações de curvas de nível] — 2026-11-25
+A sela e a superfície de dois anéis têm animações de corte com pausa automática nas alturas em que os contornos mudam. No paraboloide, um ponto nas duas vistas percorre uma curva de nível ou atravessa níveis em direção a alturas maiores. Capítulo e explorador de superfícies concentram o conteúdo em curvas de nível, com a seção de gradiente removida.
+
+O exemplo “Domínio parcial” foi removido do seletor. A suíte de frontend voltou a passar com 81 testes.
+
+**PoW:** 81 testes de frontend aprovados, incluindo a conectividade dos contornos do exemplo de dois anéis. Build concluído e lint com o aviso preexistente em `NotInScope.tsx`. Interação e ritmo das animações aguardam revisão em navegador.
+
+### [Teoria e laboratório de superfícies de duas variáveis] — 2026-11-25
+Adicionados o capítulo de superfícies em A Teoria e o acesso direto a Superfícies 3D no menu. O laboratório começa com o paraboloide cortado em z=0,5 e a projeção XY sincronizada. Os quatro exemplos aplicam imediatamente função, domínio e corte. Função personalizada e gradiente ficam em painéis expansíveis.
+
+**PoW:** 80 testes de frontend aprovados, build concluído e lint com apenas o aviso preexistente em `NotInScope.tsx`. Revisão visual e de interação em navegador pendente.
+
+### [Contraste do plano Z] — 2026-11-25
+Com o plano de corte ativo, a malha perde os contornos de cada célula e as camadas auxiliares ficam atenuadas. O plano recebe preenchimento mais visível e a interseção ganha um contorno claro no gráfico 3D e na projeção xy.
+
+**PoW:** 79 testes de frontend aprovados, build concluído e lint com o aviso preexistente em `NotInScope.tsx`. Conferência visual em navegador pendente.
+
+### [Cortes e malhas de revolução] — 2026-11-25
+Corrigido o encadeamento das curvas de nível e adicionados o corte móvel da malha e sua projeção em uma vista xy. Gráficos de revolução usam o rótulo Z e começam em 360°. Volumes de eixo horizontal usam os raios interno e externo da região na volta completa, incluindo discos quando a região cruza o eixo. A superfície lateral usa apenas a curva geradora.
+
+**PoW:** Frontend com 79 testes aprovados, build concluído e lint com apenas o aviso preexistente em `NotInScope.tsx`. Revisão visual e de interação em navegador pendente. A malha do giro parcial ainda pode apresentar sobreposição quando a região cruza o eixo.
+
 ### [UX de estudo matemático] — 2026-11-12
 Reorganizado o frontend mantendo PANDORA: cabeçalho com ferramentas agrupadas, índices de assunto em Explicações/Aplicações/Prática, uma atividade por vez e controles avançados recolhidos. Explicações agora oferece capítulos próprios de área, volume, arco e superfície, com interpretação, hipóteses e exemplos desenvolvidos. Laboratórios iniciam pelo exemplo/gráfico; resoluções usam lista contínua de passos; câmera, propriedades e conteúdo complementar abrem sob demanda. Links com `?tema=` conectam teoria, prática e laboratórios e preservam histórico; mudança de assunto conserva o foco local. Spec em `specs/ux-estudo-matematico.md`; DAR-014 registra a organização.
 
 **PoW:** `npm test`: **77 passed, 0 failed**; build TypeScript/Vite aprovado (468 módulos); lint sem erros e somente aviso preexistente em NotInScope.tsx. Cobertura adicional de capítulos, fórmulas KaTeX, links diretos, atividade única, disclosures iniciais, destinos da navegação e preservação das respostas reais da API. Backend e contratos não alterados; suíte Python não reexecutada nesta etapa.
 
 **Limite:** A ferramenta de navegador retornou inventário vazio. Sem alegação de revisão visual/interação real desktop/mobile; teclado, histórico real e fluidez devem ser conferidos ao vivo. Nenhuma dependência nova.
+
+---
+
+### [Derivadas parciais + gradiente + curvas de nível + visão superior] — 2026-11-25
+
+**Escopo:**
+- [x] Renomear "Explicações" → "A Teoria" e "Referências" → "Tabelas" na navegação
+- [x] Diagrama bidirecional f ↔ F (derivar/integrar) na seção de primitivas em A Teoria
+- [x] Backend: `prepare_surface` retorna `gradient_x_latex` e `gradient_y_latex` (SymPy diff + to_latex)
+- [x] Frontend: `PreparedSurface` ampliada com campos de gradiente; `INITIAL_SURFACE` com `2x`/`2y`
+- [x] `surfaceMesh` retorna `{mesh, grid}` em vez de `Mesh` para expor a malha interna
+- [x] `levelCurves(grid)` — marching squares para curvas z=c na superfície 3D
+- [x] `contourProjection(curves)` — projeção das curvas no plano xy (z=0)
+- [x] `fibersX(grid)` / `fibersY(grid)` — cortes x=const e y=const
+- [x] `GeometryView` com checkboxes de camadas (Superfície, Curvas z=c, Projeção xy, Fibras x, Fibras y)
+- [x] Botão "Visão superior" na câmera → elevation=90° (top-down)
+- [x] `SurfacesPage` passa todas as camadas ao `GeometryView` e exibe painel de gradiente ∇f
+- [x] Backend: solver `solve_partial` (SymPy diff por variável, passos didáticos, gradiente vetorial)
+- [x] Rota `POST /api/v1/partial/solve` com schemas `PartialRequest` / `PartialResponse`
+- [x] Frontend: tipos `PartialEntry`/`PartialResponse` em `solution.ts`, método `solvePartial` em `api.ts`
+- [x] Página `/derivadas-parciais` com exemplos pré-definidos, formulário e StepCard por variável
+- [x] Navegação: "Derivadas parciais" no grupo Resolver; `'parciais'` no `SECONDARY_NAVIGATION`
+
+**PoW:** `pytest -q` (backend): **207 passed, 0 failed**; `npm test --run` (frontend): **77 passed, 0 failed**; `npm run build`: TypeScript/Vite aprovado sem erros; `npm run lint`: somente aviso preexistente em `NotInScope.tsx`. Fixtures JSON regeneradas via `export_application_fixtures.py` para incluir `gradient_x_latex`/`gradient_y_latex`.
+
+**Limite:** Revisão visual (curvas de nível, checkboxes, visão superior) não verificada em browser real — deve ser confirmada ao vivo. Marching squares gera segmentos individuais (não polylines contínuas), o que pode causar gaps visuais em curvas complexas.
 
 ### [Aplicações geométricas e superfícies sem IA] — 2026-11-12
 Implementado o escopo aprovado de `specs/integracao-mat2-sem-ia.md`: área entre curvas, discos/arruelas/cascas, arco, superfície lateral e explorador z=f(x,y). Formulários e exemplos, regiões e anotações exatas, malhas SVG com escala uniforme, θ/câmera/reset, passos determinísticos e atividades. Links à home, explicações, referências e prática. Novos endpoints FastAPI com validação e orçamento de 12 segundos em processos descartáveis. Sem código/assets copiados da origem, pacote gráfico ou dependência de IA. DAR-013 registra a alternativa SVG ao JSXGraph proposto.

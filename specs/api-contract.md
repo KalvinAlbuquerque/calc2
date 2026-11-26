@@ -15,6 +15,13 @@
 
 ## Endpoints
 
+### POST /api/v1/applications/centroid
+
+- Entre curvas: `{"mode":"curves","f":"x","g":"x^2","a":"0","b":"1"}`. Exige funções contínuas e limites crescentes. Cruzamentos separam os trechos onde a ordem das curvas é constante.
+- Polígono: `{"mode":"polygon","points":[[0,0],[3,0],[0,3]]}`. Aceita de 3 a 32 pares de coordenadas finitas com módulo até 10.000, em ordem de contorno.
+- A resposta inclui `area_latex`, `x_latex`, `y_latex`, coordenadas numéricas `x` e `y` e `steps`. Em curvas, `prepared` traz a região no contrato `PreparedApplication`. Em polígono, `prepared` é nulo.
+- Entradas inválidas retornam 422. Cálculo simbólico indisponível ou acima de 12 segundos retorna 501.
+
 ### Aplicações geométricas — 2026-11-12
 
 `POST /api/v1/applications/prepare` e `POST /api/v1/applications/solve` recebem:

@@ -2,7 +2,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import integral, derivative, applications
+from app.routers import integral, derivative, applications, partial as partial_router
 
 app = FastAPI(
     title="Cálculo 2 API",
@@ -29,6 +29,7 @@ app.add_middleware(
 app.include_router(integral.router)
 app.include_router(derivative.router)
 app.include_router(applications.router)
+app.include_router(partial_router.router, prefix='/api/v1/partial', tags=['partial'])
 
 
 @app.get("/health", tags=["infra"])

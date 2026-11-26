@@ -177,4 +177,10 @@ def prepare_surface(request: SurfaceRequest):
         if isinstance(node, ast.BinOp):
             return EvaluationNode(op={ast.Add:'add', ast.Sub:'sub', ast.Mult:'mul', ast.Div:'div', ast.Pow:'pow'}[type(node.op)], children=[serialize(node.left), serialize(node.right)])
         return EvaluationNode(op='call', value=node.func.id, children=[serialize(node.args[0])])
-    return PreparedSurface(request=request, expression_latex=to_latex(expr), tree=serialize(ast.parse(request.expression.replace('^','**'), mode='eval').body), bounds=[[float(v) for v in pair] for pair in bounds])
+    grad_x_latex = grad_y_latex = ''
+    try:
+        grad_x_latex = to_latex(sp.diff(expr, x))
+        grad_y_latex = to_latex(sp.diff(expr, y))
+    except Exception:
+        pass
+    return PreparedSurface(request=request, expression_latex=to_latex(expr), tree=serialize(ast.parse(request.expression.replace('^','**'), mode='eval').body), bounds=[[float(v) for v in pair] for pair in bounds], gradient_x_latex=grad_x_latex, gradient_y_latex=grad_y_latex)

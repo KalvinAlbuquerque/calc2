@@ -15,6 +15,14 @@ Composição: título curto, índice de assuntos e uma área principal de estudo
 
 ## Entrega
 
+O menu principal oferece acesso direto a **Superfícies 3D**. Em **A Teoria**, um capítulo próprio explica domínio, altura e curvas de nível. O paraboloide em `z=0,5` abre o laboratório com a superfície em 3D e a projeção XY sincronizadas. No celular, as vistas ficam empilhadas. Os exemplos são aplicados localmente e a edição da função e dos limites fica em um painel expansível.
+
+- **Paraboloide:** mover um ponto ao longo da curva de nível mantém sua altura em 0,5. Afastá-lo radialmente da origem aumenta a altura até 1. As duas vistas mostram a posição do ponto.
+- **Sela:** a animação do plano pausa em `z=0` para mostrar as retas que se cruzam antes de os ramos abrirem na outra direção.
+- **Dois anéis viram um:** para `z=(x²−1)²+y²`, a animação pausa em `z=1`, quando os dois contornos se encontram. As duas animações oferecem pausa, retomada e atalhos para três alturas.
+
+Em **A Teoria**, **Gráficos de funções de duas variáveis** explica as visualizações e **Integração de funções de várias variáveis** usa o paraboloide para mostrar integrais em uma variável por vez. Os exemplos comparam as primitivas em x e em y, explicam a função de integração e incluem um cálculo com limites fixos em x cujo resultado depende de y.
+
 - Cabeçalho com Explicações, Laboratórios, Resolver, Prática e Referências. Menus de Laboratórios/Resolver agrupam ferramentas sem remover URLs existentes. Fecham ao escolher outro módulo, clicar fora ou pressionar Escape; o assunto atual mantém indicação visual.
 - Explicações com índice para técnicas, integral definida, área, volume, arco, superfície e revisão de primitivas. Um capítulo por vez. As aplicações têm interpretação, fórmula, hipóteses, exemplo desenvolvido e cuidado conceitual. Não ficam mais anexadas ao fim de todos os assuntos. Tabelas permanecem em Referências, com acesso por link.
 - Aplicações com índice lateral, exemplo selecionável e gráfico na área principal. Funções livres, limites e anotações ficam em “Definir minhas funções e limites”. A comparação de áreas e a distinção de superfícies sem tampas são preservadas. Fórmula de volume acompanha o método horizontal/vertical aplicado.

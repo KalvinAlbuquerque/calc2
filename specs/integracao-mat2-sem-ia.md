@@ -63,6 +63,8 @@ Não incluir chat, interpretação de enunciado em linguagem natural, prompts, m
 
 ## Experiência proposta
 
+Na visualização 3D, o plano de corte móvel destaca a interseção com a malha no nível selecionado. Em superfícies `z=f(x,y)`, a projeção aparece em uma vista 2D própria e acompanha o corte ativo. Curvas amostradas mantêm segmentos locais, inclusive em células com quatro cruzamentos. Em revolução, o terceiro eixo se chama Z. A volta completa é a vista inicial, com discos ou arruelas para volumes em torno de eixos horizontais. A superfície lateral continua sendo gerada pela curva f sem tampas. No giro parcial, as fronteiras podem se sobrepor quando a região cruza o eixo.
+
 Adicionar `/#/aplicacoes` à navegação, com seções Área entre curvas, Volume de revolução, Comprimento de arco e Área de superfície. Superfícies de duas variáveis ficam em `/#/superficies`, acessível também pela home/referências, sem sobrecarregar a navegação principal.
 
 Cada aplicação segue: **Conceito → Exemplo guiado → Informar funções e limites → Visualizar → Montar e resolver → Praticar**. Explicações e Referências compartilham fórmulas e links para o laboratório correspondente. Prática recebe questões fixas verificadas, sem geração por IA.

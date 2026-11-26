@@ -2,6 +2,12 @@
 
 Registro de decisões técnicas relevantes e suas justificativas.
 
+## [DAR-015] Centroide no laboratório de aplicações
+
+**Decisão:** Adaptar as duas entradas do projeto do Aurélício, polígono e região entre curvas, usando o frontend React/SVG e a API FastAPI/SymPy existentes. Reutilizar validação, particionamento simbólico e orçamento de execução das aplicações geométricas.
+
+**Motivo:** O cálculo exato dos momentos explica a origem das coordenadas e trata trocas na ordem das curvas. A interface envia a região ao acionar o cálculo. No desenho, o frontend oferece entrada pelo gráfico e pelo teclado.
+
 ## [DAR-014] Organização por assunto e revelação progressiva
 **Data:** 2026-11-12
 **Estado:** Implementado; inspeção e interação real em navegador pendentes.

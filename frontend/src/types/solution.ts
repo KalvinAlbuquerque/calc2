@@ -63,4 +63,20 @@ export type TechniqueId =
   | 'trigonometric_substitution'
   | 'derivative'
 
-export type PageId = 'home' | 'integrais' | 'definida' | 'derivadas' | 'explicacoes' | 'referencias' | 'pratica' | 'aplicacoes' | 'superficies'
+export type PageId = 'home' | 'integrais' | 'definida' | 'derivadas' | 'explicacoes' | 'referencias' | 'pratica' | 'aplicacoes' | 'superficies' | 'parciais'
+
+export interface PartialEntry {
+  variable: string
+  variable_latex: string
+  result: string
+  result_latex: string
+  steps: Step[]
+}
+
+export interface PartialResponse {
+  expression: string
+  expression_latex: string
+  variables: string[]
+  partials: PartialEntry[]
+  gradient_latex: string
+}
