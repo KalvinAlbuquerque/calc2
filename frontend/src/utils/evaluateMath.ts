@@ -32,6 +32,76 @@ export function evaluateMath(node: EvaluationNode, x: number, y = 0): number {
   return value
 }
 
+/** Value and first partial derivatives of f(x,y) at one point. */
+export interface PointDerivatives { value: number; dx: number; dy: number }
+
+/**
+ * Forward-mode automatic differentiation (dual numbers) over the validated tree.
+ * Each rule is the textbook derivative of the operation, so the partials are exact
+ * up to floating-point rounding; no finite-difference step is involved.
+ * Throws when f is undefined or not differentiable at the point.
+ */
+export function differentiateMath(node: EvaluationNode, x: number, y: number): PointDerivatives {
+  const child = (i: number) => differentiateMath(node.children[i], x, y)
+  const chain = (u: PointDerivatives, value: number, slope: number): PointDerivatives =>
+    ({ value, dx: u.dx === 0 ? 0 : slope*u.dx, dy: u.dy === 0 ? 0 : slope*u.dy })
+  let result: PointDerivatives
+  switch (node.op) {
+    case 'number': result = { value: Number(node.value), dx: 0, dy: 0 }; break
+    case 'variable':
+      if (node.value && node.value !== 'x' && node.value !== 'y') throw new Error('Variável numérica não suportada.')
+      result = node.value === 'y' ? { value: y, dx: 0, dy: 1 } : { value: x, dx: 1, dy: 0 }; break
+    case 'add': case 'sub': {
+      const u = child(0), v = child(1), s = node.op === 'add' ? 1 : -1
+      result = { value: u.value+s*v.value, dx: u.dx+s*v.dx, dy: u.dy+s*v.dy }; break
+    }
+    case 'mul': {
+      const u = child(0), v = child(1)
+      result = { value: u.value*v.value, dx: u.dx*v.value+u.value*v.dx, dy: u.dy*v.value+u.value*v.dy }; break
+    }
+    case 'div': {
+      const u = child(0), v = child(1), q = u.value/v.value
+      result = { value: q, dx: (u.dx-q*v.dx)/v.value, dy: (u.dy-q*v.dy)/v.value }; break
+    }
+    case 'pow': {
+      const u = child(0), v = child(1), value = u.value**v.value
+      if (v.dx === 0 && v.dy === 0) {
+        // Constant exponent: d(u^n) = n u^(n-1) du. Skips u^(n-1) when du = 0 (e.g. 0^(-1) * 0).
+        result = chain(u, value, u.dx === 0 && u.dy === 0 ? 0 : v.value*u.value**(v.value-1))
+      } else {
+        if (!(u.value > 0)) throw new Error('Expoente variável exige base positiva para derivar.')
+        const log = Math.log(u.value)
+        result = { value, dx: value*(v.dx*log+v.value*u.dx/u.value), dy: value*(v.dy*log+v.value*u.dy/u.value) }
+      }
+      break
+    }
+    case 'neg': { const u = child(0); result = { value: -u.value, dx: -u.dx, dy: -u.dy }; break }
+    case 'call': {
+      const u = child(0), t = u.value
+      const rules: Record<string, () => [number, number]> = {
+        sin: () => [Math.sin(t), Math.cos(t)],
+        cos: () => [Math.cos(t), -Math.sin(t)],
+        tan: () => [Math.tan(t), 1/Math.cos(t)**2],
+        exp: () => [Math.exp(t), Math.exp(t)],
+        log: () => [Math.log(t), 1/t],
+        sqrt: () => [Math.sqrt(t), 1/(2*Math.sqrt(t))],
+        Abs: () => [Math.abs(t), Math.sign(t)],
+        asin: () => [Math.asin(t), 1/Math.sqrt(1-t*t)],
+        acos: () => [Math.acos(t), -1/Math.sqrt(1-t*t)],
+        atan: () => [Math.atan(t), 1/(1+t*t)],
+      }
+      const rule = node.value && Object.hasOwn(rules, node.value) ? rules[node.value] : null
+      if (!rule) throw new Error('Função numérica não suportada.')
+      if (node.value === 'Abs' && t === 0 && (u.dx !== 0 || u.dy !== 0)) throw new Error('|u| não é derivável onde u = 0.')
+      const [value, slope] = rule()
+      result = chain(u, value, slope); break
+    }
+    default: throw new Error('Operação numérica não suportada.')
+  }
+  if (![result.value, result.dx, result.dy].every(Number.isFinite)) throw new Error('A função não é real e derivável neste ponto.')
+  return result
+}
+
 export function normalizeExpression(value: string) {
   return value.trim().replace(/\*\*/g, '^').replace(/\bln\(/g, 'log(').replace(/\bsen\(/g, 'sin(').replace(/\babs\(/g, 'Abs(')
 }

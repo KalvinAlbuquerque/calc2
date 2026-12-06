@@ -2,6 +2,15 @@
 
 Registro de decisões técnicas relevantes e suas justificativas.
 
+## [DAR-016] Ponto P, fibras e derivadas exatas no explorador de superfícies
+**Data:** 2026-12-06
+
+**Decisão:** Calcular f, ∂f/∂x e ∂f/∂y no ponto escolhido por diferenciação automática direta (números duais) sobre a mesma árvore validada pelo backend, no frontend. As fibras seguem Stewart §14.3: Cₓ é o traço no plano y = y₀ (inclinação ∂f/∂x) e C_y o traço em x = x₀ (∂f/∂y). Pontos críticos só são marcados nos exemplos, onde foram resolvidos analiticamente e conferidos em teste (∇f = 0 e D = f_xx f_yy − f_xy²). Corrigida a convenção da câmera: inclinação positiva = câmera acima do plano horizontal.
+
+**Motivo:** Diferenças finitas dependem do passo e erram perto de singularidades; a derivação automática aplica as regras de derivação e é exata até o arredondamento, sem chamada ao servidor a cada movimento do ponto. Uma busca numérica de pontos críticos em funções livres poderia omitir ou inventar pontos, por isso não é exibida. A convenção anterior mostrava a superfície por baixo.
+
+**Consequências:** Onde f não é derivável (ex.: √x em x = 0, |u| em u = 0), as tangentes não são desenhadas e a página informa. Os gráficos de revolução também passam a ser vistos de cima (inclinação 20°).
+
 ## [DAR-015] Centroide no laboratório de aplicações
 
 **Decisão:** Adaptar as duas entradas do projeto do Aurélício, polígono e região entre curvas, usando o frontend React/SVG e a API FastAPI/SymPy existentes. Reutilizar validação, particionamento simbólico e orçamento de execução das aplicações geométricas.

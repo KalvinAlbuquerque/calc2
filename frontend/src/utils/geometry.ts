@@ -84,16 +84,7 @@ export function revolutionMesh(prepared: PreparedApplication, degrees: number): 
 
 /** A regular grid omits entire cells touching invalid nodes; no bridging across holes. */
 export function surfaceMesh(prepared: PreparedSurface): SurfaceMeshResult {
-  const [[a,b],[c,d]] = prepared.bounds
-  const grid: (Vertex | null)[][] = []
-  for (let i=0;i<=STEPS;i++) {
-    grid[i]=[]
-    for (let j=0;j<=STEPS;j++) {
-      const x=a+(b-a)*i/STEPS, y=c+(d-c)*j/STEPS
-      try { grid[i][j]=[x,finite(evaluateMath(prepared.tree,x,y)),y] }
-      catch { grid[i][j]=null }
-    }
-  }
+  const grid=surfaceGrid(prepared,STEPS)
   const faces: Face[]=[]
   let omitted=0
   for(let i=0;i<STEPS;i++) for(let j=0;j<STEPS;j++) {
@@ -114,42 +105,44 @@ export function levelCurves(grid: (Vertex | null)[][], nLevels = 8): Vertex[][] 
   const zMax = Math.max(...valid.map(v => v[1]))
   if (zMin === zMax) return []
   const result: Vertex[][] = []
-  for (let li = 1; li <= nLevels; li++) {
-    const c = zMin + (zMax - zMin) * li / (nLevels + 1)
-    const segments: [Vertex, Vertex][] = []
-    for (let i = 0; i < grid.length - 1; i++) {
-      for (let j = 0; j < (grid[i]?.length ?? 0) - 1; j++) {
-        const pts = [grid[i][j], grid[i+1][j], grid[i+1][j+1], grid[i][j+1]] as (Vertex | null)[]
-        if (pts.some(p => p === null)) continue
-        const corners = pts as Vertex[]
-        // edges: 0-1, 1-2, 2-3, 3-0
-        const edges: [number, number][] = [[0,1],[1,2],[2,3],[3,0]]
-        const crossings: Vertex[] = []
-        for (const [a2, b2] of edges) {
-          const za = corners[a2][1], zb = corners[b2][1]
-          if ((za <= c && c < zb) || (zb <= c && c < za)) {
-            const t = (c - za) / (zb - za)
-            crossings.push([
-              corners[a2][0] + t * (corners[b2][0] - corners[a2][0]),
-              c,
-              corners[a2][2] + t * (corners[b2][2] - corners[a2][2]),
-            ])
-          }
+  for (let li = 1; li <= nLevels; li++) result.push(...levelSegments(grid, zMin + (zMax - zMin) * li / (nLevels + 1)))
+  return result
+}
+
+/** Marching squares for one level z=c; returns 2-point segments at height c. */
+export function levelSegments(grid: (Vertex | null)[][], c: number): Vertex[][] {
+  const segments: Vertex[][] = []
+  for (let i = 0; i < grid.length - 1; i++) {
+    for (let j = 0; j < (grid[i]?.length ?? 0) - 1; j++) {
+      const pts = [grid[i][j], grid[i+1][j], grid[i+1][j+1], grid[i][j+1]] as (Vertex | null)[]
+      if (pts.some(p => p === null)) continue
+      const corners = pts as Vertex[]
+      // edges: 0-1, 1-2, 2-3, 3-0
+      const edges: [number, number][] = [[0,1],[1,2],[2,3],[3,0]]
+      const crossings: Vertex[] = []
+      for (const [a2, b2] of edges) {
+        const za = corners[a2][1], zb = corners[b2][1]
+        if ((za <= c && c < zb) || (zb <= c && c < za)) {
+          const t = (c - za) / (zb - za)
+          crossings.push([
+            corners[a2][0] + t * (corners[b2][0] - corners[a2][0]),
+            c,
+            corners[a2][2] + t * (corners[b2][2] - corners[a2][2]),
+          ])
         }
-        if (crossings.length === 2) segments.push([crossings[0], crossings[1]])
-        if (crossings.length === 4) {
-          const center = corners.reduce((sum, point) => sum + point[1], 0)/4
-          if ((center > c) === (corners[0][1] > c)) {
-            segments.push([crossings[0],crossings[1]],[crossings[2],crossings[3]])
-          } else {
-            segments.push([crossings[0],crossings[3]],[crossings[1],crossings[2]])
-          }
+      }
+      if (crossings.length === 2) segments.push([crossings[0], crossings[1]])
+      if (crossings.length === 4) {
+        const center = corners.reduce((sum, point) => sum + point[1], 0)/4
+        if ((center > c) === (corners[0][1] > c)) {
+          segments.push([crossings[0],crossings[1]],[crossings[2],crossings[3]])
+        } else {
+          segments.push([crossings[0],crossings[3]],[crossings[1],crossings[2]])
         }
       }
     }
-    result.push(...segments)
   }
-  return result
+  return segments
 }
 
 /** Project level curves onto the z=0 plane (contour map). */
@@ -246,14 +239,78 @@ export function revolutionRings(prepared: PreparedApplication, degrees: number, 
   return result
 }
 
+/**
+ * Orthographic camera. World vertices are [horizontal1, vertical, horizontal2]; for surfaces
+ * that is [x, z, y]. Azimuth turns around the vertical axis; positive elevation places the
+ * camera ABOVE the horizontal plane (90 = top view, x to the right and y upward). Returned
+ * depth grows away from the viewer, so faces are painted from largest to smallest depth.
+ */
 export function project(vertex: Vertex, bounds: [number,number][], azimuth: number, elevation: number) {
   const center=bounds.map(([lo,hi])=>(lo+hi)/2)
   const span=Math.max(...bounds.map(([lo,hi])=>hi-lo))
   const [x,y,z]=vertex.map((v,i)=>(v-center[i])/span)
   const az=azimuth*Math.PI/180, el=elevation*Math.PI/180
   const horizontal=x*Math.cos(az)+z*Math.sin(az)
-  const depth=-x*Math.sin(az)+z*Math.cos(az)
-  return { x:300+horizontal*280, y:220-(y*Math.cos(el)-depth*Math.sin(el))*280, depth:y*Math.sin(el)+depth*Math.cos(el) }
+  const away=-x*Math.sin(az)+z*Math.cos(az)
+  return { x:300+horizontal*280, y:220-(y*Math.cos(el)+away*Math.sin(el))*280, depth:away*Math.cos(el)-y*Math.sin(el) }
+}
+
+/** Round tick positions (steps 1, 2, 2.5 or 5 times a power of ten) inside [lo, hi]. */
+export function niceTicks(lo: number, hi: number, target = 5): number[] {
+  if (!(hi > lo) || !Number.isFinite(hi-lo)) return []
+  const raw=(hi-lo)/target, power=10**Math.floor(Math.log10(raw))
+  const count=(step: number)=>Math.floor(hi/step+1e-9)-Math.ceil(lo/step-1e-9)+1
+  // Closest tick count to the target; on a tie, the finer step (more ticks) wins.
+  const step=[.5,1,2,2.5,5,10].map(m=>m*power)
+    .sort((a,b)=>Math.abs(count(a)-target)-Math.abs(count(b)-target)||a-b)[0]
+  const ticks: number[]=[]
+  for (let k=Math.ceil(lo/step-1e-9); k*step<=hi+step*1e-9; k++) {
+    const value=Number((k*step).toPrecision(12))
+    ticks.push(Object.is(value,-0) ? 0 : value)
+  }
+  return ticks
+}
+
+function sampleTrace(point: (t: number) => Vertex, samples: number): Vertex[][] {
+  const result: Vertex[][] = []
+  let current: Vertex[] = []
+  for (let i=0;i<=samples;i++) {
+    let vertex: Vertex | null = null
+    try { vertex=point(i/samples) } catch { vertex=null }
+    if (vertex) current.push(vertex)
+    else { if (current.length>1) result.push(current); current=[] }
+  }
+  if (current.length>1) result.push(current)
+  return result
+}
+
+/**
+ * Traces of z=f(x,y) through (x0,y0) (Stewart, section 14.3): C_x lies in the vertical
+ * plane y=y0 (only x varies, slope f_x) and C_y lies in x=x0 (only y varies, slope f_y).
+ * Vertices use the surface world order [x, z, y]; undefined samples split the curve.
+ */
+export function surfaceTraces(prepared: PreparedSurface, x0: number, y0: number, samples = 120) {
+  const [[a,b],[c,d]] = prepared.bounds
+  const z=(x: number, y: number) => finite(evaluateMath(prepared.tree,x,y))
+  return {
+    alongX: sampleTrace(t => { const x=a+(b-a)*t; return [x,z(x,y0),y0] }, samples),
+    alongY: sampleTrace(t => { const y=c+(d-c)*t; return [x0,z(x0,y),y] }, samples),
+  }
+}
+
+/** Sample f on a regular (steps+1)^2 grid; invalid nodes are null. */
+export function surfaceGrid(prepared: PreparedSurface, steps: number): (Vertex | null)[][] {
+  const [[a,b],[c,d]] = prepared.bounds
+  const grid: (Vertex | null)[][] = []
+  for (let i=0;i<=steps;i++) {
+    grid[i]=[]
+    for (let j=0;j<=steps;j++) {
+      const x=a+(b-a)*i/steps, y=c+(d-c)*j/steps
+      try { grid[i][j]=[x,finite(evaluateMath(prepared.tree,x,y)),y] }
+      catch { grid[i][j]=null }
+    }
+  }
+  return grid
 }
 
 export function validateApplicationPlot(prepared: PreparedApplication) {

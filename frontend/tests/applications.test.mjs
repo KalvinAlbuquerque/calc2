@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { APPLICATION_EXAMPLES, INITIAL_SURFACE, SURFACE_EXAMPLES } from '../src/data/applications.ts'
-import { contourProjection, levelCurves, meshSection, revolvePoint, revolutionMesh, revolutionRings, surfaceMesh, project } from '../src/utils/geometry.ts'
-import { evaluateMath } from '../src/utils/evaluateMath.ts'
+import { contourProjection, levelCurves, levelSegments, meshSection, niceTicks, revolvePoint, revolutionMesh, revolutionRings, surfaceGrid, surfaceMesh, surfaceTraces, project } from '../src/utils/geometry.ts'
+import { differentiateMath, evaluateMath } from '../src/utils/evaluateMath.ts'
 import { RegionGraph } from '../src/components/RegionGraph.tsx'
 import { RevolutionGraph } from '../src/components/RevolutionGraph.tsx'
 import { GeometryView } from '../src/components/GeometryView.tsx'
@@ -100,8 +100,23 @@ test('surface lesson links to an explorer with the same active cut and a direct 
   const explorer=renderToStaticMarkup(createElement(SurfacesPage))
   assert.match(explorer,/href="#\/explicacoes\?tema=superficies"/)
   assert.match(explorer,/geometry-plots-paired/)
-  assert.match(explorer,/Seguir a curva/)
-  assert.match(explorer,/Atravessar níveis/)
+  assert.match(explorer,/<h1>Superfícies e curvas de nível<\/h1>/)
+  assert.match(explorer,/Seguir a curva de nível/)
+  assert.match(explorer,/Percorrer C<sub>x<\/sub>/)
+  assert.match(explorer,/Percorrer C<sub>y<\/sub>/)
+  assert.match(explorer,/Linhas de projeção/)
+  assert.match(explorer,/Fibras C<sub>x<\/sub> e C<sub>y<\/sub>/)
+  assert.ok((explorer.match(/class="geometry-trace geometry-trace-x"/g) ?? []).length>=2)
+  assert.ok((explorer.match(/class="geometry-trace geometry-trace-y"/g) ?? []).length>=2)
+  assert.match(explorer,/class="geometry-ticks"/)
+  assert.match(explorer,/class="geometry-notable"/)
+  assert.match(explorer,/class="surface-workspace"><aside class="surface-quick-form"/)
+  assert.match(explorer,/aria-label="Função z = f\(x,y\)"[^>]*value="x\^2\+y\^2"/)
+  assert.match(explorer,/inputMode="decimal" value="0,5"|inputmode="decimal" value="0,5"/)
+  assert.match(explorer,/Mover P/)
+  assert.match(explorer,/P\(0,5; 0,5; 0,5\)/)
+  assert.match(explorer,/>\(0,5; 0,5\)</)
+  assert.doesNotMatch(explorer,/NaN|Infinity/)
   assert.equal((explorer.match(/class="geometry-marker"/g) ?? []).length,2)
   assert.doesNotMatch(explorer+theory,/gradiente/i)
   assert.equal((explorer.match(/class="geometry-section"/g) ?? []).length,2)
@@ -217,4 +232,113 @@ test('new API clients use explicit endpoints and forward cancellation',async()=>
     assert.deepEqual(calls.map(call=>call.url),['/api/v1/applications/prepare','/api/v1/applications/solve','/api/v1/plots/surface/prepare','/api/v1/applications/centroid'])
     assert.ok(calls.every(call=>call.init.signal===controller.signal))
   }finally{globalThis.fetch=original}
+})
+
+const v=name=>({op:'variable',value:name,children:[]})
+const num=value=>({op:'number',value:String(value),children:[]})
+const op=(name,...children)=>({op:name,value:null,children})
+const fn=(name,child)=>({op:'call',value:name,children:[child]})
+test('automatic differentiation matches the analytic partial derivatives of every example',()=>{
+  const analytic={
+    'Paraboloide':(x,y)=>[2*x,2*y],
+    'Sela':(x,y)=>[2*x,-2*y],
+    'Dois anéis viram um':(x,y)=>[4*x*(x*x-1),2*y],
+    'Ondas':(x,y)=>[Math.cos(x)*Math.cos(y),-Math.sin(x)*Math.sin(y)],
+  }
+  for(const {label,prepared} of SURFACE_EXAMPLES){
+    for(const [x,y] of [[.5,.5],[-.7,.3],[.9,-.85],[0,0]]){
+      const d=differentiateMath(prepared.tree,x,y), [fx,fy]=analytic[label](x,y)
+      assert.ok(Math.abs(d.value-evaluateMath(prepared.tree,x,y))<1e-14,label)
+      assert.ok(Math.abs(d.dx-fx)<1e-12&&Math.abs(d.dy-fy)<1e-12,`${label} (${x},${y})`)
+    }
+  }
+})
+test('automatic differentiation agrees with central differences for every supported rule',()=>{
+  const x=v('x'),y=v('y')
+  const cases=[
+    op('div',fn('sin',op('mul',x,y)),op('add',num(2),fn('cos',x))),
+    fn('sqrt',op('add',op('pow',x,num(2)),op('add',op('pow',y,num(2)),num(1)))),
+    fn('log',op('add',num(3),op('mul',x,y))),
+    fn('exp',op('sub',x,op('mul',num(.5),y))),
+    fn('tan',op('mul',num(.4),op('add',x,y))),
+    op('add',fn('atan',op('mul',x,y)),fn('asin',op('mul',num(.5),x))),
+    op('mul',fn('acos',op('mul',num(.3),y)),op('neg',x)),
+    op('pow',op('add',num(2),x),y),
+    fn('Abs',op('sub',x,op('mul',num(2),y))),
+  ]
+  const h=1e-6
+  for(const tree of cases) for(const [a,b] of [[.3,.2],[-.4,.7],[.8,-.6]]){
+    const d=differentiateMath(tree,a,b)
+    const cx=(evaluateMath(tree,a+h,b)-evaluateMath(tree,a-h,b))/(2*h)
+    const cy=(evaluateMath(tree,a,b+h)-evaluateMath(tree,a,b-h))/(2*h)
+    assert.ok(Math.abs(d.dx-cx)<1e-6&&Math.abs(d.dy-cy)<1e-6,JSON.stringify(tree))
+  }
+  assert.throws(()=>differentiateMath(fn('sqrt',x),0,0),/derivável/)
+  assert.throws(()=>differentiateMath(fn('Abs',x),0,1),/derivável/)
+  assert.deepEqual(differentiateMath(fn('sqrt',y),.5,1).dx,0)
+})
+test('example critical points have zero partials and the stated second-derivative classification',()=>{
+  const h=1e-5
+  for(const example of SURFACE_EXAMPLES){
+    const tree=example.prepared.tree, [[a,b],[c,d]]=example.prepared.bounds
+    for(const point of example.critical){
+      assert.ok(a<=point.x&&point.x<=b&&c<=point.y&&point.y<=d)
+      const at=differentiateMath(tree,point.x,point.y)
+      assert.ok(Math.abs(at.value-point.z)<1e-14&&Math.abs(at.dx)<1e-14&&Math.abs(at.dy)<1e-14,example.label)
+      const gx=(s,t)=>differentiateMath(tree,s,t)
+      const fxx=(gx(point.x+h,point.y).dx-gx(point.x-h,point.y).dx)/(2*h)
+      const fyy=(gx(point.x,point.y+h).dy-gx(point.x,point.y-h).dy)/(2*h)
+      const fxy=(gx(point.x,point.y+h).dx-gx(point.x,point.y-h).dx)/(2*h)
+      const D=fxx*fyy-fxy*fxy
+      const kind=D<0?'ponto de sela':fxx>0?'mínimo local':'máximo local'
+      assert.ok(Math.abs(D)>1e-3)
+      assert.equal(kind,point.kind,example.label)
+    }
+  }
+  // Ondas: f_x = cos x cos y > 0 on [-1,1]^2, so there is no critical point there.
+  const waves=SURFACE_EXAMPLES.find(example=>example.label==='Ondas')
+  assert.equal(waves.critical.length,0)
+  for(const row of surfaceGrid(waves.prepared,40)) for(const [x,,y] of row) assert.ok(differentiateMath(waves.prepared.tree,x,y).dx>0)
+})
+test('camera: positive elevation looks from above, top view is x right and y up, axes right-handed',()=>{
+  const bounds=[[-1,1],[0,2],[-1,1]]
+  const high=project([0,2,0],bounds,120,25), low=project([0,0,0],bounds,120,25)
+  assert.ok(high.y<low.y&&high.depth<low.depth)
+  const top=[[0,1,0],[1,1,0],[0,1,1]].map(vertex=>project(vertex,bounds,0,90))
+  assert.ok(top[1].x>top[0].x&&Math.abs(top[1].y-top[0].y)<1e-9)
+  assert.ok(top[2].y<top[0].y&&Math.abs(top[2].x-top[0].x)<1e-9)
+  // Textbook view: x comes toward the viewer on the left, y goes to the right, z up.
+  const o=project([0,0,0],bounds,120,25), ex=project([1,0,0],bounds,120,25), ey=project([0,0,1],bounds,120,25)
+  assert.ok(ex.x<o.x&&ex.depth<o.depth&&ey.x>o.x)
+  const sx=[ex.x-o.x,ex.y-o.y], sy=[ey.x-o.x,ey.y-o.y]
+  assert.ok(sx[0]*sy[1]-sx[1]*sy[0]<0) // screen y points down: negative cross = counter-clockwise x to y seen from above
+})
+test('axis scales use round steps inside the range',()=>{
+  assert.deepEqual(niceTicks(-1,1),[-1,-.5,0,.5,1])
+  assert.deepEqual(niceTicks(0,2),[0,.5,1,1.5,2])
+  assert.deepEqual(niceTicks(-1.8,1.8),[-1.5,-1,-.5,0,.5,1,1.5])
+  assert.deepEqual(niceTicks(0,7.3),[0,2,4,6])
+  assert.deepEqual(niceTicks(1,1),[])
+})
+test('fibers through P lie in the planes y=y0 and x=x0 and on the surface',()=>{
+  for(const {prepared} of SURFACE_EXAMPLES){
+    const traces=surfaceTraces(prepared,.5,-.25)
+    assert.ok(traces.alongX.length&&traces.alongY.length)
+    for(const [x,z,y] of traces.alongX.flat()){ assert.equal(y,-.25); assert.equal(z,evaluateMath(prepared.tree,x,y)) }
+    for(const [x,z,y] of traces.alongY.flat()){ assert.equal(x,.5); assert.equal(z,evaluateMath(prepared.tree,x,y)) }
+    const xs=traces.alongX.flat().map(vertex=>vertex[0])
+    assert.equal(Math.min(...xs),prepared.bounds[0][0]); assert.equal(Math.max(...xs),prepared.bounds[0][1])
+  }
+  const holes={...INITIAL_SURFACE,tree:fn('sqrt',v('x'))}
+  const split=surfaceTraces(holes,.5,.5)
+  assert.ok(split.alongX.flat().every(([x])=>x>=0))
+})
+test('the level curve through P has height f(P) and stays close to it between samples',()=>{
+  const grid=surfaceGrid(INITIAL_SURFACE,96)
+  const segments=levelSegments(grid,.5)
+  assert.ok(segments.length>50)
+  for(const [x,z,y] of segments.flat()){
+    assert.equal(z,.5)
+    assert.ok(Math.abs(Math.hypot(x,y)-Math.SQRT1_2)<2e-4)
+  }
 })

@@ -46,11 +46,21 @@ function surfaceExample(expression: string, expression_latex: string, tree: Eval
   return { ...INITIAL_SURFACE, request: { ...INITIAL_SURFACE.request, expression }, expression_latex, tree, gradient_x_latex, gradient_y_latex }
 }
 
+/**
+ * Critical points inside each example domain, found by solving grad f = 0 by hand and
+ * classified with the second-derivative test D = f_xx f_yy - f_xy^2 (verified in tests).
+ */
+export interface CriticalPoint { x: number; y: number; z: number; kind: 'mínimo local' | 'máximo local' | 'ponto de sela' }
+
 export const SURFACE_EXAMPLES = [
-  { label: 'Paraboloide', prepared: INITIAL_SURFACE, level: .5, observation: 'Aumente z e observe os círculos crescerem. Nos níveis mais altos, o domínio recorta os círculos.' },
+  { label: 'Paraboloide', prepared: INITIAL_SURFACE, level: .5, observation: 'Aumente z e observe os círculos crescerem. Nos níveis mais altos, o domínio recorta os círculos.',
+    critical: [{ x: 0, y: 0, z: 0, kind: 'mínimo local' }] as CriticalPoint[], walkLevel: true },
   { label: 'Sela', prepared: surfaceExample('x^2-y^2', 'x^2-y^2', sum(square, product(n(-1), ySquared)), '2x', '-2y'), level: 0,
-    observation: 'Veja o corte antes e depois de z = 0. Em que direção os ramos abrem?', animation: { levels: [-.65, 0, .65] as const, criticalNote: 'Em z = 0, aparecem as retas y = x e y = −x.' } },
+    observation: 'Veja o corte antes e depois de z = 0. Em que direção os ramos abrem?', animation: { levels: [-.65, 0, .65] as const, criticalNote: 'Em z = 0, aparecem as retas y = x e y = −x.' },
+    critical: [{ x: 0, y: 0, z: 0, kind: 'ponto de sela' }] as CriticalPoint[] },
   { label: 'Dois anéis viram um', prepared: doubleWell, level: .4,
-    observation: 'Comece com dois contornos separados. Em que altura eles se encontram?', animation: { levels: [.4, 1, 1.6] as const, criticalNote: 'Em z = 1, os contornos se encontram na origem e formam um oito.' } },
-  { label: 'Ondas', prepared: surfaceExample('sin(x)*cos(y)', '\\sin(x)\\cos(y)', product(call('sin', x), call('cos', surfaceY)), '\\cos(x)\\cos(y)', '-\\sin(x)\\sin(y)'), level: 0, observation: 'Em z = 0, o corte passa por x = 0. Mova o plano para comparar níveis positivos e negativos.' },
+    observation: 'Comece com dois contornos separados. Em que altura eles se encontram?', animation: { levels: [.4, 1, 1.6] as const, criticalNote: 'Em z = 1, os contornos se encontram na origem e formam um oito.' },
+    critical: [{ x: -1, y: 0, z: 0, kind: 'mínimo local' }, { x: 1, y: 0, z: 0, kind: 'mínimo local' }, { x: 0, y: 0, z: 1, kind: 'ponto de sela' }] as CriticalPoint[] },
+  { label: 'Ondas', prepared: surfaceExample('sin(x)*cos(y)', '\\sin(x)\\cos(y)', product(call('sin', x), call('cos', surfaceY)), '\\cos(x)\\cos(y)', '-\\sin(x)\\sin(y)'), level: 0, observation: 'Em z = 0, o corte passa por x = 0. Mova o plano para comparar níveis positivos e negativos.',
+    critical: [] as CriticalPoint[] },
 ]

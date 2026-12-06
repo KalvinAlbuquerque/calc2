@@ -15,7 +15,7 @@ Composição: título curto, índice de assuntos e uma área principal de estudo
 
 ## Entrega
 
-O menu principal oferece acesso direto a **Superfícies 3D**. Em **A Teoria**, um capítulo próprio explica domínio, altura e curvas de nível. O paraboloide em `z=0,5` abre o laboratório com a superfície em 3D e a projeção XY sincronizadas. No celular, as vistas ficam empilhadas. Os exemplos são aplicados localmente e a edição da função e dos limites fica em um painel expansível.
+A página **Superfícies e curvas de nível** tem eixos com escala numérica, ponto P(x₀, y₀) móvel (controles, campos ou arraste no plano XY), fibras Cₓ (y = y₀) e C_y (x = x₀) com inclinações ∂f/∂x e ∂f/∂y, linhas de projeção até os eixos, curva de nível de P e pontos críticos classificados nos exemplos (DAR-016). O menu principal oferece acesso direto a **Superfícies 3D**. Em **A Teoria**, um capítulo próprio explica domínio, altura e curvas de nível. O paraboloide em `z=0,5` abre o laboratório com a superfície em 3D e a projeção XY sincronizadas. No celular, as vistas ficam empilhadas. Os exemplos são aplicados localmente e a edição da função e dos limites fica em um painel expansível.
 
 - **Paraboloide:** mover um ponto ao longo da curva de nível mantém sua altura em 0,5. Afastá-lo radialmente da origem aumenta a altura até 1. As duas vistas mostram a posição do ponto.
 - **Sela:** a animação do plano pausa em `z=0` para mostrar as retas que se cruzam antes de os ramos abrirem na outra direção.

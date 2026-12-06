@@ -100,6 +100,15 @@ calculo2/
 
 ## Changelog
 
+### [Superfícies e curvas de nível: ponto P, fibras e escalas] — 2026-12-06
+Página renomeada para “Superfícies e curvas de nível”. Câmera corrigida: a inclinação positiva mostrava a superfície por baixo do plano xy e o eixo y ficava encurtado. Agora a convenção é inclinação positiva = vista de cima, com vista inicial de livro-texto (azimute 120°, inclinação 25°: x vindo para a esquerda, y para a direita, z para cima). “Visão superior” usa 90°. Eixos x, y e z com marcas numéricas (passos 1, 2, 2,5 ou 5 × 10ᵏ), setas e grade xy; o plano XY também ganhou escala.
+
+Ponto P(x₀, y₀) em qualquer superfície, escolhido por controles deslizantes, campos numéricos ou arrastando no plano XY. Animações “Percorrer Cₓ” (x varia), “Percorrer C_y” (y varia) e, no paraboloide, “Seguir a curva de nível”. Camadas novas: “Fibras Cₓ e C_y” (traços nos planos y = y₀ e x = x₀, convenção de Stewart §14.3), “Linhas de projeção” (P → plano xy → eixos, com x₀, y₀ e z₀), “Retas tangentes” (inclinações ∂f/∂x e ∂f/∂y) e “Curva de nível de P” (malha 96 × 96). Derivadas no ponto por diferenciação automática (números duais) sobre a árvore validada, sem diferenças finitas. Pontos críticos dos exemplos marcados e classificados (DAR-016). O vetor gradiente continua fora da página, conforme a decisão de 2026-11-25.
+
+**Ajustes na mesma data:** coordenadas ao lado de P no 3D, P(x₀; y₀; z₀), e no plano XY, (x₀; y₀). Painel de edição rápida ao lado do gráfico com z = f(x,y), domínio e x₀/y₀ (aceita vírgula decimal, valida o domínio; z₀ = f(x₀,y₀) é calculado, não editável). O formulário recolhido “Testar minha função” foi substituído por esse painel.
+
+**PoW:** frontend `npm test`: **89 passed, 0 failed** (7 testes novos: derivadas automáticas × fórmulas analíticas e × diferenças centrais para todas as regras, pontos críticos com ∇f = 0 e teste da segunda derivada, convenção da câmera, escalas, fibras e curva de nível de P). `npm run build` e `tsc` aprovados; lint só com o aviso preexistente em `NotInScope.tsx`. Capturas estáticas do paraboloide e da sela em Chrome headless conferidas; arrastar e animar no navegador ainda precisam de revisão ao vivo.
+
 ### [Integração em uma variável com parâmetros] — 2026-11-25
 A Teoria agora apresenta a integração de funções de várias variáveis em relação a x ou y, mantendo a outra variável fixa. O exemplo mostra as primitivas com C(y) e C(x) e uma integral definida em x cujo resultado continua dependendo de y. O link do explorador abre esse capítulo.
 
